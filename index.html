@@ -44,6 +44,7 @@
   #list::-webkit-scrollbar { width: 8px; } #list::-webkit-scrollbar-thumb { background: #4a4042; border-radius: 4px; }
   /* settings panels (share the list slot) */
   .side { left: 72px; top: 14px; width: 300px; max-height: calc(100% - 28px); overflow: auto; padding: 12px; display: none; }
+  #hbPanel { width: max-content; min-width: 300px; max-width: calc(100vw - 100px); }   /* wide enough for the whole hitzone table, no sideways scroll */
   .side h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--dim); margin: 14px 2px 6px; font-weight: 600; }
   label.row { display: flex; align-items: center; gap: 8px; margin: 4px 2px; cursor: pointer; }
   input[type=checkbox], input[type=radio] { accent-color: var(--red); }
@@ -201,8 +202,8 @@
   <h3>Hitzones</h3>
   <div id="hzBox" class="muted" style="font-size:12px">
     <div class="row" style="display:none"><span class="muted">Color by</span><select id="hzColor"><option value="-1">Part</option><option value="0">Cut</option><option value="1">Impact</option><option value="2">Shot</option><option value="3">Fire</option><option value="4">Water</option><option value="6">Thunder</option><option value="5">Ice</option><option value="7">Dragon</option><option value="8">Stun</option></select></div>
-    <div class="row" style="gap:6px;align-items:center"><span class="muted">State</span><select id="hzState"></select><span class="muted">Set</span><select id="hzSet"></select></div>
-    <div style="overflow:auto"><table class="hb" id="hzTable"></table></div>
+    <div class="row" style="gap:6px;align-items:center"><span class="muted" id="hzStateLbl">State</span><select id="hzState"></select><span class="muted">Hitzones</span><select id="hzSet"></select></div>
+    <div><table class="hb" id="hzTable"></table></div>
   </div>
   <h3 style="display:none">Table</h3>
   <div id="hbTableWrap" style="display:none"><table class="hb" id="hbTable"></table></div>
@@ -760,7 +761,7 @@ function isTailPiece(m) {
   return tail.has(best);
 }
 let currentForm = 'Default';
-window.__dbg = () => ({ fxState: () => fxState, withAura: b => withAura(b), loadMotionPack: p => loadMotionPack(p), listAnimations: dv => listAnimations(dv), skeleton: () => skeleton, cur: () => current, anim, hunterMark: typeof hunterMark !== "undefined" ? hunterMark : null, yawTrack: (s) => yawTrack(current?.monster?.key, s), AIM: () => AIM, atkGroup, fxGroup, ATTACKS, attacksFor: s => attacksFor(s), atkOn: () => !!$("showAtk")?.checked, curKey: () => current?.monster?.key, getAnim, camera, controls, root, FX, boneObjs, applyPose, evalChan, evalLinear, setGame: v => { useGameVis = v; applyMeshVisibility(true); }, meshObjs, bones, boneWorld, tailBones, resetPose, chainBones, getAnimInfo: () => current && anim ? anim : null, selectAnim, setTime: t => { anim.time = t; applyPose(getAnim(anim.list[anim.index]), t); updateFollowers(); } });
+window.__dbg = () => ({ hb: () => hbEntries, selectHb: it => select(it), findHurtboxes: m => findHurtboxes(m), fxState: () => fxState, withAura: b => withAura(b), loadMotionPack: p => loadMotionPack(p), listAnimations: dv => listAnimations(dv), skeleton: () => skeleton, cur: () => current, anim, hunterMark: typeof hunterMark !== "undefined" ? hunterMark : null, yawTrack: (s) => yawTrack(current?.monster?.key, s), AIM: () => AIM, atkGroup, fxGroup, ATTACKS, attacksFor: s => attacksFor(s), atkOn: () => !!$("showAtk")?.checked, curKey: () => current?.monster?.key, getAnim, camera, controls, root, FX, boneObjs, applyPose, evalChan, evalLinear, setGame: v => { useGameVis = v; applyMeshVisibility(true); }, meshObjs, bones, boneWorld, tailBones, resetPose, chainBones, getAnimInfo: () => current && anim ? anim : null, selectAnim, setTime: t => { anim.time = t; applyPose(getAnim(anim.list[anim.index]), t); updateFollowers(); } });
 // Quest-start visibility worked out from the game's own mesh-state code (mhfo.dll): per mesh, 0 = hidden,
 // or a list of material ids whose parts of that mesh are hidden.
 const GAME_VIS = {"em001":{"0":[5,6],"1":[8],"2":[12],"3":0},"em001_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em002":{"4":0},"em002_c":{"4":[13,14,15,16]},"em006":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em006_b":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em006_c":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0,"6":0},"em007":{"5":0},"em008":{"0":[2,3],"1":[9],"2":[13],"4":0},"em008_b":{"0":[2,3],"1":[9],"2":[13],"4":0},"em011":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em011_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em011_e":{"1":0,"2":[7,8,11,12,13],"3":[18,19],"8":0},"em014":{"0":[6],"1":[10],"2":[15,16,17,18]},"em014_b":{"0":[6],"1":[10],"2":[16,17,18,19]},"em015":{"1":[2],"3":[5],"4":[12,13,14,15]},"em015_b":{"1":[2],"3":[5],"4":[12,13,14,15]},"em015_e":{"1":[2],"4":0,"5":[7],"6":0,"7":[10],"8":0,"9":[17,19,20,21,22]},"em017":{"0":[3],"1":[6],"2":[13,14],"3":0},"em017_b":{"0":[3],"1":[6],"2":[13,14],"3":0},"em017_e":{"0":[7],"2":[12],"3":0,"5":0,"6":0},"em021":{"0":[2,3],"1":[9],"2":[13],"5":0},"em021_b":{"0":[2,3],"1":[9],"2":[13],"5":0},"em021_c":{"5":0},"em021_e":{"1":[12,14],"2":[17,18,19],"4":0,"5":0},"em022":{"0":[2],"1":[4],"2":[10,11],"3":0},"em022_b":{"0":[2],"1":[4],"2":[10,11],"3":0},"em026":{"0":[7],"1":[9],"2":[11,12,13]},"em026_b":{"0":[7],"1":[9],"2":[11,12,13]},"em027":{"0":[0,1,3,4,9]},"em027_b":{"0":[0,1,3,4,9]},"em028":{"0":[0,1,3,4,9]},"em028_b":{"0":[0,1,3,4,9]},"em031":{"0":[0,1,3,4,9]},"em036":{"4":0},"em036_c":{"4":[12,13,14,15]},"em037":{"0":[5,6],"1":[8],"2":[12],"3":0},"em037_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em038":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em038_b":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em040":{"0":[5,6],"1":[11],"2":[12],"3":0},"em040_b":{"0":[5,6],"1":[11],"2":[12],"3":0},"em041":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em041_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em041_c":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em042":{"0":[5,6],"1":[8],"2":[12],"3":0},"em042_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em042_c":{"0":[5,6],"1":[8],"2":[12],"3":0},"em043":{"0":[6],"1":[8],"2":[10,11,12,13]},"em043_b":{"0":[6],"1":[10],"2":[16,17,18,19]},"em044":{"0":[7],"1":[9],"2":[11,12,13]},"em044_b":{"0":[7],"1":[11],"2":[17,18,19]},"em045":{"1":[2],"3":[5],"4":[12,13,14,15]},"em045_b":{"1":[2],"3":[5],"4":[12,13,14,15]},"em046":{"0":[2,3],"1":[9],"2":[13],"5":0},"em046_b":{"0":[2,3],"1":[9],"2":[13],"5":0},"em047":{"0":[3],"1":[6],"2":[13,14],"3":0},"em047_b":{"0":[3],"1":[6],"2":[13,14],"3":0},"em048":{"0":[3,4],"5":[10,12]},"em048_b":{"0":[3,4],"5":[10,12]},"em048_e":{"2":[8,9],"7":[20,21]},"em049":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em049_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em050":{"5":0},"em051":{"1":0},"em051_b":{"1":0},"em051_e":{"1":0,"2":0,"3":0,"4":0,"5":0},"em052":{"1":0,"2":0,"3":0,"4":0,"7":0},"em052_b":{"1":0,"2":0,"3":0,"4":0,"7":0},"em053":{"3":0,"4":0,"5":0},"em053_b":{"3":0,"4":0,"5":0},"em054":{"1":[2],"2":[6],"3":[12,14,15]},"em054_b":{"1":[2],"2":[6],"3":[12,14,15]},"em055":{"4":[9,11,13]},"em059":{"1":[2],"2":[5],"4":[8]},"em059_b":{"1":[2],"2":[5],"4":[8]},"em060":{"1":[2],"2":[6],"3":[12,14,15]},"em060_b":{"1":[2],"2":[6],"3":[12,14,15]},"em064":{"1":[2],"2":[8],"3":[13,16,19]},"em064_b":{"1":[2],"2":[8],"3":[13,16,19]},"em065":{"1":[2],"2":[8],"3":[14,17,20]},"em065_b":{"1":[2],"2":[8],"3":[14,17,20]},"em065_c":{"1":[2],"2":[8],"3":[14,17,20],"6":0,"8":0,"10":0},"em067":{"0":[0,3,6,7],"3":[11,12]},"em067_b":{"0":[0,3,6,7],"3":[11,12]},"em071":{"4":0,"6":[31]},"em071_c":{"4":[23,24,25,26],"6":[36]},"em074":{"0":[5,6],"1":[14],"4":0},"em074_b":{"0":[5,6],"1":[14],"4":0},"em074_e":{"0":[5],"1":0,"2":[16],"4":0,"6":0},"em075":{"0":[2,3],"1":[10],"2":[14]},"em075_b":{"0":[2,3],"1":[10],"2":[14]},"em076":{"1":[2],"2":0,"3":[7],"4":[10,12,14,16],"5":[18],"6":[20]},"em076_b":{"1":[2],"2":0,"3":[7],"4":[10,12,14,16],"5":[18],"6":[20]},"em076_e":{"1":[2],"2":0,"3":[7],"4":[14,16,19,22],"5":[25],"6":[27],"7":[30,32],"8":0},"em077":{"1":[4],"2":0,"3":[10,11,14],"4":[20,21,25],"6":[30,31,34],"7":0,"8":0,"9":0},"em077_b":{"1":[4],"2":0,"3":[10,11,14],"4":[20,21,25],"6":[30,31,34],"7":0,"8":0,"9":0},"em078":{"0":[5,6],"1":[14],"4":0},"em078_b":{"0":[5,6],"1":[14],"4":0},"em079":{"0":[2,3],"1":[10],"2":[14]},"em079_b":{"0":[2,3],"1":[10],"2":[14]},"em080":{"0":[6],"1":[11],"3":0,"4":0},"em080_b":{"0":[6],"1":[11],"3":0,"4":0},"em080_e":{"0":[6],"1":[11],"3":0,"4":0,"7":0,"8":0},"em081":{"0":[6],"1":[11],"3":0,"4":0},"em081_b":{"0":[6],"1":[11],"3":0,"4":0},"em082":{"0":[5,6],"1":[14],"4":0},"em082_b":{"0":[5,6],"1":[14],"4":0},"em083":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34]},"em083_b":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34]},"em083_e":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34],"23":0,"24":0,"25":0},"em084":{"3":[7,8],"4":[14,15]},"em084_b":{"3":[7,8],"4":[14,15]},"em085":{"0":[2],"1":[5],"4":[20,21],"6":[38,39],"7":[44,45],"8":[49],"9":[53],"10":[56]},"em085_b":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[36,37],"8":[41],"9":[45],"10":[48]},"em089":{"0":[6,8],"1":[13]},"em089_b":{"0":[6,8],"1":[13]},"em089_c":{"0":[6,8],"1":[13]},"em090":{"0":[6],"1":[11],"3":0,"4":0},"em090_b":{"0":[6],"1":[11],"3":0,"4":0},"em091":{"0":[2],"4":[13],"5":[15],"6":[18,19],"7":[21],"8":[24,25],"9":[27],"11":[30],"14":0,"15":0},"em091_b":{"0":[2],"4":[13],"5":[15],"6":[18,19],"7":[21],"8":[24,25],"9":[27],"11":[30],"14":0,"15":0},"em092":{"3":[8],"4":[10],"5":[13,14],"6":[16],"7":[19,20],"8":[22],"10":[25],"13":0,"14":0},"em092_b":{"3":[8],"4":[10],"5":[13,14],"6":[16],"7":[19,20],"8":[22],"10":[25],"13":0,"14":0},"em093":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62]},"em093_b":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62]},"em094":{"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0},"em094_b":{"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0},"em095":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_b":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_c":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_e":{"0":[2,4,6],"1":0,"2":[20],"4":[24,25],"6":[58,59],"7":[64,65],"8":[69],"9":[73],"10":[76]},"em096":{"0":[6,12],"1":[25],"2":[21,22],"4":[25],"5":0,"6":0,"7":0,"8":0,"9":[32]},"em096_b":{"0":[6,12],"1":[25],"2":[21,22],"4":[25],"5":0,"6":0,"7":0,"8":0,"9":[32]},"em099":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em099_b":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em099_e":{"0":[1,9],"1":0,"4":[35],"5":[44,45,46],"6":[48],"7":[50],"15":[67],"22":0,"23":0,"24":0},"em100":{"1":[2],"4":[11,12],"5":[16],"6":[21,22],"9":0,"10":0},"em100_d":{"1":[2],"4":[11,12],"5":[16],"6":[21,22],"9":0,"10":0},"em101":{"0":[11],"1":[14,15,16,20,21]},"em101_b":{"0":[11],"1":[14,15,16,20,21]},"em101_c":{"1":[4,5,6,10]},"em103":{"5":[28,29,30,31,32,33],"6":[35,36],"7":[54,55,56,57],"8":0,"9":0},"em103_e":{"5":0,"6":0,"7":0,"8":0,"9":0},"em105":{"2":0,"4":0,"6":0,"12":0,"15":0},"em105_b":{"2":0,"4":0,"6":0,"12":0,"15":0},"em106":{"1":0,"3":0,"4":0,"5":0,"6":0},"em106_b":{"1":0,"3":0,"4":0,"5":0,"6":0},"em107":{"0":[7],"6":0,"7":0,"8":[32]},"em107_d":{"0":[7],"6":0,"7":0,"8":[32]},"em108":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"21":0,"22":0},"em109":{"0":[5],"4":0,"5":0,"6":0},"em109_e":{"0":[5],"4":0,"5":0,"6":0},"em110":{"0":[3,4,5],"1":[12,13,14],"2":[21,23,24,25,28,30],"3":[32],"5":[39,40],"6":[51,52,53,54,57,58,62,63,64,65],"7":[68,69,70],"8":0},"em110_e":{"0":[3,4,5],"1":[12,13,14],"2":[21,23,24,25,28,30],"3":[32],"5":[39,40],"6":[51,52,53,54,57,58,62,63,64,65],"7":[68,69,70],"8":0},"em111":{"1":[10,11,12,13,14,15],"2":[20],"4":[30],"7":0,"9":0,"10":0},"em111_e":{"1":[11,12,13,14,15,16,19],"2":[23],"4":[34],"7":0,"8":[57],"9":[60,62],"10":[65,67],"11":0,"12":0},"em113":{"0":[4],"2":[10],"5":[20,21]},"em113_b":{"0":[4],"2":[10],"5":[21,22]},"em114":{"0":[6],"1":[14],"4":0,"6":0},"em115":{"0":[6,7,8,9],"2":[19,20],"4":[28],"5":[30],"6":0,"7":0,"8":0,"9":0,"11":0},"em116":{"2":0,"4":[7],"5":0,"8":[31,32,33],"9":[35],"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"24":0,"25":0},"em119":{"1":0,"4":0},"em120":{"1":0,"4":0},"em121":{"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"17":0},"em121_e":{"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"17":0},"em122":{"1":[6],"2":0,"3":[10],"6":0,"7":0,"9":0,"11":0,"14":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em123":{"5":0,"6":0,"7":0,"13":0,"14":0,"15":0},"em125":{"4":0,"5":0,"9":0,"10":0},"em126":{"2":[17],"5":[32],"6":0,"9":0,"10":0,"11":0,"12":0},"em127":{"0":[2,3,4],"1":0,"2":[13,14,15,16],"6":[36],"7":0,"8":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em128":{"1":[3],"5":0,"19":0,"20":0,"21":0},"em129":{"5":0,"6":0,"7":0,"8":0,"9":0},"em129_e":{"1":[23,25,26,27,29,30],"3":[43],"4":[47,50,54,59],"5":[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],"6":[83,84,85,86,87,88,89,90,91,94,95],"7":0,"8":0,"9":0,"11":[104,106,107,108,110,111]},"em130":{"1":0,"7":0,"8":0,"9":0},"em131":{"2":0,"3":0,"4":0,"5":0},"em132":{"3":0,"4":[25,26,27,29],"5":0,"6":0},"em139":{"0":[7],"1":0,"3":0,"4":[37,41,43],"6":0,"7":0,"8":0,"9":0,"10":0},"em140":{"3":0,"4":[53],"22":0},"em140_e":{"1":0,"3":[58],"4":0,"5":[65],"23":[84],"24":0},"em141":{"0":[11],"1":[14],"2":[21],"4":0,"5":[30],"6":0,"7":0,"8":0,"9":0,"11":0,"16":0,"17":0,"18":0,"19":0},"em141_e":{"0":[11],"1":[18],"2":[25],"5":0,"6":0,"7":0,"8":0,"9":0,"11":0,"16":0,"17":0,"18":0,"19":0},"em142":{"0":[6,7,8,9,10,11,12,16,17,18],"2":[29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"5":0,"6":0},"em142_e":{"0":[5,6,7,11,12,13,15,16],"1":[18,19,20,23,24],"2":[30,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46],"5":0,"6":0,"7":0},"em145":{"3":0,"4":[25,26,27,29],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0},"em146":{"4":0,"5":0,"6":0,"7":0,"8":[29],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0},"em146_b":{"4":0,"5":0,"6":0,"7":0,"8":[30],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0},"em147":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em148":{"1":0,"3":0,"4":0,"10":0},"em149":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62],"8":0,"9":0},"em150":{"0":[3,4,5,15],"1":0,"2":0,"3":[28],"5":[40,41],"9":[56,57],"10":0},"em151":{"1":0,"4":0,"6":0,"7":0,"8":0,"9":0,"10":0,"12":0,"13":0,"14":0},"em152":{"6":0,"7":0,"8":[20],"9":0},"em153":{"4":0,"5":0,"6":0,"7":0,"8":[32],"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em154":{"1":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0},"em154_d":{"1":[11,12,13],"4":[28,29,30,31,32,33],"5":[36,37,38],"6":0,"7":0,"8":0,"9":0},"em155":{"1":0,"2":[14],"4":0,"5":0,"6":0,"10":0,"11":0,"12":0,"7":0,"8":0,"9":0},"em155_b":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em155_c":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em158":{"1":[13,14,15,16,17,18],"2":0,"3":0},"em159":{"1":0,"4":[17],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0},"em160":{"1":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"34":0,"35":0,"36":0,"37":0,"39":0,"40":0,"42":0,"43":0,"44":0,"45":0},"em161":{"0":[9,14],"1":0,"3":[32],"4":[39],"5":0,"6":0},"em162":{"4":[24,26],"7":0,"9":[41,42],"10":[43,44,45,46,47,48,49,50,51,52,53,54,55],"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":[79,80,81],"19":0},"em163":{"1":0,"4":[17],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0},"em164":{"7":0,"10":0,"13":0,"15":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0},"em165":{"2":0,"5":0,"6":0,"7":0,"8":0,"11":0,"12":0,"15":0,"16":0,"25":0,"28":0,"30":0,"31":0,"32":0,"33":0,"34":0,"36":0,"37":0},"em166":{"2":[8],"3":[14,15],"5":0,"6":0,"7":0,"8":0,"9":0,"14":0,"15":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"35":0,"37":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em166_d":{"2":[8],"3":[14,15],"5":0,"6":0,"7":0,"8":0,"9":0,"14":0,"15":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"35":0,"37":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em167":{"3":0,"7":0},"em169":{"0":[3],"1":0,"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em170":{"0":[0,1,12],"3":[25,27],"4":0,"5":0,"12":0,"13":0,"14":0},"em172":{"0":[0,1,11,12],"4":0,"9":0,"10":0},"em174":{"0":[2,3],"1":0,"3":[10],"4":[12],"5":[17,18],"7":0,"8":0,"10":0,"11":0,"13":0,"15":0}};
@@ -999,12 +1000,44 @@ function syncTwins() {
   if (!twin) return;
   for (const [id, o] of boneObjs) { const t = twin.map.get(id); if (t) { t.position.copy(o.position); t.quaternion.copy(o.quaternion); t.scale.copy(o.scale); } }
 }
+// Many models keep a duplicate of the tail tip as a separate 3-bone chain whose root has no parent, so the tail-tip
+// mesh it carries (fin, club, spikes) sat at the model origin on the ground. The game hangs that chain on the tail:
+// find the body bone pair whose rest offsets match the chain's and parent the chain root there. Bind matrices keep the
+// original rest positions, so the skinned vertices move onto the tail.
+function attachOrphanChains(map, top) {
+  const byId = new Map(bones.map(b => [b[0], b])), kids = new Map();
+  for (const b of bones) if (b[1] !== b[0] && byId.has(b[1])) (kids.get(b[1]) || kids.set(b[1], []).get(b[1])).push(b[0]);
+  const roots = bones.filter(b => b[1] === b[0] || !byId.has(b[1])).map(b => b[0]);
+  const size = r => 1 + (kids.get(r) || []).reduce((t, c) => t + size(c), 0);
+  const main = roots.reduce((a, r) => size(r) > size(a) ? r : a, roots[0]);
+  const inMain = new Set(); const mark = r => { inMain.add(r); (kids.get(r) || []).forEach(mark); }; mark(main);
+  const off = id => { const b = byId.get(id); return [b[2], b[3], b[4]]; }, same = (u, v) => Math.abs(u[0] - v[0]) < 0.5 && Math.abs(u[1] - v[1]) < 0.5 && Math.abs(u[2] - v[2]) < 0.5;
+  const len = u => Math.hypot(u[0], u[1], u[2]);
+  for (const r of roots) {
+    if (r === main) continue;
+    const c1 = (kids.get(r) || [])[0], c2 = c1 != null ? (kids.get(c1) || [])[0] : null;
+    if (c1 == null || c2 == null || len(off(r)) > 0.5) continue;
+    const o1 = off(c1), o2 = off(c2); if (len(o2) < 1) continue;
+    // c1 must land on a body bone X whose child sits at the same offset as c2: either c1 is (almost) at the chain root
+    // (tail-tip copy hanging from X) or c1's offset is X's rest position in model space
+    let best = null;
+    for (const x of inMain) {
+      if (!(kids.get(x) || []).some(y => same(off(y), o2)) || !map.get(x)) continue;
+      const w = boneWorld[x] || new THREE.Vector3(), dw = Math.hypot(w.x - o1[0], w.y - o1[1], w.z - o1[2]);
+      const score = len(o1) < 50 ? w.z : (dw < 120 ? dw - 1e6 : null);
+      if (score == null) continue;
+      if (!best || score < best.score) best = { x, score };
+    }
+    if (best) { const g = new THREE.Group(); g.position.set(-o1[0], -o1[1], -o1[2]); map.get(best.x).add(g); g.add(map.get(r)); }   // spacer keeps the chain's own animated root position intact
+  }
+}
 function buildBones() {
   boneObjs = new Map(); skeleton = null;
   skelRoot = new THREE.Group(); modelGroup.add(skelRoot);
   if (!bones.length) return;
   for (const b of bones) { const o = new THREE.Bone(); o.position.set(b[2], b[3], b[4]); o.userData.bind = o.position.clone(); o.rotation.order = EULER_ORDER; boneObjs.set(b[0], o); }
   for (const b of bones) { const o = boneObjs.get(b[0]); const p = b[1] !== b[0] ? boneObjs.get(b[1]) : null; (p || skelRoot).add(o); }
+  attachOrphanChains(boneObjs, skelRoot);
   const maxId = Math.max(...bones.map(b => b[0]));
   const list = [], inv = [];
   for (let i = 0; i <= maxId; i++) {
@@ -1020,6 +1053,7 @@ function buildBones() {
     const map2 = new Map();
     for (const b of bones) { const o = new THREE.Bone(); o.position.set(b[2], b[3], b[4]); o.rotation.order = EULER_ORDER; map2.set(b[0], o); }
     for (const b of bones) { const o = map2.get(b[0]); const p = b[1] !== b[0] ? map2.get(b[1]) : null; (p || root2).add(o); }
+    attachOrphanChains(map2, root2);
     const list2 = []; for (let i = 0; i <= maxId; i++) { let o = map2.get(i); if (!o) { o = new THREE.Bone(); root2.add(o); } list2.push(o); }
     twin = { root: root2, map: map2, skeleton: new THREE.Skeleton(list2, inv.map(m => m.clone())), meshes: new Set(TWINS[current.monster.key].meshes) };
   }
@@ -1479,10 +1513,15 @@ function updateEffects() {
     if (x[3] !== -3) { spawns.push(x); continue; }
     for (let hi = 0; hi < hunterCount(); hi++) { const y = x.slice(); y[3] = -2; y[9] = hi; spawns.push(y); }
   }
-  const t = anim.time; let used = 0;
+  const tNow = anim.time; let used = 0;
+  const LEN = getAnim(anim.list[anim.index])?.frames || 0, CARRY = 150;
   root.updateMatrixWorld(true);
   for (const [f0, setId, part, bone, ox, oy, oz, end0, tid, hi = 0] of spawns) {
     const end = end0 == null ? undefined : end0;
+    // an effect spawned near the end of the motion keeps playing out after the motion loops back to the start
+    // (the game doesn't cut effects when the animation ends), for up to CARRY frames
+    let t = tNow;
+    if (t < f0 && anim.playing && LEN && f0 > LEN - CARRY && tNow + LEN - f0 < CARRY) t = tNow + LEN;
     if (t < f0 || (end !== undefined && t > end + 20)) continue;   // owner gone: effect stops, short grace for live particles
     let lib = fxState.mon, S = lib?.sets.get(setId);
     if (!S) { lib = fxState.common; S = lib?.sets.get(setId); }
@@ -1543,6 +1582,7 @@ function updateEffects() {
       }
       bx = _fxv.x; by = _fxv.y; bz = _fxv.z;
     }
+    if (by < 0) by = 0;   // effects never start below the ground
     for (const el of els) {
       const src = el.src === 1 && lib.meshes[el.mesh] ? lib : fxState.common;
       const mm = src?.meshes[el.mesh]; if (!mm) continue;
@@ -1702,7 +1742,7 @@ $('resetCam').onclick = () => { if (homeCam) { controls.target.copy(homeCam.targ
 // ---------- hurtboxes ----------
 const DEFAULT_COLORS = ['#00ffff', '#ffa500', '#90ee90', '#4060ff', '#a020f0', '#ffffff', '#ff7070', '#e2a0ff'];
 const partColors = [...DEFAULT_COLORS], partEnabled = new Array(8).fill(true);
-let category = 'part', selectedIdx = -1, hbEntries = [];
+let category = 'hzv', selectedIdx = -1, hbEntries = [];   // like Relial's hitbox viewer: colour by hitzone (hzv % 8) or by part
 const sphereGeo = new THREE.SphereGeometry(1, 24, 16);
 function isRealHurtbox(f, check) {
   return (check !== 0 || (f[2] & 0x12) === 0) && ((f[2] & 0x8) === 0 || (check !== 0 && (f[3] & 1) === 0))
@@ -1730,6 +1770,19 @@ const hbColor = e => {
   if (c >= 0) { const R = hzRows(); const row = R?.[e.hzv_index]; if (row) return hzHeat(row[c], c); return '#666'; }
   return partColors[(category === 'part' ? e.part_index : e.hzv_index) % 8];
 };
+// colour swatches beside each hitzone name: the same colours the hurtboxes on the model are drawn in
+// (one swatch per body part that uses this hitzone, or the heat colour when the boxes are coloured by a damage column)
+function zoneSwatches(i, ents) {
+  const seen = []; for (const e of ents) if (e.hzv_index === i) { const c = hbColor(e); if (!seen.includes(c)) seen.push(c); }
+  return seen;
+}
+// State picker only when the monster has more than one hitzone state (enraged etc.); hitzone-set picker only with variants
+function hzShowRows(H, set) {
+  const many = set.length > 1;
+  $('hzState').style.display = $('hzStateLbl').style.display = many ? '' : 'none';
+  if (!many) $('hzState').value = '0';
+  $('hzSet').parentElement.style.display = H.t.length > 1 || many ? '' : 'none';
+}
 function renderHitzones() {
   const H = hzData(), t = $('hzTable'); if (!t) return;
   const N = HZN[hzId()] || null, okName = x => x && !/^[？?]+$/.test(x.trim());
@@ -1748,11 +1801,30 @@ function renderHitzones() {
     st.innerHTML = set.map((_, i) => `<option value="${i}">${N?.sets?.[+ss.value]?.states?.[i]?.state || (i ? 'State ' + (i + 1) : 'Normal')}</option>`).join('');
     if (keep && +keep < set.length) st.value = keep;
   }
-  const R = set[+st.value] || set[0], used = new Set((findHurtboxes(current?.monster)?.entries || []).map(e => e.hzv_index));
+  const ents = findHurtboxes(current?.monster)?.entries || [];
+  const R = set[+st.value] || set[0], used = new Set(ents.map(e => e.hzv_index));
   const names = N?.sets?.[+ss.value]?.states?.[+st.value]?.names || N?.sets?.[+ss.value]?.states?.find(Boolean)?.names || N?.sets?.find(x => x?.states?.find(Boolean))?.states.find(Boolean)?.names;
-  t.innerHTML = '<tr><th>Zone</th>' + HZ_COLS.map(([n]) => `<th>${n}</th>`).join('') + '</tr>' +
-    R.map((row, i) => `<tr${used.has(i) ? '' : ' class="muted"'}><td title="hitzone ${i}">${okName(names?.[i]) ? names[i] : 'Zone ' + i}</td>` + HZ_COLS.map(([, c]) => `<td>${row[c]}</td>`).join('') + '</tr>').join('');
-  ss.parentElement.style.display = H.t.length > 1 || set.length > 1 ? '' : 'none';
+  // One row per body part, like the monster viewer: the part's hurtbox colour (same as on the model, "Part N" in the
+  // list above), the hitzone that part uses, and that hitzone's values. A part with boxes on more than one hitzone
+  // gets a row per hitzone. Hitzones no box uses are listed after, dimmed.
+  const sw = c => `<span style="display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:middle;background:${c};border:1px solid rgba(255,255,255,.35)"></span>`;
+  const zname = z => okName(names?.[z]) ? names[z] : 'Zone ' + z;
+  const pairs = [], seenP = new Set();
+  for (const e of ents) { if (e.transform_idx === 0x7d) continue; const k = e.part_index + ':' + e.hzv_index; if (seenP.has(k)) continue; seenP.add(k); pairs.push(e); }
+  pairs.sort((a, b) => a.part_index - b.part_index || a.hzv_index - b.hzv_index);
+  const vals = z => HZ_COLS.map(([, c]) => `<td>${R[z]?.[c] ?? ''}</td>`).join('');
+  if (category !== 'part') {
+    // coloured by hitzone: one row per hitzone, its swatch = the colour every box using that hitzone is drawn in
+    const zc = z => { const c = +($('hzColor')?.value ?? -1); return c >= 0 ? hzHeat(R[z][c], c) : partColors[z % 8]; };
+    t.innerHTML = '<tr><th style="text-align:left">Zone</th>' + HZ_COLS.map(([n]) => `<th>${n}</th>`).join('') + '</tr>' +
+      R.map((row, z) => `<tr${used.has(z) ? (partEnabled[z % 8] ? '' : ' class="off"') : ' class="muted"'}><td style="text-align:left;white-space:nowrap" title="hitzone ${z}${used.has(z) ? '' : ' (no hurtbox uses it)'}">${used.has(z) ? sw(zc(z)) : sw('transparent')}${zname(z)}</td>${vals(z)}</tr>`).join('');
+    hzShowRows(H, set);
+    return;
+  }
+  t.innerHTML = '<tr><th style="text-align:left">Part</th><th style="text-align:left">Zone</th>' + HZ_COLS.map(([n]) => `<th>${n}</th>`).join('') + '</tr>' +
+    pairs.map(e => `<tr${partEnabled[e.part_index % 8] ? '' : ' class="off"'}><td style="text-align:left;white-space:nowrap">${sw(hbColor(e))}Part ${e.part_index}</td><td style="text-align:left;white-space:nowrap" title="hitzone ${e.hzv_index}">${zname(e.hzv_index)}</td>${vals(e.hzv_index)}</tr>`).join('') +
+    R.map((row, z) => used.has(z) ? '' : `<tr class="muted"><td></td><td style="text-align:left;white-space:nowrap" title="hitzone ${z} (no hurtbox uses it)">${zname(z)}</td>${vals(z)}</tr>`).join('');
+  hzShowRows(H, set);
 }
 
 function buildHurtboxes() {
@@ -1768,7 +1840,7 @@ function buildHurtboxes() {
     if (e.transform_idx === 0x7d) { e._marker = true; hbEntries.push({ e, i, mesh: null }); return; }
     const real = isRealHurtbox(e.flags || [0, 0, 0, 0], check);
     const item = { e, i, real, mesh: null, order: -1 }; hbEntries.push(item);
-    if ((!real && !includeFlagged) || !partEnabled[e.part_index % 8]) return;
+    if ((!real && !includeFlagged) || !partEnabled[(category === 'part' ? e.part_index : e.hzv_index) % 8]) return;
     const base = e.transform_idx <= 0x75 ? (boneWorld[e.transform_idx]?.clone() ?? new THREE.Vector3()) : new THREE.Vector3();
     const p1 = new THREE.Vector3(...e.p1).add(base), p2 = new THREE.Vector3(...(e.p2 || e.p1)).add(base), r = e.scale;
     const col = hbColor(e);
@@ -1787,12 +1859,23 @@ function buildHurtboxes() {
   });
   applyHbOptions(); renderTable(); updateFollowers();
 }
+function curZoneNames() {
+  const N = HZN[hzId()] || null, ss = +($('hzSet')?.value || 0), st = +($('hzState')?.value || 0);
+  return N?.sets?.[ss]?.states?.[st]?.names || N?.sets?.[ss]?.states?.find(Boolean)?.names || N?.sets?.find(x => x?.states?.find(Boolean))?.states.find(Boolean)?.names || null;
+}
+function zoneLabels(i) {   // hitzones sharing a colour slot (index % 8) are joined
+  const n = curZoneNames(), H = hzRows(); if (!H) return null;
+  const ok = x => x && !/^[？?]+$/.test(x.trim());
+  const L = []; for (let z = i; z < H.length; z += 8) L.push(ok(n?.[z]) ? n[z] : 'Zone ' + z);
+  return L.join(' / ');
+}
 function renderParts(data) {
   const used = new Set((data?.entries || []).map(e => category === 'part' ? e.part_index : e.hzv_index));
   const box = $('parts'); box.innerHTML = '';
-  for (let i = 0; i < 8; i++) {
+  const nz = category === 'part' ? 8 : Math.min(8, hzRows()?.length || 8);
+  for (let i = 0; i < nz; i++) {
     const lab = document.createElement('label');
-    lab.innerHTML = `<input type="checkbox" ${partEnabled[i] ? 'checked' : ''}><input type="color" value="${partColors[i]}">${category === 'part' ? 'Part' : 'HZV'} ${i}${used.has(i) ? '' : ' <span class="muted">·</span>'}`;
+    lab.innerHTML = `<input type="checkbox" ${partEnabled[i] ? 'checked' : ''}><input type="color" value="${partColors[i]}">${category === 'part' ? 'Part ' + i : (zoneLabels(i) || 'Hitzone ' + i)}${used.has(i) ? '' : ' <span class="muted">·</span>'}`;
     const [cb, col] = lab.querySelectorAll('input');
     cb.onchange = () => { partEnabled[i] = cb.checked; buildHurtboxes(); };
     col.oninput = () => { partColors[i] = col.value; buildHurtboxes(); };
@@ -1800,6 +1883,7 @@ function renderParts(data) {
   }
 }
 ['hzColor', 'hzSet', 'hzState'].forEach(id => $(id).onchange = () => { renderHitzones(); buildHurtboxes(); });
+
 $('partsAll').onclick = () => { const all = partEnabled.every(Boolean); partEnabled.fill(!all); buildHurtboxes(); };
 function renderTable() {
   const t = $('hbTable');
@@ -1818,12 +1902,10 @@ function select(it) {
   const box = $('sel');
   if (!it) { box.style.display = 'none'; renderTable(); return; }
   const e = it.e; box.style.display = 'block';
-  box.textContent = `Hurtbox #${it.i}  (order ${it.order})
-bone ${e.transform_idx}   ${e.is_capsule ? 'capsule' : 'sphere'}   r ${e.scale.toFixed(1)}
-part ${e.part_index}   hitzone ${e.hzv_index}${it.real ? '' : '   (conditional)'}
-flags [${(e.flags || []).map(f => '0x' + f.toString(16)).join(', ')}]
-p1 ${e.p1.map(v => v.toFixed(1)).join(', ')}
-p2 ${(e.p2 || []).map(v => v.toFixed(1)).join(', ')}`;
+  // clicked hurtbox: just its hitzone and that hitzone's values for the selected state/set
+  const R = hzRows(), row = R?.[e.hzv_index], nm = curZoneNames()?.[e.hzv_index];
+  const name = nm && !/^[？?]+$/.test(nm.trim()) ? nm : 'Hitzone ' + e.hzv_index;
+  box.textContent = row ? name + '\n' + HZ_COLS.map(([n, c]) => n.padEnd(6) + String(row[c]).padStart(4)).join('\n') : name + '\n(no hitzone values for this monster)';
   renderTable();
 }
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let downAt = null;
