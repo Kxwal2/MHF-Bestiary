@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<title>MHFZ Bestiary</title>
+<style>
+  :root {
+    --panel: rgb(26, 24, 26); --panel-2: #2a2628; --line: #3a3436; --text: #e9e4e4; --dim: #9a9091;
+    --red: #c4161c; --red-2: #7a0808; --accent: #e23a3a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--text);
+    font: 13px/1.4 "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: #3c3c40; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; }
+  .panel { position: absolute; background: linear-gradient(to top right, #7a0808 0%, #3a0303 45%, #000 100%); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+  /* left rail */
+  #rail { left: 14px; top: 14px; display: flex; flex-direction: column; gap: 10px; background: none; border: none; box-shadow: none; }
+  .rail-group { background: linear-gradient(to top right, #7a0808 0%, #3a0303 45%, #000 100%); border-radius: 8px; padding: 4px; display: flex; flex-direction: column; gap: 4px; border: 1px solid rgba(255,255,255,0.06); }
+  .rail-btn { width: 38px; height: 38px; border-radius: 6px; border: none; background: transparent; color: var(--text); cursor: pointer; display: grid; place-items: center; }
+  .rail-btn:hover { background: #3a3234; }
+  .rail-btn.on { background: var(--red); }
+  .rail-btn svg { width: 22px; height: 22px; }
+  /* list */
+  #listPanel { left: 72px; top: 14px; width: 300px; bottom: 14px; max-height: 760px; display: flex; flex-direction: column; padding: 12px 12px 8px; }
+  .ptitle { font-weight: 600; font-size: 14px; margin: 2px 2px 8px; }
+  #search { background: transparent; border: none; border-bottom: 1px solid #5a5052; color: var(--text); padding: 5px 2px; font: inherit; outline: none; }
+  #search:focus { border-color: var(--accent); }
+  .filters { display: flex; gap: 4px; margin: 8px 0 2px; }
+  .chip { background: var(--panel-2); border: 1px solid var(--line); color: var(--dim); border-radius: 12px; padding: 2px 10px; font-size: 11px; cursor: pointer; }
+  .chip.on { color: #fff; border-color: var(--red); background: rgba(196,22,28,0.25); }
+  .count { text-align: right; font-size: 10px; color: var(--dim); margin: 4px 2px; }
+  #list { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; background: #fff0; }
+  #list li { padding: 4px 8px; border-radius: 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+  #list li:hover { background: #352e30; }
+  #list li.on { background: var(--red); color: #fff; }
+  #list li .tag { display: inline-block; min-width: 68px; color: var(--dim); font-size: 11px; font-weight: 600; }
+  #list li.on .tag { color: #ffd0d0; }
+  #list li .hb { float: right; color: #ffb3b3; font-size: 10px; }
+  #list::-webkit-scrollbar { width: 8px; } #list::-webkit-scrollbar-thumb { background: #4a4042; border-radius: 4px; }
+  /* settings panels (share the list slot) */
+  .side { left: 72px; top: 14px; width: 300px; max-height: calc(100% - 28px); overflow: auto; padding: 12px; display: none; }
+  .side h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--dim); margin: 14px 2px 6px; font-weight: 600; }
+  label.row { display: flex; align-items: center; gap: 8px; margin: 4px 2px; cursor: pointer; }
+  input[type=checkbox], input[type=radio] { accent-color: var(--red); }
+  .slider { display: grid; grid-template-columns: 92px 1fr 34px; align-items: center; gap: 6px; margin: 5px 2px; }
+  .slider input { width: 100%; accent-color: var(--red); }
+  .slider span:last-child { text-align: right; color: var(--dim); font-size: 11px; }
+  button, input, select { font-family: inherit; }
+  select, .btn { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; font: inherit; cursor: pointer; }
+  .btn { display: block; text-align: center; margin: 6px 0; }
+  .btn:hover, select:hover { border-color: var(--accent); }
+  input[type=file] { display: none; }
+  #meshList label { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 2px 2px; cursor: pointer; }
+  #meshList .dup { color: #f0b040; font-size: 10px; }
+  #parts { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; margin: 4px 2px; }
+  #parts label { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+  #parts input[type=color] { width: 20px; height: 16px; padding: 0; border: none; background: none; }
+  .muted { color: var(--dim); font-size: 11px; }
+  table.hb { width: 100%; border-collapse: collapse; font: 11px ui-monospace, Consolas, monospace; }
+  table.hb td, table.hb th { padding: 2px 3px; border-bottom: 1px solid #332d2f; text-align: right; }
+  table.hb th { color: var(--dim); font-weight: 500; position: sticky; top: 0; background: #221e20; }
+  table.hb tr { cursor: pointer; } table.hb tr.sel { background: rgba(196,22,28,0.35); } table.hb tr.off { opacity: .4; }
+  #hbTableWrap { max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 5px; }
+  .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 3px; }
+  /* details */
+  #details { right: 14px; top: 14px; width: 300px; padding: 12px; }
+  .dhead { display: flex; gap: 10px; align-items: center; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .dicon { width: 44px; height: 44px; border-radius: 6px; background: linear-gradient(135deg, var(--red-2), #1a0505); display: grid; place-items: center; flex: none; }
+  .dicon svg { width: 28px; height: 28px; }
+  .dname { font-weight: 700; font-size: 15px; }
+  .did { color: var(--dim); font-size: 10px; }
+  .stats { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 4px 10px; margin-top: 10px; font-size: 12px; }
+  .stats .k { color: var(--dim); } .stats .v { text-align: right; font-weight: 600; }
+  .v.red { color: #ff5a5a; } .v.gold { color: #f0b040; }
+  #modelSelWrap { margin-top: 10px; }
+  .forms { display: flex; flex-wrap: wrap; gap: 6px; }
+  .forms button { background: #0d0d0e; border: 1px solid #2c2c2e; color: #ddd; border-radius: 7px; padding: 6px 10px; cursor: pointer; font: inherit; font-weight: 600; }
+  .forms button.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .anim { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; position: relative; }
+  #details > .anim { margin-top: 0; border-top: 0; padding-top: 0; }
+  .anim-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+  .anim-title svg { width: 20px; height: 20px; }
+  .arow { display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; margin-bottom: 8px; }
+  .abtn { height: 40px; background: #0d0d0e; border: 1px solid #2c2c2e; border-radius: 8px; color: #fff; cursor: pointer; display: grid; place-items: center; font: inherit; font-weight: 700; padding: 0; }
+  .abtn:hover { border-color: #4a4a4e; }
+  .abtn svg { width: 16px; height: 16px; }
+  .asel { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; }
+  .asel span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+  .asel svg { width: 12px; height: 16px; opacity: .7; flex: none; }
+  .ascrub { height: 40px; background: #0d0d0e; border: 1px solid #2c2c2e; border-radius: 8px; display: flex; align-items: center; padding: 0 12px; }
+  .ascrub input { width: 100%; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: #2c2c2e; outline: none; }
+  .ascrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #c3c3cc; cursor: pointer; }
+  .ascrub input::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #c3c3cc; border: none; cursor: pointer; }
+  .aframe { text-align: center; color: var(--dim); font-size: 11px; margin-top: -2px; }
+  .amenu { display: none; position: absolute; left: 30px; right: 30px; top: 92px; z-index: 20; background: linear-gradient(to top right, #4a0505 0%, #200202 45%, #000 100%); border: 1px solid #2c2c2e; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+  .amenu.open { display: block; }
+  .asearch { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #2c2c2e; }
+  .asearch svg { width: 18px; height: 18px; opacity: .7; flex: none; }
+  .asearch input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font: inherit; font-size: 14px; }
+  #aList { list-style: none; margin: 0; padding: 4px 0; max-height: 300px; overflow: auto; }
+  #aList li { padding: 7px 12px 7px 34px; cursor: pointer; position: relative; font-size: 14px; }
+  #aList li:hover { background: #1c1c1f; }
+  #aList li.on::before { content: "✓"; position: absolute; left: 12px; color: #ddd; }
+  #aList li .muted { margin-left: 6px; }
+  #aList li .hint { color: #8a8a90; font-size: 12px; margin-left: 8px; }
+  #aList li .ren { position: absolute; right: 10px; top: 5px; opacity: 0; color: #aaa; background: none; border: 0; cursor: pointer; font-size: 13px; }
+  #aList li:hover .ren { opacity: 1; }
+  #aList li input { width: 70%; background: #1c1c1f; color: #eee; border: 1px solid #3a3a3e; border-radius: 4px; padding: 2px 6px; font: inherit; }
+  .afoot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 12px; border-top: 1px solid #2c2c2e; font-size: 12px; color: #8a8a90; }
+  .afoot button { background: #1c1c1f; color: #ddd; border: 1px solid #3a3a3e; border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit; }
+  #sel { margin-top: 10px; font: 11px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; background: #1a1718; border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; display: none; }
+  #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #fff; background: rgba(0,0,0,.55); padding: 8px 14px; border-radius: 6px; display: none; }
+  #toast { display: none; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); color: var(--dim); font-size: 12px; text-shadow: 0 1px 2px #000; pointer-events: none; }
+  .lbl { color: #fff; font: 700 11px system-ui; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
+  .bonelbl { color: #ffd0a0; font: 10px monospace; text-shadow: 0 0 2px #000; pointer-events: none; }
+  @media (max-width: 760px) { #details { top: auto; bottom: 14px; width: auto; left: 72px; } #listPanel, .side { width: auto; right: 14px; bottom: 210px; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">
+{ "imports": {
+  "three": "./three/build/three.module.js",
+  "three/addons/": "./three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="rail" class="panel">
+  <div class="rail-group">
+    <button class="rail-btn on" data-panel="listPanel" title="Monsters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-1 3-4 3-7 0-3 2-6 5-6s5 3 5 6c0 3 1 6 3 7"/><path d="M8 5 6 2M16 5l2-3"/><circle cx="10" cy="10" r=".8" fill="currentColor"/><circle cx="14" cy="10" r=".8" fill="currentColor"/><path d="M10 14h4"/></svg>
+    </button>
+  </div>
+  <div class="rail-group">
+    <button class="rail-btn" data-panel="hbPanel" title="Hurtboxes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5"/><rect x="11" y="11" width="9" height="9" rx="4.5"/></svg>
+    </button>
+    <button class="rail-btn" data-panel="viewPanel" title="Display">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+  <div class="rail-group" style="display:none">
+    <button class="rail-btn" data-panel="filePanel" title="Load files">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13l3-3 3 3"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="listPanel" class="panel">
+  <div class="ptitle">Monsters</div>
+  <input id="search" type="text" placeholder="Search..." autocomplete="off">
+  <ul id="list" style="margin-top:8px"></ul>
+</div>
+
+<div id="hbPanel" class="panel side">
+  <div class="ptitle">Hurtboxes</div>
+  <div class="dhead">
+    <div class="dicon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2-1 3-4 3-7 0-3 2-6 5-6s5 3 5 6c0 3 1 6 3 7"/><path d="M8 5 6 2M16 5l2-3"/><path d="M10 14h4"/></svg></div>
+    <div><div class="dname" id="dName">None</div><div class="did" id="dId">Pick a monster from the list</div><div class="muted" id="dKind"></div></div>
+  </div>
+  <div class="stats">
+    <span class="k">Models</span><span class="v" id="sModels">0</span>
+    <span class="k">Bones</span><span class="v" id="sBones">0</span>
+    <span class="k">Hurtboxes</span><span class="v red" id="sHb">0</span>
+    <span class="k">Parts</span><span class="v gold" id="sParts">0</span>
+  </div>
+  <div id="modelSelWrap"><select id="modelSel"></select></div>
+  <div id="formWrap" style="margin-top:8px;display:none"><div class="muted" style="margin:0 2px 4px">Form</div><div id="forms" class="forms"></div></div>
+  <div style="border-top:1px solid var(--line);margin:10px 0 8px"></div>
+  <div id="hbSource" class="muted" style="display:none"></div>
+  <input id="hbInput" type="file" accept=".json" multiple>
+  <label class="row"><input type="checkbox" id="showHb" checked> Show hurtboxes</label>
+  <label class="row"><input type="checkbox" id="showAtk" checked> Show attack hitboxes (during attacks)</label>
+  <label class="row" style="display:none"><input type="checkbox" id="showAtkInfo"> Hitbox inspector (game values)</label>
+  <label class="row" style="display:none" title="Moves where the game code itself moves the monster (lunges, leaps, back-steps), on top of the animation"><input type="checkbox" id="codeMove" checked> Code-driven movement</label>
+  <div id="atkInfo" class="muted" style="display:none;font-size:11px;font-family:monospace;white-space:pre-wrap;max-height:180px;overflow:auto"></div>
+  <label class="row"><input type="checkbox" id="showFx" checked> Show in-game effects</label>
+  <label class="row" style="display:none"><input type="checkbox" id="showHunter"> Show hunter</label>
+  <div class="row" style="display:none;gap:6px;align-items:center"><span class="muted">Hunter at</span><select id="hunterDir" title="Where the hunter stands when the move starts . Moves that aim at the hunter are traced from the game code for each position.">
+    <option value="0">0° (in front)</option><option value="1">45°</option><option value="2">90°</option><option value="3">135°</option><option value="4">180° (behind)</option><option value="5">225°</option><option value="6">270°</option><option value="7">315°</option></select></div>
+  <div class="row" style="display:none;gap:6px;align-items:center"><span class="muted">Hunters</span><select id="hunterCount" title="Party size: attacks the game aims at every hunter (e.g. Kirin's lightning) are shown on each one"><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+  <div class="row" style="display:none;gap:6px;align-items:center"><span class="muted">Distance</span><select id="hunterRing"><option value="0">Near (7 m)</option><option value="1" selected>Mid (20 m)</option><option value="2">Far (45 m)</option></select></div>
+  <div id="aiBox" style="display:none;margin:4px 0 6px;font-size:12px">
+    <div class="row" style="gap:6px;align-items:center"><b>Next move (AI script)</b><label style="margin-left:auto"><input type="checkbox" id="aiRage"> Enraged</label></div>
+    <div id="aiList" class="muted"></div>
+  </div>
+  <label class="row"><input type="checkbox" id="hbNumbers"> Show numbers (iteration order)</label>
+  <label class="row"><input type="checkbox" id="hbOnTop"> Draw on top</label>
+  <label class="row" style="display:none"><input type="checkbox" id="hbFlagged"> Include flag-conditional boxes</label>
+  <div class="slider"><span>Opacity</span><input id="hbOpacity" type="range" min="0.05" max="1" step="0.05" value="0.45"><span id="hbOpacityV">0.45</span></div>
+  <h3>Parts</h3>
+  <button class="btn" id="partsAll">All / none</button>
+  <div id="parts"></div>
+  <h3>Hitzones</h3>
+  <div id="hzBox" class="muted" style="font-size:12px">
+    <div class="row" style="display:none"><span class="muted">Color by</span><select id="hzColor"><option value="-1">Part</option><option value="0">Cut</option><option value="1">Impact</option><option value="2">Shot</option><option value="3">Fire</option><option value="4">Water</option><option value="6">Thunder</option><option value="5">Ice</option><option value="7">Dragon</option><option value="8">Stun</option></select></div>
+    <div class="row" style="gap:6px;align-items:center"><span class="muted">State</span><select id="hzState"></select><span class="muted">Set</span><select id="hzSet"></select></div>
+    <div style="overflow:auto"><table class="hb" id="hzTable"></table></div>
+  </div>
+  <h3 style="display:none">Table</h3>
+  <div id="hbTableWrap" style="display:none"><table class="hb" id="hbTable"></table></div>
+</div>
+
+<div id="viewPanel" class="panel side">
+  <div class="ptitle">Display</div>
+  <label class="row"><input type="checkbox" id="showModel" checked> Show model</label>
+  <label class="row"><input type="checkbox" id="texOn" checked> Textures</label>
+  <label class="row"><input type="checkbox" id="wire"> Wireframe</label>
+  <label class="row"><input type="checkbox" id="showSkel"> Skeleton</label>
+  <label class="row"><input type="checkbox" id="showBoneIds"> Bone numbers</label>
+  <label class="row"><input type="checkbox" id="showGrid" checked> Floor grid</label>
+  <label class="row" title="Some moves hide the monster by sinking it far below the ground; the game's solid ground hides it, so the model is cut at the floor during those moves"><input type="checkbox" id="hideUnderground" checked> Hide below ground</label>
+  <label class="row" style="display:none"><input type="checkbox" id="autoRotate"> Auto-rotate</label>
+  <div class="slider"><span>Lighting</span><select id="lightMode"><option value="A">In-game rig A</option><option value="B">In-game rig B</option><option value="viewer">Viewer (bright)</option></select></div>
+  <div class="slider"><span>Brightness</span><input id="bright" type="range" min="0.5" max="5" step="0.1" value="2.4"><span id="brightV">2.4</span></div>
+  <div class="slider"><span>Model opacity</span><input id="modelOpacity" type="range" min="0.05" max="1" step="0.05" value="1"><span id="modelOpacityV">1</span></div>
+  <div class="slider" style="display:none"><span>Size %</span><input id="sizePct" type="range" min="50" max="200" step="1" value="100"><span id="sizePctV">100</span></div>
+  <button class="btn" id="resetCam">Reset camera</button>
+  <h3>Advanced</h3>
+  <label class="row"><input type="checkbox" id="showMeshToggles"> Show individual mesh toggles</label>
+  <div id="meshAdv" style="display:none">
+    <label class="row"><input type="checkbox" id="autoDup" checked> Auto-hide overlapping meshes (when no preset exists)</label>
+    <div id="meshList"></div>
+  </div>
+</div>
+
+<div id="filePanel" class="panel side">
+  <div class="ptitle">Load files</div>
+  <p class="muted">Monsters on this site load automatically. You can also open your own extracted <b>emmodel-hd</b> folder to view models straight from disk, or add hurtbox files exported by the hurtbox exporter plugin.</p>
+  <label class="btn">Open local model folder…<input id="dirInput" type="file" webkitdirectory multiple></label>
+  <label class="btn">Load hurtbox files (.json)…<input id="hbInput2" type="file" accept=".json" multiple></label>
+  <p class="muted">Tip: you can also drop .json hurtbox files anywhere on the page.</p>
+</div>
+
+<div id="details" class="panel">
+  <div class="anim" id="animBox">
+    <div class="anim-title">Animations</div>
+    <div class="arow">
+      <button class="abtn" id="aPrev" title="Previous animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="abtn asel" id="aSel"><span id="aName">No animations</span><svg viewBox="0 0 12 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6l4-4 4 4M2 12l4 4 4-4"/></svg></button>
+      <button class="abtn" id="aNext" title="Next animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="arow">
+      <button class="abtn" id="aPlay" title="Play / pause"><svg id="aPlayIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <div class="ascrub"><input type="range" id="aScrub" min="0" max="1" step="0.01" value="0"></div>
+      <button class="abtn" id="aSpeed" title="Playback speed">1x</button>
+    </div>
+    <div class="aframe" id="aFrame"></div>
+    <div class="amenu" id="aMenu">
+      <div class="asearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="aSearch" placeholder="Search animations" autocomplete="off"></div>
+      <ul id="aList"></ul>
+      <div class="afoot"><span>✎ to name a motion</span><button id="aExport" title="Copy every name you've typed, to send back">Copy names</button></div>
+    </div>
+  </div>
+  <div id="sel"></div>
+</div>
+
+<div id="loading">Loading…</div>
+<div id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TGALoader } from 'three/addons/loaders/TGALoader.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+// Parser for Monster Hunter Frontier .fmod / .fskl (port of AsteriskAmpersand's importer)
+const LEAF = {
+  0x00030000: 'strip', 0x00040000: 'strip', 0x00050000: 'u32', 0x00060000: 'u32',
+  0x00070000: 'v3', 0x00080000: 'v3', 0x000A0000: 'v2', 0x000B0000: 'v4',
+  0x000C0000: 'weight', 0x00100000: 'u32', 0x40000001: 'bone',
+};
+function readBlock(dv, off, forced) {
+  const type = dv.getUint32(off, true), count = dv.getInt32(off + 4, true), size = dv.getUint32(off + 8, true);
+  const blk = { type, count, size, off, children: [], data: [] };
+  let p = off + 12; const end = off + size;
+  let leaf = LEAF[type];
+  if (type === 0x00020000) { return blk; }
+  if (forced) leaf = forced;
+  if (type === 9 || type === 0xA) {
+    for (let i = 0; i < count && p < end; i++) { const c = readBlock(dv, p, type === 9 ? 'mat' : 'tex'); blk.children.push(c); p += c.size || 12; }
+    return blk;
+  }
+  if (!leaf) {
+    if (![1, 2, 4, 5, 0xC0000000].includes(type)) return blk;
+    for (let i = 0; i < count && p < end; i++) { const c = readBlock(dv, p); blk.children.push(c); p += c.size || 12; }
+    return blk;
+  }
+  for (let i = 0; i < count; i++) {
+    switch (leaf) {
+      case 'strip': { const n = dv.getUint32(p, true) & 0xFFFFFFF; p += 4; const ids = new Uint32Array(n);
+        for (let k = 0; k < n; k++) { ids[k] = dv.getUint32(p, true); p += 4; } blk.data.push(ids); break; }
+      case 'u32': blk.data.push(dv.getUint32(p, true)); p += 4; break;
+      case 'v2': blk.data.push([dv.getFloat32(p, true), dv.getFloat32(p + 4, true)]); p += 8; break;
+      case 'v3': blk.data.push([dv.getFloat32(p, true), dv.getFloat32(p + 4, true), dv.getFloat32(p + 8, true)]); p += 12; break;
+      case 'v4': blk.data.push([0, 4, 8, 12].map(o => dv.getFloat32(p + o, true))); p += 16; break;
+      case 'weight': { const n = dv.getUint32(p, true); p += 4; const w = [];
+        for (let k = 0; k < n; k++) { w.push([dv.getUint32(p, true), dv.getFloat32(p + 4, true) / 100]); p += 8; } blk.data.push(w); break; }
+      case 'bone': { const f = o => dv.getFloat32(p + o, true), i32 = o => dv.getInt32(p + o, true);
+        blk.data.push({ nodeID: i32(0), parentID: i32(4), leftChild: i32(8), rightSibling: i32(12),
+          vec1: [16, 20, 24, 28].map(f), vec2: [32, 36, 40, 44].map(f), pos: [48, 52, 56, 60].map(f),
+          chainID: dv.getUint32(p + 68, true) }); p += 72 + 46 * 4; break; }
+      case 'tex': blk.data.push({ imageID: dv.getUint32(p, true), width: dv.getUint32(p + 4, true), height: dv.getUint32(p + 8, true) }); p += 256; break;
+      case 'mat': { const tc = dv.getUint32(p + 52, true); const ix = [];
+        for (let k = 0; k < tc; k++) ix.push(dv.getUint32(p + 256 + k * 4, true)); blk.data.push({ textureIndices: ix }); p = end; break; }
+    }
+  }
+  return blk;
+}
+function parseFMod(buf) {
+  const dv = new DataView(buf.buffer || buf, buf.byteOffset || 0, buf.byteLength);
+  const root = readBlock(dv, 0);
+  const [, meshRoot, matRoot, texRoot] = root.children;
+  const textures = texRoot ? texRoot.children.map(t => t.data[0]) : [];
+  const materials = matRoot ? matRoot.children.map(m => ({ textureIndices: (m.data[0]?.textureIndices || []).map(i => textures[i]?.imageID) })) : [];
+  const meshes = meshRoot.children.map(obj => {
+    const m = { faces: [], stripLens: [] };
+    for (const c of obj.children) {
+      switch (c.type) {
+        case 5: for (const arr of c.children) for (const s of arr.data) {
+          let tris = 0;
+          for (let w = 0; w + 2 < s.length; w++) { const a = s[w], b = s[w + 1], d = s[w + 2];
+            if (w % 2 === 0) m.faces.push(d, b, a); else m.faces.push(a, b, d); tris++; }
+          m.stripLens.push(Math.max(0, s.length - 2)); } break;
+        case 0x50000: m.materialList = c.data; break;
+        case 0x60000: m.materialMap = c.data; break;
+        case 0x70000: m.vertices = c.data; break;
+        case 0x80000: m.normals = c.data; break;
+        case 0xA0000: m.uvs = c.data; break;
+        case 0xC0000: m.weights = c.data; break;
+        case 0x100000: m.boneRemap = c.data; break;
+      }
+    }
+    // per-triangle material
+    m.faceMaterial = [];
+    if (m.materialMap) m.materialMap.forEach((mm, i) => { for (let k = 0; k < (m.stripLens[i] || 0); k++) m.faceMaterial.push(mm); });
+    return m;
+  });
+  return { meshes, materials, textures };
+}
+function parseFSkl(buf) {
+  const dv = new DataView(buf.buffer || buf, buf.byteOffset || 0, buf.byteLength);
+  const root = readBlock(dv, 0);
+  const bones = [];
+  for (const c of root.children.slice(1)) for (const b of (c.data.length ? c.data : c.children.flatMap(x => x.data))) bones.push(b);
+  return bones;
+}
+
+
+const NAMES = {"1": ["Rathian", 1], "2": ["Fatalis", 1], "3": ["Kelbi", 0], "4": ["Mosswine", 0], "5": ["Bullfango", 0], "6": ["Yian Kut-Ku", 1], "7": ["Lao-Shan Lung", 1], "8": ["Cephadrome", 1], "9": ["Felyne", 0], "10": ["Veggie Elder", 0], "11": ["Rathalos", 1], "12": ["Aptonoth", 0], "13": ["Genprey", 0], "14": ["Diablos", 1], "15": ["Khezu", 1], "16": ["Velociprey", 0], "17": ["Gravios", 1], "18": ["Felyne?", 0], "19": ["Vespoid", 0], "20": ["Gypceros", 1], "21": ["Plesioth", 1], "22": ["Basarios", 1], "23": ["Melynx", 0], "24": ["Hornetaur", 0], "25": ["Apceros", 0], "26": ["Monoblos", 1], "27": ["Velocidrome", 1], "28": ["Gendrome", 1], "29": ["Rocks", 0], "30": ["Ioprey", 0], "31": ["Iodrome", 1], "32": ["Poogies", 0], "33": ["Kirin", 1], "34": ["Cephalos", 0], "35": ["Giaprey / Giadrome", 0], "36": ["Crimson Fatalis", 1], "37": ["Pink Rathian", 1], "38": ["Blue Yian Kut-Ku", 1], "39": ["Purple Gypceros", 1], "40": ["Yian Garuga", 1], "41": ["Silver Rathalos", 1], "42": ["Gold Rathian", 1], "43": ["Black Diablos", 1], "44": ["White Monoblos", 1], "45": ["Red Khezu", 1], "46": ["Green Plesioth", 1], "47": ["Black Gravios", 1], "48": ["Daimyo Hermitaur", 1], "49": ["Azure Rathalos", 1], "50": ["Ashen Lao-Shan Lung", 1], "51": ["Blangonga", 1], "52": ["Congalala", 1], "53": ["Rajang", 1], "54": ["Kushala Daora", 1], "55": ["Shen Gaoren", 1], "56": ["Great Thunderbug", 0], "57": ["Shakalaka", 0], "58": ["Yama Tsukami", 1], "59": ["Chameleos", 1], "60": ["Rusted Kushala Daora", 1], "61": ["Blango", 0], "62": ["Conga", 0], "63": ["Remobra", 0], "64": ["Lunastra", 1], "65": ["Teostra", 1], "66": ["Hermitaur", 0], "67": ["Shogun Ceanataur", 1], "68": ["Bulldrome", 1], "69": ["Anteka", 0], "70": ["Popo", 0], "71": ["White Fatalis", 1], "72": ["Yama Tsukami", 1], "73": ["Ceanataur", 0], "74": ["Hypnocatrice", 1], "75": ["Lavasioth", 1], "76": ["Tigrex", 1], "77": ["Akantor", 1], "78": ["Bright Hypnoc", 1], "79": ["Red Lavasioth", 1], "80": ["Espinas", 1], "81": ["Flaming Espinas", 1], "82": ["Silver Hypnoc", 1], "83": ["Akura Vashimu", 1], "84": ["Akura Jebia", 1], "85": ["Berukyurosu", 1], "86": ["Cactus", 0], "87": ["Gorge Objects", 0], "88": ["Gorge Rocks", 0], "89": ["Pariapuria", 1], "90": ["White Espinas", 1], "91": ["Kamu Orugaron", 1], "92": ["Nono Orugaron", 1], "93": ["Raviente", 1], "94": ["Dyuragaua", 1], "95": ["Doragyurosu", 1], "96": ["Gurenzeburu", 1], "97": ["Burukku", 0], "98": ["Erupe", 0], "99": ["Rukodiora", 1], "100": ["UNKNOWN", 1], "101": ["Gogomoa", 1], "102": ["Kokomoa", 0], "103": ["Taikun Zamuza", 1], "104": ["Abiorugu", 1], "105": ["Kuarusepusu", 1], "106": ["Odibatorasu", 1], "107": ["Disufiroa", 1], "108": ["Rebidiora", 1], "109": ["Anorupatisu", 1], "110": ["Hyujikiki", 1], "111": ["Midogaron", 1], "112": ["Giaorugu", 1], "113": ["Mi Ru", 1], "114": ["Farunokku", 1], "115": ["Pokaradon", 1], "116": ["Shantien", 1], "117": ["Pokara", 0], "118": ["Dummy", 0], "119": ["Goruganosu", 1], "120": ["Aruganosu", 1], "121": ["Baruragaru", 1], "122": ["Zerureusu", 1], "123": ["Gougarf", 1], "124": ["Uruki", 0], "125": ["Forokururu", 1], "126": ["Meraginasu", 1], "127": ["Diorex", 1], "128": ["Garuba Daora", 1], "129": ["Inagami", 1], "130": ["Varusaburosu", 1], "131": ["Poborubarumu", 1], "132": ["1st District Duremudira", 1], "133": ["UNK", 0], "134": ["Felyne", 0], "135": ["Blue NPC", 0], "136": ["UNK", 0], "137": ["Cactus", 0], "138": ["Veggie Elders", 0], "139": ["Gureadomosu", 1], "140": ["Harudomerugu", 1], "141": ["Toridcless", 1], "142": ["Gasurabazura", 1], "143": ["Kusubami", 0], "144": ["Yama Kurai", 1], "145": ["2nd District Duremudira", 1], "146": ["Zinogre", 1], "147": ["Deviljho", 1], "148": ["Brachydios", 1], "149": ["Berserk Raviente", 1], "150": ["Toa Tesukatora", 1], "151": ["Barioth", 1], "152": ["Uragaan", 1], "153": ["Stygian Zinogre", 1], "154": ["Guanzorumu", 1], "155": ["Musou Deviljho", 1], "156": ["UNK", 0], "157": ["Egyurasu", 0], "158": ["Voljang", 1], "159": ["Nargacuga", 1], "160": ["Keoaruboru", 1], "161": ["Zenaserisu", 1], "162": ["Gore Magala", 1], "163": ["Musou Nargacuga", 1], "164": ["Shagaru Magala", 1], "165": ["Amatsu", 1], "166": ["Elzelion", 1], "167": ["Musou Duremudira", 1], "168": ["Rocks", 0], "169": ["Seregios", 1], "170": ["Bogabadorumu", 1], "171": ["Unknown Blue Barrel", 0], "172": ["Musou Bogabadorumu", 1], "173": ["Costumed Uruki", 0], "174": ["Musou Zerureusu", 1], "175": ["PSO2 Rappy", 0], "176": ["King Shakalaka", 1]};           // id -> [name, large]
+const monsterName = id => NAMES[id]?.[0] || `Unknown #${id}`;
+const isLarge = id => !!NAMES[id]?.[1];
+const VARIANT_LABEL = { b: 'Hardcore (HC)', c: 'Variant C', d: 'Variant D', e: 'Zenith' };
+const NAME_OVERRIDE = {
+  em166_d: 'Extreme Elzelion', em154_d: 'Extreme Guanzorumu', em146_b: 'Extreme Zinogre', em155_c: 'Flame Tyrant Deviljho', em006_c: 'Event Yian Kut-Ku',
+  em095_c: 'Supremacy Doragyurosu', em089_c: 'Supremacy Pariapuria', em065_c: 'Supremacy Teostra',
+  em002_c: 'Fatalis (G-Rank)', em071_c: 'White Fatalis (G-Rank)', em036_c: 'Crimson Fatalis (G-Rank)',
+  em021_c: 'Fishman', em041_c: 'Silver Rathalos (G-Rank)', em042_c: 'Gold Rathian (G-Rank)',
+  em101_c: 'Event Gogomoa', em107_d: 'Upper Shiten Disufiroa', em100_d: 'Upper Shiten Unknown', em113_b: 'Extreme Mi Ru', em155_b: 'Extreme Deviljho', em155: 'Savage Deviljho', em093_b: 'Violent Raviente'
+};
+function displayName(m) {
+  if (NAME_OVERRIDE[m.key]) return NAME_OVERRIDE[m.key];
+  let n = monsterName(m.id);
+  if (/^Musou /i.test(n)) n = 'Extreme ' + n.slice(6);
+  if (m.variant === 'b') return 'HC ' + n;
+  if (m.variant === 'e') return 'Zenith ' + n;
+  if (m.variant) return `${n} (${m.variant.toUpperCase()})`;
+  return n;
+}
+// Mesh setups: default = meshes shown; hide = meshes hidden from the full set; states = extra named setups
+const MESH_PRESETS = {"em059":{"default":[0,1,2,3,4]},"em059_b":{"default":[0,1,2,3,4]},"em075":{"default":[0,1,2,3,5]},"em075_b":{"default":[0,1,2,3,5]},"em076_b":{"default":[1,3,4,5,6]},"em079":{"default":[0,1,2,3,5]},"em079_b":{"default":[0,1,2,3,5]},"em107":{"default":[0,1,2,3,4,5,9]},"em107_d":{"default":[0,1,2,3,4,5,9]},"em089_c":{"default":[0,1,2,3,8]},"em174":{"default":[0,2,3,4,5,6]},"em172":{"default":[0,2]},"em167":{"default":[0,1,2,4]},"em166_d":{"default":[0,1,2,3,4,10,11,12,13,15],"states":{"Powered up":[0,1,2,3,4,6,16,17,18,19,22,23,24,25,26,27,31,32,33]}},"em166":{"default":[0,1,2,3,4,10,11,12,13],"states":{"Powered up":[0,1,2,3,4,12,13,22,23,24,25,26]}},"em165":{"default":[0,1,2,3,4,13,14,17,18,19,20,21,22,23,24,27,28,29,33]},"em164":{"default":[0,1,2,3,4,5,7,8,9,11,14,15,16,18]},"em163":{"default":[13,14,15,16,17]},"em162":{"default":[0,1,2,3,4,5,6,8,9],"states":{"Enrage":[0,1,2,3,4,5,6,7,8,9],"True Frenzy":[1,2,8,9,11,12,13,14,15,16,17]}},"em161":{"default":[0,2,3,4]},"em160":{"default":[0,1,2,3,6,7,8,9,10,12]},"em159":{"default":[0,1,2,3,4],"states":{"Enrage":[1,25,26]}},"em158":{"default":[0,2]},"em154_d":{"default":[0,2,3,8,9]},"em154":{"default":[0,2,3]},"em153":{"default":[0,2,3,4,7,8,9]},"em152":{"default":[0,2,3,6,9]},"em151":{"default":[0,2,3,6,10,12]},"em150":{"default":[0,3,4,5,6,7,8]},"em149":{"default":[0,1,2,3,4,5,6,7,8]},"em148":{"default":[0,2,5,7,9]},"em147":{"default":[0,2,3]},"em146_b":{"default":[0,1,2,3,4,8,15]},"em146":{"default":[0,2,3,4,7,8,16]},"em145":{"default":[0,1,2,3],"states":{"Phase Transition":[5,7,8,9,11]}},"em144":{"default":[0,1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18,19,20]},"em142_e":{"default":[0,2,3,4],"states":{"Enrage":[0,2,6,7]}},"em142":{"default":[0,2,3,4,6]},"em141_e":{"default":[0,1,2,3,4,5,6,10,11,12,13,14,15,16,18,19]},"em141":{"default":[0,1,2,3,4,5,10,11,12,13,14,15,16]},"em140_e":{"default":[0,2,3]},"em140":{"default":[0,1,2]},"em139":{"default":[0,2,3,4,5]},"em132":{"default":[0,1,2,3,4,5]},"em131":{"default":[0,1]},"em130":{"default":[0,1,2,3,4,5]},"em129_e":{"default":[0,1,2,3,4,6,10]},"em129":{"default":[0,1,2,3,4,5]},"em128":{"default":[0,1,2,3,4,6,7,8,9,10,11,12,13,15,16,17,18,19,20,21]},"em127":{"default":[4,5,6]},"em126":{"default":[1,2,3,4,5]},"em125":{"default":[0,4,5,6,7,8]},"em122":{"default":[0,2,3,4,5,6]},"em121_e":{"default":[0,1,2,5,16,17]},"em121":{"default":[0,1,2,4,5]},"em120":{"default":[0,1,2,3,5]},"em119":{"default":[0,1,2,3,5]},"em116":{"default":[4,5,6,7,10,11,12,13,16,17]},"em115":{"default":[0,1,2,3,4,5]},"em114":{"default":[0,2,3,5,7]},"em112_e":{"default":[0,1,2,3,4,5,6,7,14,15],"states":{"Ice Tail":[0,1,2,3,4,5,6,7,14]}},"em112":{"default":[1,2,3,4,5,6,12]},"em111_e":{"default":[0,1,2,3,4,5,6,8,9,10]},"em111":{"default":[0,1,2,3,4,5,6,7,8]},"em110_e":{"default":[0,1,2,3,4,5,6,7,8]},"em110":{"default":[0,1,2,3,4,5,6,7,8,10]},"em155":{"hide":[7,8]},"em155_c":{"hide":[7,8,9]}};
+// Two monsters in one model (Gougarf): second set of meshes gets its own skeleton, offset to the side
+const TWINS = { em123: { meshes: [8, 9, 10, 11, 12, 13, 14, 15] } };
+
+const $ = id => document.getElementById(id);
+const toast = t => { $('toast').textContent = t; };
+
+// ---------- three ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.localClippingEnabled = true;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
+// The game (D3D9 fixed-function style shaders from dat/mhf_90c.bin) does all lighting maths directly on
+// gamma-space colours, so the viewer does the same: no sRGB conversion anywhere.
+THREE.ColorManagement.enabled = false;
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+stage.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+Object.assign(labelRenderer.domElement.style, { position: 'absolute', top: '0', pointerEvents: 'none' });
+stage.appendChild(labelRenderer.domElement);
+const scene = new THREE.Scene();
+// plain grey 3D space; the red-to-black gradient is on the menus instead
+scene.background = new THREE.Color(0x3c3c40);
+const camera = new THREE.PerspectiveCamera(40, 1, 1, 100000);
+camera.position.set(1200, 600, 1600);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.autoRotateSpeed = 1.2;
+const hemi = new THREE.HemisphereLight(0xffffff, 0x404044, 2.4); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(1, 2, 1.5); scene.add(sun);
+// In-game lighting: the game's own 3-light rigs (mhfo.dll light table 0x11871ca0: direction, diffuse, ambient per
+// light, given in camera space), with the monster material from the .fmod (ambient 0.3, diffuse 0.7), combined
+// exactly like the game's vertex shaders (ambient + sum of N.L * diffuse, then x texture). three's Lambert divides by PI.
+const GAME_RIGS = {
+  A: [[[0, 0, 1], 0.75, 0.1], [[-1, 0, 1], 0.75, 0.1], [[1, 0, -1], 0.75, 0.1]],
+  B: [[[-1, 1, 1], 0.7, 0], [[1, 1, 0.3], 0.55, 0], [[-0.36, 0.2, 0.9], 0.3, 0]],
+};
+const MAT_AMB = 0.3, MAT_DIF = 0.7;
+const gameLights = [0, 1, 2].map(() => { const l = new THREE.DirectionalLight(0xffffff, 1); l.target.position.set(0, 0, 0); camera.add(l); camera.add(l.target); return l; });
+const gameAmb = new THREE.AmbientLight(0xffffff, 0); scene.add(gameAmb); scene.add(camera);
+let gameShading = true, gameRig = 'A', gameGain = 1;
+function setGameRig() {
+  const R = GAME_RIGS[gameRig];
+  R.forEach(([d, c], i) => { gameLights[i].position.set(...d); gameLights[i].intensity = c * gameGain * Math.PI; });
+  gameAmb.intensity = R.reduce((a, r) => a + r[2], 0) * MAT_AMB / MAT_DIF * gameGain * Math.PI;
+}
+setGameRig();
+function applyShadingMode() {
+  gameLights.forEach(l => l.visible = gameShading); gameAmb.visible = gameShading;
+  hemi.visible = sun.visible = !gameShading;
+  for (const mt of materialsCache) { if (mt.userData.mode !== gameShading) { mt.userData.mode = gameShading; } }
+  if (current && materialsCache.length) { rebuildMaterials(); applyModelOptions(); }
+}
+const grid = new THREE.GridHelper(6000, 60, 0x5c5c62, 0x4a4a50);
+grid.material.transparent = true; grid.material.opacity = 0.55; scene.add(grid);
+
+const root = new THREE.Group(); scene.add(root);
+const modelGroup = new THREE.Group(); root.add(modelGroup);
+const skelGroup = new THREE.Group(); root.add(skelGroup);
+const hbGroup = new THREE.Group(); root.add(hbGroup);
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight); labelRenderer.setSize(innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+const clock = new THREE.Clock();
+let labelsDirty = true, uiTick = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  controls.update();
+  tickAnimation(dt);
+  renderer.render(scene, camera);
+  if ($('hbNumbers').checked || $('showBoneIds').checked || labelsDirty) { labelRenderer.render(scene, camera); labelsDirty = $('hbNumbers').checked || $('showBoneIds').checked; }
+});
+
+// ---------- rail / panels ----------
+const panels = ['listPanel', 'hbPanel', 'viewPanel', 'filePanel'];
+document.querySelectorAll('.rail-btn').forEach(b => b.onclick = () => {
+  const target = b.dataset.panel, wasOn = b.classList.contains('on');
+  document.querySelectorAll('.rail-btn').forEach(x => x.classList.remove('on'));
+  panels.forEach(p => $(p).style.display = 'none');
+  if (!wasOn) { b.classList.add('on'); $(target).style.display = target === 'listPanel' ? 'flex' : 'block'; }
+});
+
+// ---------- catalogue ----------
+const monsters = new Map();   // key -> {key, id, variant, bundle?, files?}
+const hurtboxData = new Map();
+let current = null;           // {monster, models:[...], modelIndex}
+let filter = 'all';
+
+function keyInfo(key) {
+  const m = key.match(/^em(\d{3})(?:_([a-z]))?/i);
+  return m ? { id: parseInt(m[1], 10), variant: m[2]?.toLowerCase() || null } : null;
+}
+
+async function loadLibrary() {
+  try {
+    const r = await fetch('library/index.json');
+    if (!r.ok) throw new Error(r.status);
+    const idx = await r.json();
+    for (const e of idx.bundles) {
+      const info = keyInfo(e.key); if (!info) continue;
+      monsters.set(e.key, { key: e.key, ...info, bundle: 'library/' + e.file, size: e.size, motion: e.motion ? 'library/' + e.motion : null });
+    }
+    for (const f of idx.hurtboxes || []) {
+      try {
+        const r = await fetch('library/' + f);
+        const j = /\.png$/i.test(f) ? JSON.parse(new TextDecoder().decode(new Uint8Array(await unpackPng(await r.arrayBuffer())))) : await r.json();
+        addHurtboxJson(j, f.replace(/\.png$/i, '.json'));
+      } catch (e) { console.warn('hurtboxes', f, e); }
+    }
+    toast(`${monsters.size} monster models available`);
+  } catch (e) {
+    toast('No built-in library found. Open a local emmodel-hd folder from the folder button.');
+  }
+  renderList();
+  const first = [...monsters.values()].sort(sorter)[0];
+  const want = location.hash.slice(1);
+  if (want && monsters.has(want)) selectMonster(monsters.get(want));
+  else if (first) selectMonster(monsters.get('em001') || first);
+}
+
+const sorter = (a, b) => a.id - b.id || (a.variant || '').localeCompare(b.variant || '');
+function renderList() {
+  const q = $('search').value.trim().toLowerCase();
+  const ul = $('list'); ul.innerHTML = '';
+  let n = 0;
+  for (const m of [...monsters.values()].sort(sorter)) {
+    const name = displayName(m);
+    if (q && !name.toLowerCase().includes(q) && !monsterName(m.id).toLowerCase().includes(q) && !m.key.toLowerCase().includes(q)) continue;
+    const li = document.createElement('li');
+    li.textContent = name;
+    li.title = name;
+    if (current?.monster === m) li.classList.add('on');
+    li.onclick = () => selectMonster(m);
+    ul.appendChild(li); n++;
+    if (li.classList.contains('on')) requestAnimationFrame(() => li.scrollIntoView({ block: 'nearest' }));
+  }
+}
+$('search').addEventListener('input', renderList);
+
+
+// ---------- local folder ----------
+$('dirInput').addEventListener('change', e => {
+  let added = 0;
+  for (const f of e.target.files) {
+    if (/\.json$/i.test(f.name)) { f.text().then(t => addHurtboxJson(JSON.parse(t), f.name)).catch(() => {}); continue; }
+    const parts = f.webkitRelativePath.split('/');
+    const i = parts.findIndex(p => /^em\d{3}/i.test(p) && !/\.\w+$/.test(p));
+    if (i < 0) continue;
+    const key = parts[i].replace(/-hd$/i, ''); const info = keyInfo(key); if (!info) continue;
+    let m = monsters.get(key);
+    if (!m || !m.files) { m = { key, ...info, files: [] }; monsters.set(key, m); added++; }
+    m.files.push({ path: parts.slice(i + 1).join('/'), file: f });
+  }
+  renderList(); toast(`Loaded ${added} monster folders from disk`);
+});
+
+// ---------- hurtbox json ----------
+function addHurtboxJson(j, source) {
+  const list = Array.isArray(j) ? j : (j.monsters || [j]);
+  for (const m of list) {
+    m._source = source;
+    if (m.model_key) hurtboxData.set(m.model_key.replace(/-hd$/, ''), m);
+    if (m.monster_id != null) hurtboxData.set('id:' + m.monster_id, m);
+  }
+  renderList();
+  if (current) { buildHurtboxes(); updateDetails(); }
+}
+async function loadHbFiles(files) {
+  for (const f of files) if (/\.json$/i.test(f.name)) {
+    try { addHurtboxJson(JSON.parse(await f.text()), f.name); toast(`Loaded hurtboxes from ${f.name}`); }
+    catch (e) { toast(`Could not read ${f.name}: ${e.message}`); }
+  }
+}
+$('hbInput').addEventListener('change', e => loadHbFiles(e.target.files));
+$('hbInput2').addEventListener('change', e => loadHbFiles(e.target.files));
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); loadHbFiles(e.dataTransfer.files); });
+const findHurtboxes = m => m && (hurtboxData.get(m.key) || hurtboxData.get('id:' + m.id));
+
+// ---------- model sources ----------
+// Unified model: { path, bones:[[id,parent,x,y,z]], meshes:[{geometry, groups:[[start,count,mat]]}], materials:[Texture|null] }
+const bundleCache = new Map();
+async function loadBundle(url) {
+  if (bundleCache.has(url)) return bundleCache.get(url);
+  const p = (async () => {
+    const buf = await unpackPng(await (await fetch(url)).arrayBuffer());
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x4246484d) throw new Error('bad bundle');
+    const hlen = dv.getUint32(4, true);
+    const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hlen)));
+    const base = 8 + hlen;
+    const slice = ([off, len]) => buf.slice(base + off, base + off + len);
+    const texCache = [];
+    const getTex = i => {
+      if (i < 0 || !hdr.textures[i]) return Promise.resolve(null);
+      if (!texCache[i]) {
+        const t = hdr.textures[i];
+        texCache[i] = createImageBitmap(new Blob([buf.slice(base + t.off, base + t.off + t.len)], { type: 'image/webp' }))
+          .then(bmp => { const tx = new THREE.Texture(bmp); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.anisotropy = 8; tx.needsUpdate = true; return tx; })
+          .catch(() => null);
+      }
+      return texCache[i];
+    };
+    const models = hdr.models.map(md => ({
+      path: md.path, bones: md.bones,
+      async build() {
+        const meshes = md.meshes.map(ms => {
+          const g = new THREE.BufferGeometry();
+          const q = new Uint16Array(slice(ms.pos)), n = ms.count, pos = new Float32Array(n * 3);
+          for (let k = 0; k < n * 3; k++) pos[k] = ms.qmin[k % 3] + q[k] * ms.qscale[k % 3];
+          g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          if (ms.nrm) g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(slice(ms.nrm)), 3, true));
+          if (ms.uv) g.setAttribute('uv', new THREE.Float16BufferAttribute(new Uint16Array(slice(ms.uv)), 2));
+          if (ms.joints && ms.wts) {
+            g.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(slice(ms.joints)), 4));
+            g.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(slice(ms.wts)), 4, true));
+          }
+          g.setIndex(new THREE.BufferAttribute(ms.idx32 ? new Uint32Array(slice(ms.idx)) : new Uint16Array(slice(ms.idx)), 1));
+          if (!ms.nrm) g.computeVertexNormals();
+          return { geometry: g, groups: ms.groups };
+        });
+        const materials = await Promise.all(md.materials.map(getTex));
+        return { meshes, materials };
+      }
+    }));
+    return models;
+  })();
+  bundleCache.set(url, p);
+  return p;
+}
+
+// Bundles are stored as unfiltered RGB PNGs (raw bytes as pixels) so they can be hosted as images.
+async function unpackPng(png) {
+  const dv = new DataView(png), u8 = new Uint8Array(png);
+  const width = dv.getUint32(16), chunks = [];
+  for (let p = 8; p < u8.length;) {
+    const len = dv.getUint32(p), type = String.fromCharCode(...u8.subarray(p + 4, p + 8));
+    if (type === 'IDAT') chunks.push(u8.subarray(p + 8, p + 8 + len));
+    p += 12 + len;
+  }
+  const raw = new Uint8Array(await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+  const row = width * 3, rows = raw.length / (row + 1), out = new Uint8Array(rows * row);
+  for (let y = 0; y < rows; y++) out.set(raw.subarray(y * (row + 1) + 1, (y + 1) * (row + 1)), y * row);
+  const n = new DataView(out.buffer).getUint32(0, true);
+  return out.buffer.slice(4, 4 + n);
+}
+
+const tgaLoader = new TGALoader();
+function localModels(m) {
+  const fmods = m.files.filter(x => /\.fmod$/i.test(x.path)).sort((a, b) => a.path.localeCompare(b.path));
+  const dirs = [...new Set(m.files.map(x => x.path.split('/').slice(0, -1).join('/')))].sort();
+  const imgsIn = d => m.files.filter(x => x.path.split('/').slice(0, -1).join('/') === d && /\.(tga|png)$/i.test(x.path)).sort((a, b) => a.path.localeCompare(b.path));
+  return Promise.all(fmods.map(async entry => {
+    const dir = entry.path.split('/').slice(0, -1).join('/');
+    const skl = m.files.find(x => /\.fskl$/i.test(x.path) && x.path.startsWith(dir + '/'));
+    const bones = skl ? parseFSkl(new Uint8Array(await skl.file.arrayBuffer())).map(b => [b.nodeID, b.parentID, b.pos[0], b.pos[1], b.pos[2]]) : [];
+    return {
+      path: entry.path, bones,
+      async build() {
+        const fmod = parseFMod(new Uint8Array(await entry.file.arrayBuffer()));
+        const order = [dir, ...dirs.filter(d => d > dir), ...dirs.filter(d => d < dir).reverse()];
+        let imgs = []; for (const d of order) { imgs = imgsIn(d); if (imgs.length) break; }
+        const texFor = async t => {
+          const x = imgs[t]; if (!x) return null;
+          try {
+            let tex;
+            if (/\.tga$/i.test(x.path)) { const d = tgaLoader.parse(await x.file.arrayBuffer()); tex = new THREE.DataTexture(d.data, d.width, d.height, THREE.RGBAFormat); tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; }
+            else tex = await new THREE.TextureLoader().loadAsync(URL.createObjectURL(x.file));
+            tex.colorSpace = THREE.NoColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.flipY = false; tex.needsUpdate = true; return tex;
+          } catch { return null; }
+        };
+        const materials = await Promise.all(fmod.materials.map(mt => texFor(mt.textureIndices[0])));
+        const meshes = fmod.meshes.filter(me => me.vertices?.length).map(me => {
+          const g = new THREE.BufferGeometry();
+          g.setAttribute('position', new THREE.Float32BufferAttribute(me.vertices.flat(), 3));
+          if (me.normals?.length === me.vertices.length) g.setAttribute('normal', new THREE.Float32BufferAttribute(me.normals.flat(), 3));
+          if (me.uvs?.length === me.vertices.length) g.setAttribute('uv', new THREE.Float32BufferAttribute(me.uvs.flat(), 2));
+          const by = new Map(), nTri = me.faces.length / 3;
+          for (let t = 0; t < nTri; t++) { const l = me.faceMaterial[t] ?? 0, gm = me.materialList?.[l] ?? l; if (!by.has(gm)) by.set(gm, []); by.get(gm).push(me.faces[3 * t], me.faces[3 * t + 1], me.faces[3 * t + 2]); }
+          const idx = [], groups = [];
+          for (const [gm, arr] of by) { groups.push([idx.length, arr.length, gm]); idx.push(...arr); }
+          g.setIndex(idx); if (!g.attributes.normal) g.computeVertexNormals();
+          return { geometry: g, groups };
+        });
+        return { meshes, materials };
+      }
+    };
+  }));
+}
+
+// ---------- selection ----------
+let bones = [], boneWorld = [], materialsCache = [], meshObjs = [];
+
+// Meshes that sit on top of each other (same size and place, similar vertex count) are alternate versions of the
+// same part. For Musou monsters the later copy is the Musou one; otherwise the first copy is the normal state.
+function findDuplicates() {
+  // Two meshes are alternate versions of one part when most vertices of the smaller sit exactly on the larger.
+  const info = meshObjs.map(m => {
+    const p = m.geometry.attributes.position, keys = new Set();
+    for (let i = 0; i < p.count; i++) keys.add(`${Math.round(p.getX(i))},${Math.round(p.getY(i))},${Math.round(p.getZ(i))}`);
+    return { n: p.count, keys };
+  });
+  const parent = info.map((_, i) => i), find = i => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  for (let a = 0; a < info.length; a++) for (let b = a + 1; b < info.length; b++) {
+    const A = info[a], B = info[b];
+    if (A.n < 20 || B.n < 20) continue;
+    const [small, big] = A.keys.size <= B.keys.size ? [A, B] : [B, A];
+    if (small.keys.size < 0.5 * big.keys.size) continue;
+    let hit = 0; for (const k of small.keys) if (big.keys.has(k)) hit++;
+    if (hit >= 0.6 * small.keys.size) parent[find(b)] = find(a);
+  }
+  const groups = new Map();
+  info.forEach((_, i) => { const r = find(i); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(i); });
+  const musou = /musou/i.test(monsterName(current.monster.id));
+  meshObjs.forEach(m => { m.userData.dupOf = null; m.userData.dupHidden = false; m.userData.dupGroup = null; m.userData.breakOf = null; });
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    const keep = musou ? g[g.length - 1] : g[0];
+    for (const i of g) { meshObjs[i].userData.dupGroup = g; if (i !== keep) { meshObjs[i].userData.dupOf = keep; meshObjs[i].userData.dupHidden = true; } }
+  }
+  // Part-break pieces: a smaller mesh lying on the surface of a bigger one (most of its vertices within a
+  // short distance of the bigger mesh's vertices). These are the broken/alternate state of that part.
+  const box = new THREE.Box3(); meshObjs.forEach(m => { m.geometry.computeBoundingBox(); box.union(m.geometry.boundingBox); });
+  const cell = Math.max(box.getSize(new THREE.Vector3()).length() * 0.006, 1);
+  const grids = meshObjs.map(m => {
+    const p = m.geometry.attributes.position, g = new Map();
+    for (let i = 0; i < p.count; i++) {
+      const k = `${Math.floor(p.getX(i) / cell)},${Math.floor(p.getY(i) / cell)},${Math.floor(p.getZ(i) / cell)}`;
+      if (!g.has(k)) g.set(k, []); g.get(k).push(i);
+    }
+    return g;
+  });
+  const near = (a, b) => {
+    const pa = meshObjs[a].geometry.attributes.position, pb = meshObjs[b].geometry.attributes.position, gb = grids[b];
+    let hit = 0;
+    for (let i = 0; i < pa.count; i++) {
+      const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i), cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
+      let ok = false;
+      for (let dx = -1; dx <= 1 && !ok; dx++) for (let dy = -1; dy <= 1 && !ok; dy++) for (let dz = -1; dz <= 1 && !ok; dz++) {
+        const list = gb.get(`${cx + dx},${cy + dy},${cz + dz}`); if (!list) continue;
+        for (const j of list) { const ex = pb.getX(j) - x, ey = pb.getY(j) - y, ez = pb.getZ(j) - z; if (ex * ex + ey * ey + ez * ez <= cell * cell) { ok = true; break; } }
+      }
+      if (ok) hit++;
+    }
+    return hit / pa.count;
+  };
+  meshObjs.forEach((m, a) => {
+    const n = m.geometry.attributes.position.count;
+    if (n < 12 || m.userData.dupGroup) return;
+    let best = -1, bestF = 0;
+    meshObjs.forEach((o, b) => {
+      if (a === b || o.userData.dupHidden) return;
+      const nb = o.geometry.attributes.position.count;
+      if (nb < n * 1.5) return;
+      const f = near(a, b); if (f > bestF) { bestF = f; best = b; }
+    });
+    if (best >= 0 && bestF >= 0.6) {
+      m.userData.breakOf = best;
+      m.userData.tail = isTailPiece(m);
+      const small = n < 300 && n < 0.15 * meshObjs[best].geometry.attributes.position.count;
+      m.userData.dupHidden = small && !m.userData.tail;
+    }
+  });
+}
+// The tail chain: from the bone furthest behind the monster up to where it branches off the body.
+function tailBones() {
+  if (!bones.length) return new Set();
+  let tip = null; for (const b of bones) if (boneWorld[b[0]] && (!tip || boneWorld[b[0]].z < boneWorld[tip[0]].z)) tip = b;
+  const kids = new Map(); for (const b of bones) kids.set(b[1], (kids.get(b[1]) || 0) + 1);
+  const set = new Set(), byId = new Map(bones.map(b => [b[0], b]));
+  for (let b = tip; b; b = byId.get(b[1])) { set.add(b[0]); if ((kids.get(b[1]) || 0) > 1) break; }
+  return set;
+}
+function isTailPiece(m) {
+  const c = m.geometry.boundingBox.getCenter(new THREE.Vector3());
+  const all = new THREE.Box3(); meshObjs.forEach(o => all.union(o.geometry.boundingBox));
+  if (c.z < all.min.z + 0.3 * (all.max.z - all.min.z)) return true;   // well behind the body
+  const tail = tailBones(); if (!tail.size) return false;
+  let best = null, bd = Infinity;
+  for (const b of bones) { const p = boneWorld[b[0]]; if (!p) continue; const dd = p.distanceToSquared(c); if (dd < bd) { bd = dd; best = b[0]; } }
+  return tail.has(best);
+}
+let currentForm = 'Default';
+window.__dbg = () => ({ fxState: () => fxState, withAura: b => withAura(b), loadMotionPack: p => loadMotionPack(p), listAnimations: dv => listAnimations(dv), skeleton: () => skeleton, cur: () => current, anim, hunterMark: typeof hunterMark !== "undefined" ? hunterMark : null, yawTrack: (s) => yawTrack(current?.monster?.key, s), AIM: () => AIM, atkGroup, fxGroup, ATTACKS, attacksFor: s => attacksFor(s), atkOn: () => !!$("showAtk")?.checked, curKey: () => current?.monster?.key, getAnim, camera, controls, root, FX, boneObjs, applyPose, evalChan, evalLinear, setGame: v => { useGameVis = v; applyMeshVisibility(true); }, meshObjs, bones, boneWorld, tailBones, resetPose, chainBones, getAnimInfo: () => current && anim ? anim : null, selectAnim, setTime: t => { anim.time = t; applyPose(getAnim(anim.list[anim.index]), t); updateFollowers(); } });
+// Quest-start visibility worked out from the game's own mesh-state code (mhfo.dll): per mesh, 0 = hidden,
+// or a list of material ids whose parts of that mesh are hidden.
+const GAME_VIS = {"em001":{"0":[5,6],"1":[8],"2":[12],"3":0},"em001_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em002":{"4":0},"em002_c":{"4":[13,14,15,16]},"em006":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em006_b":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em006_c":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0,"6":0},"em007":{"5":0},"em008":{"0":[2,3],"1":[9],"2":[13],"4":0},"em008_b":{"0":[2,3],"1":[9],"2":[13],"4":0},"em011":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em011_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em011_e":{"1":0,"2":[7,8,11,12,13],"3":[18,19],"8":0},"em014":{"0":[6],"1":[10],"2":[15,16,17,18]},"em014_b":{"0":[6],"1":[10],"2":[16,17,18,19]},"em015":{"1":[2],"3":[5],"4":[12,13,14,15]},"em015_b":{"1":[2],"3":[5],"4":[12,13,14,15]},"em015_e":{"1":[2],"4":0,"5":[7],"6":0,"7":[10],"8":0,"9":[17,19,20,21,22]},"em017":{"0":[3],"1":[6],"2":[13,14],"3":0},"em017_b":{"0":[3],"1":[6],"2":[13,14],"3":0},"em017_e":{"0":[7],"2":[12],"3":0,"5":0,"6":0},"em021":{"0":[2,3],"1":[9],"2":[13],"5":0},"em021_b":{"0":[2,3],"1":[9],"2":[13],"5":0},"em021_c":{"5":0},"em021_e":{"1":[12,14],"2":[17,18,19],"4":0,"5":0},"em022":{"0":[2],"1":[4],"2":[10,11],"3":0},"em022_b":{"0":[2],"1":[4],"2":[10,11],"3":0},"em026":{"0":[7],"1":[9],"2":[11,12,13]},"em026_b":{"0":[7],"1":[9],"2":[11,12,13]},"em027":{"0":[0,1,3,4,9]},"em027_b":{"0":[0,1,3,4,9]},"em028":{"0":[0,1,3,4,9]},"em028_b":{"0":[0,1,3,4,9]},"em031":{"0":[0,1,3,4,9]},"em036":{"4":0},"em036_c":{"4":[12,13,14,15]},"em037":{"0":[5,6],"1":[8],"2":[12],"3":0},"em037_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em038":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em038_b":{"0":[5,6],"1":[8,9,10],"2":[11],"4":0},"em040":{"0":[5,6],"1":[11],"2":[12],"3":0},"em040_b":{"0":[5,6],"1":[11],"2":[12],"3":0},"em041":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em041_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em041_c":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em042":{"0":[5,6],"1":[8],"2":[12],"3":0},"em042_b":{"0":[5,6],"1":[8],"2":[12],"3":0},"em042_c":{"0":[5,6],"1":[8],"2":[12],"3":0},"em043":{"0":[6],"1":[8],"2":[10,11,12,13]},"em043_b":{"0":[6],"1":[10],"2":[16,17,18,19]},"em044":{"0":[7],"1":[9],"2":[11,12,13]},"em044_b":{"0":[7],"1":[11],"2":[17,18,19]},"em045":{"1":[2],"3":[5],"4":[12,13,14,15]},"em045_b":{"1":[2],"3":[5],"4":[12,13,14,15]},"em046":{"0":[2,3],"1":[9],"2":[13],"5":0},"em046_b":{"0":[2,3],"1":[9],"2":[13],"5":0},"em047":{"0":[3],"1":[6],"2":[13,14],"3":0},"em047_b":{"0":[3],"1":[6],"2":[13,14],"3":0},"em048":{"0":[3,4],"5":[10,12]},"em048_b":{"0":[3,4],"5":[10,12]},"em048_e":{"2":[8,9],"7":[20,21]},"em049":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em049_b":{"1":[6],"2":[7,8,11,12,13],"3":[18,19]},"em050":{"5":0},"em051":{"1":0},"em051_b":{"1":0},"em051_e":{"1":0,"2":0,"3":0,"4":0,"5":0},"em052":{"1":0,"2":0,"3":0,"4":0,"7":0},"em052_b":{"1":0,"2":0,"3":0,"4":0,"7":0},"em053":{"3":0,"4":0,"5":0},"em053_b":{"3":0,"4":0,"5":0},"em054":{"1":[2],"2":[6],"3":[12,14,15]},"em054_b":{"1":[2],"2":[6],"3":[12,14,15]},"em055":{"4":[9,11,13]},"em059":{"1":[2],"2":[5],"4":[8]},"em059_b":{"1":[2],"2":[5],"4":[8]},"em060":{"1":[2],"2":[6],"3":[12,14,15]},"em060_b":{"1":[2],"2":[6],"3":[12,14,15]},"em064":{"1":[2],"2":[8],"3":[13,16,19]},"em064_b":{"1":[2],"2":[8],"3":[13,16,19]},"em065":{"1":[2],"2":[8],"3":[14,17,20]},"em065_b":{"1":[2],"2":[8],"3":[14,17,20]},"em065_c":{"1":[2],"2":[8],"3":[14,17,20],"6":0,"8":0,"10":0},"em067":{"0":[0,3,6,7],"3":[11,12]},"em067_b":{"0":[0,3,6,7],"3":[11,12]},"em071":{"4":0,"6":[31]},"em071_c":{"4":[23,24,25,26],"6":[36]},"em074":{"0":[5,6],"1":[14],"4":0},"em074_b":{"0":[5,6],"1":[14],"4":0},"em074_e":{"0":[5],"1":0,"2":[16],"4":0,"6":0},"em075":{"0":[2,3],"1":[10],"2":[14]},"em075_b":{"0":[2,3],"1":[10],"2":[14]},"em076":{"1":[2],"2":0,"3":[7],"4":[10,12,14,16],"5":[18],"6":[20]},"em076_b":{"1":[2],"2":0,"3":[7],"4":[10,12,14,16],"5":[18],"6":[20]},"em076_e":{"1":[2],"2":0,"3":[7],"4":[14,16,19,22],"5":[25],"6":[27],"7":[30,32],"8":0},"em077":{"1":[4],"2":0,"3":[10,11,14],"4":[20,21,25],"6":[30,31,34],"7":0,"8":0,"9":0},"em077_b":{"1":[4],"2":0,"3":[10,11,14],"4":[20,21,25],"6":[30,31,34],"7":0,"8":0,"9":0},"em078":{"0":[5,6],"1":[14],"4":0},"em078_b":{"0":[5,6],"1":[14],"4":0},"em079":{"0":[2,3],"1":[10],"2":[14]},"em079_b":{"0":[2,3],"1":[10],"2":[14]},"em080":{"0":[6],"1":[11],"3":0,"4":0},"em080_b":{"0":[6],"1":[11],"3":0,"4":0},"em080_e":{"0":[6],"1":[11],"3":0,"4":0,"7":0,"8":0},"em081":{"0":[6],"1":[11],"3":0,"4":0},"em081_b":{"0":[6],"1":[11],"3":0,"4":0},"em082":{"0":[5,6],"1":[14],"4":0},"em082_b":{"0":[5,6],"1":[14],"4":0},"em083":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34]},"em083_b":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34]},"em083_e":{"3":[6,8],"4":[14,15],"6":[20,22],"7":[25],"8":[28],"9":[31],"10":[34],"23":0,"24":0,"25":0},"em084":{"3":[7,8],"4":[14,15]},"em084_b":{"3":[7,8],"4":[14,15]},"em085":{"0":[2],"1":[5],"4":[20,21],"6":[38,39],"7":[44,45],"8":[49],"9":[53],"10":[56]},"em085_b":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[36,37],"8":[41],"9":[45],"10":[48]},"em089":{"0":[6,8],"1":[13]},"em089_b":{"0":[6,8],"1":[13]},"em089_c":{"0":[6,8],"1":[13]},"em090":{"0":[6],"1":[11],"3":0,"4":0},"em090_b":{"0":[6],"1":[11],"3":0,"4":0},"em091":{"0":[2],"4":[13],"5":[15],"6":[18,19],"7":[21],"8":[24,25],"9":[27],"11":[30],"14":0,"15":0},"em091_b":{"0":[2],"4":[13],"5":[15],"6":[18,19],"7":[21],"8":[24,25],"9":[27],"11":[30],"14":0,"15":0},"em092":{"3":[8],"4":[10],"5":[13,14],"6":[16],"7":[19,20],"8":[22],"10":[25],"13":0,"14":0},"em092_b":{"3":[8],"4":[10],"5":[13,14],"6":[16],"7":[19,20],"8":[22],"10":[25],"13":0,"14":0},"em093":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62]},"em093_b":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62]},"em094":{"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0},"em094_b":{"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0},"em095":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_b":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_c":{"0":[2],"1":[5],"4":[20,21],"6":[36,37],"7":[42,43],"8":[47],"9":[51],"10":[54]},"em095_e":{"0":[2,4,6],"1":0,"2":[20],"4":[24,25],"6":[58,59],"7":[64,65],"8":[69],"9":[73],"10":[76]},"em096":{"0":[6,12],"1":[25],"2":[21,22],"4":[25],"5":0,"6":0,"7":0,"8":0,"9":[32]},"em096_b":{"0":[6,12],"1":[25],"2":[21,22],"4":[25],"5":0,"6":0,"7":0,"8":0,"9":[32]},"em099":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em099_b":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em099_e":{"0":[1,9],"1":0,"4":[35],"5":[44,45,46],"6":[48],"7":[50],"15":[67],"22":0,"23":0,"24":0},"em100":{"1":[2],"4":[11,12],"5":[16],"6":[21,22],"9":0,"10":0},"em100_d":{"1":[2],"4":[11,12],"5":[16],"6":[21,22],"9":0,"10":0},"em101":{"0":[11],"1":[14,15,16,20,21]},"em101_b":{"0":[11],"1":[14,15,16,20,21]},"em101_c":{"1":[4,5,6,10]},"em103":{"5":[28,29,30,31,32,33],"6":[35,36],"7":[54,55,56,57],"8":0,"9":0},"em103_e":{"5":0,"6":0,"7":0,"8":0,"9":0},"em105":{"2":0,"4":0,"6":0,"12":0,"15":0},"em105_b":{"2":0,"4":0,"6":0,"12":0,"15":0},"em106":{"1":0,"3":0,"4":0,"5":0,"6":0},"em106_b":{"1":0,"3":0,"4":0,"5":0,"6":0},"em107":{"0":[7],"6":0,"7":0,"8":[32]},"em107_d":{"0":[7],"6":0,"7":0,"8":[32]},"em108":{"0":[1],"1":0,"4":[30],"6":[39],"7":0,"8":[43,44,45],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"21":0,"22":0},"em109":{"0":[5],"4":0,"5":0,"6":0},"em109_e":{"0":[5],"4":0,"5":0,"6":0},"em110":{"0":[3,4,5],"1":[12,13,14],"2":[21,23,24,25,28,30],"3":[32],"5":[39,40],"6":[51,52,53,54,57,58,62,63,64,65],"7":[68,69,70],"8":0},"em110_e":{"0":[3,4,5],"1":[12,13,14],"2":[21,23,24,25,28,30],"3":[32],"5":[39,40],"6":[51,52,53,54,57,58,62,63,64,65],"7":[68,69,70],"8":0},"em111":{"1":[10,11,12,13,14,15],"2":[20],"4":[30],"7":0,"9":0,"10":0},"em111_e":{"1":[11,12,13,14,15,16,19],"2":[23],"4":[34],"7":0,"8":[57],"9":[60,62],"10":[65,67],"11":0,"12":0},"em113":{"0":[4],"2":[10],"5":[20,21]},"em113_b":{"0":[4],"2":[10],"5":[21,22]},"em114":{"0":[6],"1":[14],"4":0,"6":0},"em115":{"0":[6,7,8,9],"2":[19,20],"4":[28],"5":[30],"6":0,"7":0,"8":0,"9":0,"11":0},"em116":{"2":0,"4":[7],"5":0,"8":[31,32,33],"9":[35],"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"24":0,"25":0},"em119":{"1":0,"4":0},"em120":{"1":0,"4":0},"em121":{"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"17":0},"em121_e":{"3":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"17":0},"em122":{"1":[6],"2":0,"3":[10],"6":0,"7":0,"9":0,"11":0,"14":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em123":{"5":0,"6":0,"7":0,"13":0,"14":0,"15":0},"em125":{"4":0,"5":0,"9":0,"10":0},"em126":{"2":[17],"5":[32],"6":0,"9":0,"10":0,"11":0,"12":0},"em127":{"0":[2,3,4],"1":0,"2":[13,14,15,16],"6":[36],"7":0,"8":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em128":{"1":[3],"5":0,"19":0,"20":0,"21":0},"em129":{"5":0,"6":0,"7":0,"8":0,"9":0},"em129_e":{"1":[23,25,26,27,29,30],"3":[43],"4":[47,50,54,59],"5":[60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],"6":[83,84,85,86,87,88,89,90,91,94,95],"7":0,"8":0,"9":0,"11":[104,106,107,108,110,111]},"em130":{"1":0,"7":0,"8":0,"9":0},"em131":{"2":0,"3":0,"4":0,"5":0},"em132":{"3":0,"4":[25,26,27,29],"5":0,"6":0},"em139":{"0":[7],"1":0,"3":0,"4":[37,41,43],"6":0,"7":0,"8":0,"9":0,"10":0},"em140":{"3":0,"4":[53],"22":0},"em140_e":{"1":0,"3":[58],"4":0,"5":[65],"23":[84],"24":0},"em141":{"0":[11],"1":[14],"2":[21],"4":0,"5":[30],"6":0,"7":0,"8":0,"9":0,"11":0,"16":0,"17":0,"18":0,"19":0},"em141_e":{"0":[11],"1":[18],"2":[25],"5":0,"6":0,"7":0,"8":0,"9":0,"11":0,"16":0,"17":0,"18":0,"19":0},"em142":{"0":[6,7,8,9,10,11,12,16,17,18],"2":[29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"5":0,"6":0},"em142_e":{"0":[5,6,7,11,12,13,15,16],"1":[18,19,20,23,24],"2":[30,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46],"5":0,"6":0,"7":0},"em145":{"3":0,"4":[25,26,27,29],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0},"em146":{"4":0,"5":0,"6":0,"7":0,"8":[29],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0},"em146_b":{"4":0,"5":0,"6":0,"7":0,"8":[30],"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0},"em147":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em148":{"1":0,"3":0,"4":0,"10":0},"em149":{"0":[3,4,5,6,7],"2":[15,26,28,29,30,31],"3":[33],"4":[39,41,52],"6":[60,62],"8":0,"9":0},"em150":{"0":[3,4,5,15],"1":0,"2":0,"3":[28],"5":[40,41],"9":[56,57],"10":0},"em151":{"1":0,"4":0,"6":0,"7":0,"8":0,"9":0,"10":0,"12":0,"13":0,"14":0},"em152":{"6":0,"7":0,"8":[20],"9":0},"em153":{"4":0,"5":0,"6":0,"7":0,"8":[32],"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em154":{"1":0,"4":0,"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0},"em154_d":{"1":[11,12,13],"4":[28,29,30,31,32,33],"5":[36,37,38],"6":0,"7":0,"8":0,"9":0},"em155":{"1":0,"2":[14],"4":0,"5":0,"6":0,"10":0,"11":0,"12":0,"7":0,"8":0,"9":0},"em155_b":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em155_c":{"1":0,"2":[14],"4":0,"5":0,"6":0,"7":0,"8":0,"9":0},"em158":{"1":[13,14,15,16,17,18],"2":0,"3":0},"em159":{"1":0,"4":[17],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0},"em160":{"1":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"34":0,"35":0,"36":0,"37":0,"39":0,"40":0,"42":0,"43":0,"44":0,"45":0},"em161":{"0":[9,14],"1":0,"3":[32],"4":[39],"5":0,"6":0},"em162":{"4":[24,26],"7":0,"9":[41,42],"10":[43,44,45,46,47,48,49,50,51,52,53,54,55],"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":[79,80,81],"19":0},"em163":{"1":0,"4":[17],"5":0,"6":0,"7":0,"8":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0},"em164":{"7":0,"10":0,"13":0,"15":0,"19":0,"20":0,"21":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0},"em165":{"2":0,"5":0,"6":0,"7":0,"8":0,"11":0,"12":0,"15":0,"16":0,"25":0,"28":0,"30":0,"31":0,"32":0,"33":0,"34":0,"36":0,"37":0},"em166":{"2":[8],"3":[14,15],"5":0,"6":0,"7":0,"8":0,"9":0,"14":0,"15":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"35":0,"37":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em166_d":{"2":[8],"3":[14,15],"5":0,"6":0,"7":0,"8":0,"9":0,"14":0,"15":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"35":0,"37":0,"16":0,"17":0,"18":0,"19":0,"20":0,"21":0},"em167":{"3":0,"7":0},"em169":{"0":[3],"1":0,"5":0,"6":0,"9":0,"10":0,"11":0,"12":0,"13":0,"14":0,"15":0,"16":0,"17":0,"18":0},"em170":{"0":[0,1,12],"3":[25,27],"4":0,"5":0,"12":0,"13":0,"14":0},"em172":{"0":[0,1,11,12],"4":0,"9":0,"10":0},"em174":{"0":[2,3],"1":0,"3":[10],"4":[12],"5":[17,18],"7":0,"8":0,"10":0,"11":0,"13":0,"15":0}};
+let useGameVis = true;
+// Extra states worked out the same way (a break flag set), keyed by form name.
+const GAME_FORMS = {"em166":{"Tail cut":{"2":[7],"3":[14,15],"5":0,"6":0,"7":0,"8":0,"9":0,"14":0,"15":0,"22":0,"23":0,"24":0,"25":0,"26":0,"27":0,"28":0,"29":0,"30":0,"31":0,"32":0,"33":0,"35":0,"37":0}}};
+function gameForm() { const f = current && current.modelIndex === 0 ? GAME_FORMS[current.monster.key] : null; return f && f[currentForm] || null; }
+const KEEP_PRESET = new Set(['em154', 'em158', 'em161', 'em167', 'em174', 'em163', 'em089_c', 'em059', 'em059_b', 'em075', 'em075_b', 'em076_b', 'em079', 'em079_b', 'em107', 'em107_d']);   // defaults set by hand on request
+function gameVis() { return useGameVis && current && current.modelIndex === 0 && !KEEP_PRESET.has(current.monster.key) ? GAME_VIS[current.monster.key] : null; }
+function presetFor() { return current && current.modelIndex === 0 ? MESH_PRESETS[current.monster.key] : null; }
+// meshes hidden by default on request, on top of whatever the default setup is (all Raviente forms: mesh 7)
+const FORCE_HIDE = { em093: [7], em149: [7], em083: [0, 1, 2], em089: [4, 5, 6, 7] };
+function formVisible(m, i) {
+  const p = presetFor();
+  if (currentForm === 'Default' && current?.modelIndex === 0 && FORCE_HIDE[current.monster.key.slice(0, 5)]?.includes(i)) return false;
+  const gf = gameForm();
+  if (gf) return gf[i] !== 0;
+  if (currentForm === 'Tail cut') {
+    if (m.userData.tail) return false;   // the severed tail is a separate object on the ground in-game
+    currentForm = 'Default'; const v = formVisible(m, i); currentForm = 'Tail cut'; return v;
+  }
+  if (p && currentForm !== 'Default' && p.states?.[currentForm]) return p.states[currentForm].includes(i);
+  const gv = gameVis();
+  if (gv) return gv[i] !== 0;
+  if (p?.default) return p.default.includes(i);
+  if (p?.hide) return !p.hide.includes(i);
+  if (twin) return true;
+  return !($('autoDup').checked && m.userData.dupHidden);
+}
+const HIDDEN_MAT = new THREE.MeshBasicMaterial({ visible: false });
+function applyPartVisibility(m, i) {
+  // hide the individual parts (material groups) of a mesh that the game hides at quest start
+  const gf = gameForm(), gv = gf || (currentForm === 'Default' ? gameVis() : null);
+  const hid = m.userData.manual == null && Array.isArray(gv?.[i]) ? gv[i] : null;
+  m.userData.mats.forEach((mt, k) => { m.material[k] = hid && hid.includes(m.userData.groupMats[k]) ? HIDDEN_MAT : mt; });
+}
+function applyMeshVisibility(rebuildList) {
+  meshObjs.forEach((m, i) => { m.visible = m.userData.manual == null ? formVisible(m, i) : m.userData.manual; applyPartVisibility(m, i); });
+  applyTailCut();
+  // overlapping copies of the same surface that are both shown (e.g. White Fatalis's chest): the game draws them in
+  // order with a less-or-equal depth test, so the later one wins; mimic that with a depth offset instead of z-fighting
+  meshObjs.forEach((m, i) => {
+    const g = m.userData.dupGroup, rank = g && m.visible ? g.filter(j => j < i && meshObjs[j]?.visible).length : 0;
+    for (const mat of [].concat(m.material)) { if (!mat) continue; const want = rank > 0; if (mat.polygonOffset !== want || (want && mat.polygonOffsetUnits !== -2 * rank)) { mat.polygonOffset = want; mat.polygonOffsetFactor = want ? -1 * rank : 0; mat.polygonOffsetUnits = want ? -2 * rank : 0; mat.needsUpdate = true; } }
+  });
+  if (rebuildList) {
+    const box = $('meshList'); box.innerHTML = '';
+    meshObjs.forEach((m, i) => {
+      const lab = document.createElement('label');
+      lab.innerHTML = `<input type="checkbox" ${m.visible ? 'checked' : ''}> Mesh ${i} <span class="muted">${m.geometry.attributes.position.count} verts</span>${m.userData.dupGroup ? ` <span class="dup">overlaps ${m.userData.dupGroup.filter(j => j !== i).join(', ')}</span>` : ''}${m.userData.breakOf != null ? ` <span class="dup">${m.userData.tail ? 'tail piece' : 'break piece'} on ${m.userData.breakOf}</span>` : ''}`;
+      const cb = lab.querySelector('input');
+      cb.onchange = () => { m.userData.manual = cb.checked; m.visible = cb.checked; };
+      lab.onmouseenter = () => highlightMesh(m, true); lab.onmouseleave = () => highlightMesh(m, false);
+      box.appendChild(lab);
+    });
+  } else {
+    $('meshList').querySelectorAll('input').forEach((cb, i) => cb.checked = meshObjs[i].visible);
+  }
+}
+function renderForms() {
+  const p = presetFor(), forms = ['Default', ...Object.keys(p?.states || {})];
+  const gfs = current?.modelIndex === 0 ? Object.keys(GAME_FORMS[current.monster.key] || {}) : [];
+  for (const f of gfs) if (!forms.includes(f)) forms.push(f);
+  if (meshObjs.some(m => m.userData.tail) && current?.modelIndex === 0 && !forms.includes('Tail cut')) forms.push('Tail cut');
+  const box = $('forms'); box.innerHTML = '';
+  $('formWrap').style.display = 'none';   // form picker removed: always the default form
+  for (const f of forms) {
+    const b = document.createElement('button'); b.textContent = f; if (f === currentForm) b.classList.add('on');
+    b.onclick = () => { currentForm = f; meshObjs.forEach(m => m.userData.manual = null); renderForms(); applyMeshVisibility(false); updateFollowers(); };
+    box.appendChild(b);
+  }
+}
+// Tail cut: hide the severed tail piece and collapse the tail bones from where it starts
+let tailCutBones = new Set();
+function applyTailCut() {
+  tailCutBones = new Set();
+  if (currentForm !== 'Tail cut' || gameForm()) return;   // game-data forms hide the tail end themselves
+  const pieces = meshObjs.filter(m => m.userData.tail); if (!pieces.length) return;
+  const tail = [...tailBones()].sort((a, b) => (boneWorld[b]?.z ?? 0) - (boneWorld[a]?.z ?? 0));   // base -> tip
+  // the cut is where the severed piece begins: its front-most end along the tail
+  let front = -Infinity;
+  for (const m of pieces) front = Math.max(front, m.geometry.boundingBox.max.z);
+  let cut = tail[0];
+  for (const id of tail) if ((boneWorld[id]?.z ?? Infinity) >= front) cut = id;
+  const idx = tail.indexOf(cut);
+  tail.slice(idx + 1).forEach(id => tailCutBones.add(id));
+}
+let hlBox = null;
+function highlightMesh(m, on) {
+  if (hlBox) { root.remove(hlBox); hlBox = null; }
+  if (on) { hlBox = new THREE.BoxHelper(m, 0xffd040); hlBox.material.depthTest = false; hlBox.renderOrder = 30; root.add(hlBox); }
+}
+let selToken = 0;
+async function selectMonster(m) {
+  const my = ++selToken;
+  $('loading').style.display = 'block';
+  try {
+    const [models, motionParts] = await Promise.all([
+      m.files ? localModels(m) : loadBundle(m.bundle),
+      m.motion ? loadMotionPack(m.motion).catch(e => { console.warn('motions', e); return []; }) : Promise.resolve([])
+    ]);
+    if (my !== selToken) return;
+    current = { monster: m, models, modelIndex: 0, motionParts };
+    history.replaceState(null, '', '#' + m.key);
+    const sel = $('modelSel'); sel.innerHTML = '';
+    models.forEach((md, i) => { const o = document.createElement('option'); o.value = i; o.textContent = i === 0 ? 'Monster' : `Extra model ${i}`; sel.appendChild(o); });
+    $('modelSelWrap').style.display = models.length > 1 ? '' : 'none';
+    renderList();
+    if (models.length) await showModel(0); else toast('No model in ' + m.key);
+  } catch (e) { toast(`Could not load ${m.key}: ${e.message}`); console.error(e); }
+  $('loading').style.display = 'none';
+}
+$('modelSel').onchange = async e => { $('loading').style.display = 'block'; await showModel(+e.target.value); $('loading').style.display = 'none'; };
+
+function clearGroup(g) {
+  g.traverse(o => { if (o.isMesh || o.isLineSegments) { o.geometry?.dispose?.(); } if (o.isCSS2DObject) o.element.remove(); });
+  g.clear();
+}
+
+// The game's terrain is solid, and some moves hide the monster by sinking its body far below the ground
+// (e.g. Extreme Nargacuga's vanishing dashes drop the hip bone ~2,500 units down). The floor here is see-through,
+// so the model is clipped at ground level to show what the game shows.
+// Only moves that really do this are clipped: flying poses hang legs below the floor line (the game raises the
+// monster in the air) and pitfall motions sink into the trap's hole, so those stay as they are.
+const groundClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1);
+let clipMotion = false;
+const sinkCache = new WeakMap(), _sv = new THREE.Vector3();
+function sinksUnderground(d) {
+  if (sinkCache.has(d)) return sinkCache.get(d);
+  let sinks = false;
+  for (let f = 0; f <= d.frames && !sinks; f += 3) {
+    applyPose(d, f); root.updateMatrixWorld(true);
+    const ys = []; boneObjs.forEach(o => { o.getWorldPosition(_sv); ys.push(_sv.y); });
+    ys.sort((a, b) => a - b);
+    if (ys.length && ys[ys.length >> 1] < -600) sinks = true;   // most of the body is far underground
+  }
+  sinkCache.set(d, sinks); return sinks;
+}
+function groundPlanes() { return $('hideUnderground')?.checked === false || !clipMotion ? [] : [groundClip]; }
+function applyGroundClip() { const P = groundPlanes(); meshObjs.forEach(o => (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if ((m.clippingPlanes || []).length !== P.length) { m.clippingPlanes = P; m.needsUpdate = true; } })); }
+function makeModelMaterial(tex) {
+  const mt = gameShading
+    ? new THREE.MeshLambertMaterial({ color: new THREE.Color(MAT_DIF, MAT_DIF, MAT_DIF), side: THREE.DoubleSide, alphaTest: 0.5 })
+    : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, metalness: 0, side: THREE.DoubleSide, alphaTest: 0.3 });
+  mt.clippingPlanes = groundPlanes();
+  mt.userData.map = tex; return mt;
+}
+function rebuildMaterials() {
+  const old = materialsCache;
+  materialsCache = old.map(m => { const n = makeModelMaterial(m.userData.map); if (m.map) n.map = m.map; return n; });
+  for (const o of meshObjs) { const ms = Array.isArray(o.material) ? o.material : [o.material]; o.material = Array.isArray(o.material) ? ms.map(m => materialsCache[old.indexOf(m)] ?? m) : (materialsCache[old.indexOf(o.material)] ?? o.material); }
+  old.forEach(m => m.dispose());
+}
+async function showModel(i) {
+  current.modelIndex = i;
+  const md = current.models[i];
+  const built = await md.build();
+  bones = md.bones; computeBoneWorld();
+  clearGroup(modelGroup);
+  materialsCache.forEach(mt => mt.dispose());
+  materialsCache = built.materials.map(tex => makeModelMaterial(tex));
+  const fallback = new THREE.MeshStandardMaterial({ color: 0xb0a898, roughness: 0.9, side: THREE.DoubleSide, clippingPlanes: groundPlanes() });
+  meshObjs = [];
+  buildBones();
+  built.meshes.forEach((ms, mi) => {
+    const mats = [];
+    ms.geometry.clearGroups();
+    ms.groups.forEach(([start, count, gm], k) => { ms.geometry.addGroup(start, count, k); mats.push(materialsCache[gm] || fallback); });
+    let mesh;
+    if (ms.geometry.attributes.skinIndex && skeleton) {
+      mesh = new THREE.SkinnedMesh(ms.geometry, mats);
+      mesh.bindMode = THREE.DetachedBindMode;
+      mesh.bind(twin && twin.meshes.has(mi) ? twin.skeleton : skeleton, new THREE.Matrix4());
+      mesh.frustumCulled = false;
+    } else mesh = new THREE.Mesh(ms.geometry, mats);
+    mesh.userData.index = mi; mesh.userData.mats = mats.slice(); mesh.userData.groupMats = ms.groups.map(g => g[2]);
+    modelGroup.add(mesh); meshObjs.push(mesh);
+  });
+  if (twin) {
+    const b1 = new THREE.Box3(); meshObjs.forEach((m, i) => { if (!twin.meshes.has(i)) { m.geometry.computeBoundingBox(); b1.union(m.geometry.boundingBox); } });
+    twin.root.position.x = (b1.max.x - b1.min.x) * 1.15 || 600;
+    syncTwins();
+  }
+  findDuplicates();
+  currentForm = 'Default'; renderForms();
+  applyMeshVisibility(true);
+  applyModelOptions(); buildSkeleton(); buildHurtboxes(); updateDetails();
+  setupAnimations(i);
+  frame();
+}
+
+function updateDetails() {
+  if (!current) return;
+  const m = current.monster, md = current.models[current.modelIndex];
+  $('dName').textContent = displayName(m);
+  $('dId').textContent = `ID ${m.id}  [${m.key}]`;
+  $('dKind').textContent = `${isLarge(m.id) ? 'Large monster' : 'Small monster'}${m.variant ? ' · ' + (VARIANT_LABEL[m.variant] || 'Variant ' + m.variant.toUpperCase()) : ''}`;
+  $('sModels').textContent = current.models.length;
+  $('sBones').textContent = md?.bones.length ?? 0;
+  const hb = findHurtboxes(m);
+  const ents = (hb?.entries || []).filter(e => e.transform_idx !== 0x7d);
+  $('sHb').textContent = ents.length;
+  $('sParts').textContent = new Set(ents.map(e => e.part_index)).size;
+  document.title = `${displayName(m)} — MHFZ Bestiary`;
+}
+
+function computeBoneWorld() {
+  const byId = new Map(bones.map(b => [b[0], b])); boneWorld = [];
+  const get = id => {
+    if (boneWorld[id]) return boneWorld[id];
+    const b = byId.get(id); if (!b) return new THREE.Vector3();
+    const p = new THREE.Vector3(b[2], b[3], b[4]);
+    if (b[1] >= 0 && b[1] !== id) p.add(get(b[1]));
+    return (boneWorld[id] = p);
+  };
+  for (const b of bones) get(b[0]);
+}
+let skelLines = null, skelDots = [], skelLabels = [];
+function buildSkeleton() {
+  clearGroup(skelGroup); skelDots = []; skelLabels = [];
+  const pairs = bones.filter(b => b[1] >= 0 && b[1] !== b[0] && boneObjs.has(b[1]));
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pairs.length * 6), 3));
+  skelLines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0xffb070, depthTest: false, transparent: true }));
+  skelLines.userData.pairs = pairs; skelLines.frustumCulled = false; skelLines.renderOrder = 10; skelGroup.add(skelLines);
+  const dotGeo = new THREE.SphereGeometry(6, 8, 6), dotMat = new THREE.MeshBasicMaterial({ color: 0xffb070, depthTest: false, transparent: true });
+  for (const b of bones) {
+    const d = new THREE.Mesh(dotGeo, dotMat); d.renderOrder = 10; d.userData.id = b[0]; skelGroup.add(d); skelDots.push(d);
+    const el = document.createElement('div'); el.className = 'bonelbl'; el.textContent = b[0];
+    const l = new CSS2DObject(el); l.userData.boneLabel = true; l.userData.id = b[0]; skelGroup.add(l); skelLabels.push(l);
+  }
+  applySkelOptions(); updateFollowers();
+}
+// ---------- bones / skinning ----------
+let boneObjs = new Map(), skeleton = null, skelRoot = null, chainBones = [], twin = null;
+function syncTwins() {
+  if (!twin) return;
+  for (const [id, o] of boneObjs) { const t = twin.map.get(id); if (t) { t.position.copy(o.position); t.quaternion.copy(o.quaternion); t.scale.copy(o.scale); } }
+}
+function buildBones() {
+  boneObjs = new Map(); skeleton = null;
+  skelRoot = new THREE.Group(); modelGroup.add(skelRoot);
+  if (!bones.length) return;
+  for (const b of bones) { const o = new THREE.Bone(); o.position.set(b[2], b[3], b[4]); o.userData.bind = o.position.clone(); o.rotation.order = EULER_ORDER; boneObjs.set(b[0], o); }
+  for (const b of bones) { const o = boneObjs.get(b[0]); const p = b[1] !== b[0] ? boneObjs.get(b[1]) : null; (p || skelRoot).add(o); }
+  const maxId = Math.max(...bones.map(b => b[0]));
+  const list = [], inv = [];
+  for (let i = 0; i <= maxId; i++) {
+    let o = boneObjs.get(i); if (!o) { o = new THREE.Bone(); skelRoot.add(o); }
+    list.push(o);
+    const w = boneWorld[i] || new THREE.Vector3();
+    inv.push(new THREE.Matrix4().makeTranslation(-w.x, -w.y, -w.z));
+  }
+  skeleton = new THREE.Skeleton(list, inv);
+  twin = null;
+  if (TWINS[current?.monster.key] && current.modelIndex === 0) {
+    const root2 = new THREE.Group(); modelGroup.add(root2);
+    const map2 = new Map();
+    for (const b of bones) { const o = new THREE.Bone(); o.position.set(b[2], b[3], b[4]); o.rotation.order = EULER_ORDER; map2.set(b[0], o); }
+    for (const b of bones) { const o = map2.get(b[0]); const p = b[1] !== b[0] ? map2.get(b[1]) : null; (p || root2).add(o); }
+    const list2 = []; for (let i = 0; i <= maxId; i++) { let o = map2.get(i); if (!o) { o = new THREE.Bone(); root2.add(o); } list2.push(o); }
+    twin = { root: root2, map: map2, skeleton: new THREE.Skeleton(list2, inv.map(m => m.clone())), meshes: new Set(TWINS[current.monster.key].meshes) };
+  }
+  chainBones = [];
+  for (const b of [...bones].sort((a, c) => a[0] - c[0])) { const ch = b[5] ?? 0; (chainBones[ch] ||= []).push(b[0]); }
+}
+// World-space (relative to root) positions of hurtboxes and skeleton follow the bones every frame.
+const _m = new THREE.Matrix4(), _rootInv = new THREE.Matrix4(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+function boneMatrix(id) {
+  const o = boneObjs.get(id); if (!o) return _m.identity();
+  return _m.multiplyMatrices(_rootInv, o.matrixWorld);
+}
+
+// ---------- attack hitboxes ----------
+// Pulled from the game code (mhfo.dll): for each animation, the frame each attack starts, how many frames
+// it lasts, and the attack's hitbox shapes (bone-attached spheres/capsules, same format as hurtboxes).
+let ATTACKS = { shapes: {}, monsters: {} };
+// hunter-position variants (moves whose code reads the AI target point, monster+0xb24, traced with the hunter in 8 directions)
+// AIM[key][slot][dir] = { y: facing track [[frame, deg]], a: attack list, x: effect spawns } (only the parts that change)
+let AIM = {};
+const HUNTER_RINGS = [700, 2000, 4500];
+function hunterDir() { return +($('hunterDir')?.value || 0); }
+function hunterRing() { const v = $('hunterRing')?.value; return v == null ? 1 : +v; }
+function aimFor(slot) {
+  const d = hunterRing() * 8 + hunterDir(); if (d === 8) return null;
+  const k = current?.monster?.key; return (AIM[k] ?? AIM[k?.slice(0, 5)])?.[slot]?.[d] || null;
+}
+function yawTrack(key, slot) { return aimFor(slot)?.y ?? (FX.yaw?.[key] || FX.yaw?.[key?.slice(0, 5)])?.[slot]; }
+// attack / effect / projectile tables ship deflated in fx/data.png (PNG-wrapped JSON) to keep the page small
+let FX = { files: [], monsters: {}, shared: {} }, SHOTS = { kinds: {}, monsters: {} };
+(async () => {
+  try {
+    const buf = await unpackPng(await (await fetch('fx/data.png')).arrayBuffer());
+    const d = JSON.parse(new TextDecoder().decode(new Uint8Array(buf)));
+    ATTACKS = d.attacks; FX = d.fx; SHOTS = d.shots; AIM = d.aim || {}; AIS = d.ai || {}; HITP = d.hp || {}; HZ = d.hz || {}; HZN = d.hzn || {}; try { renderHitzones(); } catch (e) {} CODEMV = d.mv || {}; if (AIM._traj) { FX.traj = Object.assign(FX.traj || {}, AIM._traj); delete AIM._traj; }
+    atkKey = '-'; fxState = { key: null, mon: null, common: null, ready: false };
+    if (typeof updateFollowers === 'function') updateFollowers();
+  } catch (e) { console.warn('data.png', e); }
+})();
+const atkGroup = new THREE.Group(); root.add(atkGroup);
+const atkMat = new THREE.MeshStandardMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.45, depthWrite: false, emissive: 0xff2a2a, emissiveIntensity: 0.5 });
+let atkItems = [], atkKey = '';
+function attacksFor(slot) { const k = current?.monster?.key; const v = aimFor(slot)?.a; if (v) return v; return (ATTACKS.monsters[k] ?? ATTACKS.monsters[k?.slice(0, 5)])?.[slot] || null; }   // variants identical to the base form are stored once
+const atkFrames = new Map(), _mv = new THREE.Matrix4();
+// Hit-object frame (mhfo.dll hit objects: position obj+0x38, rotation obj+0x2c..0x34, both set when the attack is created).
+// Shapes on bone ids >= 0x76 are placed in this frame; it is fixed at creation unless the attack type moves it.
+function atkFrame(ai, it, hi = 0) {
+  const ck = anim.index + ':' + ai + ':' + hi; let fr = atkFrames.get(ck);
+  if (fr) return fr;
+  const an = it[4], A = getAnim(anim.list[anim.index]), f0 = an.c ?? it[0];   // an.c: creation frame (it[0] is when the hit turns active)
+  if (A) { applyPose(A, f0); root.updateMatrixWorld(true); }
+  const E = entityAt(A, f0), pos = new THREE.Vector3(); let yaw = E.ry;
+  if (an.h) { hunterPos(hi, pos); pos.x += an.o[0]; pos.y += an.o[1]; pos.z += an.o[2]; }   // the game placed it on / around the targeted hunter
+  else atkPlace(pos, an.b, an.o, E, an.ay);
+  // the object's other points (obj+0x44, obj+0x50), placed the same way at creation: used by segment-type hit shapes
+  const hp = an.h ? pos.clone().sub(new THREE.Vector3(...an.o)) : null;   // hunter position (points stored relative to it)
+  const pt = q => an.h ? hp.clone().add(new THREE.Vector3(...q[1])) : atkPlace(new THREE.Vector3(), q[0], q[1], E);
+  const pts = { e: an.e ? pt(an.e) : null, f: an.f ? pt(an.f) : null };
+  if (an.yb != null) { const e = boneMatrix(an.yb).elements; yaw = Math.atan2(e[8], e[10]); }
+  else yaw += (an.dy || 0) * Math.PI / 180;
+  if (A) { applyPose(A, anim.time); root.updateMatrixWorld(true); }
+  const q = new THREE.Quaternion().setFromAxisAngle(_yAxis, yaw);
+  if (an.p0) q.multiply(new THREE.Quaternion().setFromAxisAngle(_xAxis, an.p0 * Math.PI / 180));   // obj+0x2c pitch at creation
+  fr = new THREE.Matrix4().compose(pos, q, new THREE.Vector3(1, 1, 1)); fr.userData = { s: pos.clone(), ...pts };
+  atkFrames.set(ck, fr); return fr;
+}
+// where the game put a hit point: on the ground under/ahead of a bone (y written as ground, offset in the monster's facing),
+// at a bone, or at a spot relative to the monster
+function atkPlace(pos, b, o, E, ay) {
+  if (b >= 0 && o[1] === -500) {
+    pos.setFromMatrixPosition(boneMatrix(b)); _a.set(o[0], 0, o[2]).applyAxisAngle(_yAxis, E.ry); pos.x += _a.x; pos.z += _a.z; pos.y = ay ?? 0;
+  } else if (b >= 0) { pos.set(...o).applyMatrix4(boneMatrix(b)); if (ay != null) pos.y = ay; }
+  else { pos.set(...o).applyAxisAngle(_yAxis, E.ry); pos.x += E.mx; pos.z += E.mz; }
+  return pos;
+}
+// size scale obj+0xec (radius and offsets of every hit shape, mhfo 0x10a764e0/0x10a765b0), per game tick when it changes
+function atkScale(an, t, c0) { const S = an?.sc; if (S == null) return 1; if (typeof S === 'number') return S; return S[Math.max(0, Math.min(S.length - 1, Math.floor((t - c0) / 2)))]; }
+// Hitbox inspector: the 40-byte hit parameter record the game copies into each hit object (mhfo 0x10a75f20 -> obj+0x68).
+// Shown raw (16-bit words by byte offset). Known: +0x00 delay, +0x02 active time (both halved by the game), +0x10 shape id.
+let HITP = {}, atkInfoKey = '';
+// position changes made by the monster's own code during a move (monster+0xac..b4 written by the move, not the animation);
+// CODEMV[key][slot] = [[frame, x, y, z], ...] in the move's starting frame, traced with the hunter straight ahead
+let CODEMV = {};
+function codeMoveAt(slot, f) {
+  const k = current?.monster?.key, T = (CODEMV[k] ?? CODEMV[k?.slice(0, 5)])?.[slot]; if (!T || !$('codeMove')?.checked) return null;
+  if (f <= T[0][0]) return T[0].slice(1); if (f >= T[T.length - 1][0]) return T[T.length - 1].slice(1);
+  for (let i = 1; i < T.length; i++) if (f <= T[i][0]) { const a = T[i - 1], b = T[i], u = (f - a[0]) / ((b[0] - a[0]) || 1); return [1, 2, 3].map(j => a[j] + (b[j] - a[j]) * u); }
+  return null;
+}
+function updateAtkInfo(list, active) {
+  const box = $('atkInfo'); if (!box) return;
+  const on = $('showAtkInfo')?.checked; box.style.display = on ? '' : 'none'; if (!on) return;
+  const k = (active || []).join('|') + ':' + (anim.index);
+  if (k === atkInfoKey) return; atkInfoKey = k;
+  if (!list || !active.length) { box.textContent = 'No hitbox active on this frame.'; return; }
+  const seen = new Map();
+  active.forEach(ai => { const a = list[ai], p = HITP[a[2] + '|' + a[3]];
+    const t = 'frames ' + a[0] + '-' + (a[0] + a[1]) + '  ' + a[2] + ' type ' + a[3] + '\n' + (p ? hitParamText(p) : '  (no parameter record)');
+    seen.set(t, (seen.get(t) || 0) + 1); });
+  box.textContent = [...seen].map(([t, n]) => n > 1 ? t.replace('\n', '  (x' + n + ')\n') : t).join('\n');
+}
+// Field meanings from the game code: the record is copied to the hit object at +0x68 (mhfo 0x10a758c9);
+// delay/active are in animation frames (the game halves them to its 30 Hz ticks); +0x6c is the damage the hunter-hit code reads; +0x77 / +0x7c / +0x80 were
+// matched against every monster's attacks (fire = Teostra/Uragaan, thunder = Zinogre/Khezu, ...).
+const HP_ELEM = [[0x04, 'fire'], [0x10, 'water'], [0x40, 'thunder'], [0x80, 'ice'], [0x20, 'dragon'], [0x08, 'special']];
+const HP_STAT = [[0x1, 'sleep'], [0x2, 'poison'], [0x4, 'paralysis'], [0x10, 'fireblight'], [0x40, 'thunderblight'], [0x80, 'dragonblight'],
+  [0x100, 'snowman'], [0x200, 'iceblight'], [0x1000000, 'blast'], [0x4000000, 'frenzy'], [0x10000000, 'crystal'], [0x20000000, 'bleeding']];
+function hitParamText(p) {
+  const b = i => p[i >> 1] >> ((i & 1) * 8) & 255;      // byte at record offset i
+  const el = b(0xf), st = (p[10] | (p[11] << 16)) >>> 0;
+  const els = HP_ELEM.filter(([m]) => el & m).map(([, n]) => n);
+  let rest = st; const sts = HP_STAT.filter(([m]) => st & m).map(([m, n]) => (rest &= ~m, n));
+  if (rest) sts.push('status 0x' + (rest >>> 0).toString(16));
+  const L = ['  timing   delay ' + p[0] + '  active ' + p[1] + ' frames',
+    '  damage   ' + p[2] + (els.length ? '   element ' + els.join('+') : ''),
+    '  reaction ' + p[3] + '   guard push ' + b(0xe) + '   shape list ' + p[8]];
+  if (sts.length) L.push('  status   ' + sts.join('+') + (p[12] ? '  amount ' + p[12] : ''));
+  const other = [[0x8, p[4]], [0xa, p[5]], [0xc, p[6]], [0x12, p[9]], [0x1c, p[14]], [0x1e, p[15]], [0x20, p[16]], [0x22, p[17]], [0x24, p[18]], [0x26, p[19]]].filter(([, v]) => v);
+  if (other.length) L.push('  other    ' + other.map(([o, v]) => '+' + (o + 0x68).toString(16) + '=' + (v > 255 ? '0x' + v.toString(16) : v)).join('  '));
+  return L.join('\n');
+}
+function updateAttacks() {
+  const on = $('showAtk')?.checked && anim.index >= 0 && current?.modelIndex === 0;
+  const list = on ? attacksFor(anim.list[anim.index].slot) : null;
+  const t = anim.time, active = [];
+  if (list) list.forEach((a, i) => { if (t >= a[0] && t < a[0] + a[1]) active.push(i); });
+  try { updateAtkInfo(list, active); } catch (e) {}
+  const key = active.join('|');
+  if (key !== atkKey) {
+    atkKey = key; clearGroup(atkGroup); atkItems = [];
+    for (const ai of active) for (let hi = 0; hi < (list[ai][4]?.all ? hunterCount() : 1); hi++) for (const [bone, cap, r, p1, p2] of ATTACKS.shapes[list[ai][2]] || []) {
+      const capsule = cap && Math.hypot(p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]) > 1e-3;
+      const mesh = new THREE.Mesh(capsule ? new THREE.CapsuleGeometry(r, Math.hypot(p1[0] - p2[0], p1[1] - p2[1], p1[2] - p2[2]), 8, 20) : sphereGeo, atkMat);
+      if (!capsule) mesh.scale.setScalar(r);
+      mesh.renderOrder = 6; atkGroup.add(mesh); atkItems.push({ mesh, bone, p1, p2, capsule, ai, ent: list[ai], r, hi });
+    }
+  }
+  if (!atkItems.length) return;
+  root.updateMatrixWorld(true);
+  for (const it of atkItems) {
+    // real bones follow the skeleton live; ids >= 0x76 use the attack object's own frame (fixed at creation)
+    let M = it.bone <= 0x75 ? boneMatrix(it.bone) : (it.ent[4] ? atkFrame(it.ai, it.ent, it.hi) : boneMatrix(0));
+    const an = it.bone > 0x75 ? it.ent[4] : null;
+    const sc = atkScale(an, t, an?.c ?? it.ent[0]);
+    const seg = an && !an.to && !an.path && { 119: ['s', 'e'], 126: ['s', 'e'], 122: ['e', 'f'], 123: ['s', 'f'], 124: ['e', 'e'] }[it.bone];
+    if (seg && M.userData?.[seg[0]] && M.userData?.[seg[1]]) {
+      // segment shapes: capsule between two of the object's points (0x77 also shifts both by the shape offset)
+      _a.copy(M.userData[seg[0]]); _b.copy(M.userData[seg[1]]);
+      if (it.bone === 119) { _a.x += it.p1[0] * sc; _a.y += it.p1[1] * sc; _a.z += it.p1[2] * sc; _b.x += it.p1[0] * sc; _b.y += it.p1[1] * sc; _b.z += it.p1[2] * sc; }
+      const L = _a.distanceTo(_b), r = it.r * sc;
+      if (L < 1) { if (it.capsule) { it.mesh.geometry.dispose(); it.mesh.geometry = sphereGeo; it.capsule = false; } it.mesh.scale.setScalar(r); it.mesh.position.copy(_a); continue; }
+      if (Math.abs((it.len || 0) - L) > 1 || it.rr !== r || !it.capsule) { if (it.mesh.geometry !== sphereGeo) it.mesh.geometry.dispose(); it.mesh.geometry = new THREE.CapsuleGeometry(r, L, 8, 20); it.len = L; it.rr = r; it.capsule = true; it.mesh.scale.setScalar(1); }
+      it.mesh.position.copy(_a).add(_b).multiplyScalar(0.5);
+      it.mesh.quaternion.setFromUnitVectors(_up, _b.sub(_a).normalize());
+      continue;
+    }
+    if (an?.to && it.capsule) {
+      // lightning bolt hit (mhfo 0x1020e8e0): segment from a bone at creation (obj+0x38) through a target point,
+      // obj+0x44 = start + unit(target - start) * len; target = a ground point or the hunter (player bone 9)
+      _a.setFromMatrixPosition(M);
+      if (an.to === 'H') { hunterPos(it.hi || 0, _b); _b.y += 100; }
+      else _b.set(...an.to);
+      _b.sub(_a).normalize().multiplyScalar(an.len || 4000).add(_a);
+      const L = _a.distanceTo(_b);
+      if (Math.abs((it.len || 0) - L) > 1) { it.mesh.geometry.dispose(); it.mesh.geometry = new THREE.CapsuleGeometry(it.r, L, 8, 20); it.len = L; }
+      it.mesh.position.copy(_a).add(_b).multiplyScalar(0.5);
+      it.mesh.quaternion.setFromUnitVectors(_up, _b.sub(_a).normalize());
+      continue;
+    }
+    if (an?.path) {
+      // projectile / moving attack object: per-tick path traced from the game code (relative to its launch point,
+      // in the monster's frame at launch) -> rotate into the viewer's facing at the launch frame
+      const c0 = an.c ?? it.ent[0], P = an.path, u = Math.max(0, Math.min(P.length - 1, (t - c0) / (2 * (an.ps || 1)))), i = Math.floor(u), j = Math.min(i + 1, P.length - 1), w = u - i;
+      const E = entityAt(getAnim(anim.list[anim.index]), c0), ry = E.ry - (an.my || 0) * Math.PI * 2 / 65536;
+      _a.set(...[0, 1, 2].map(c => P[i][c] * (1 - w) + P[j][c] * w)).applyAxisAngle(_yAxis, ry);
+      _mv.copy(M); _mv.elements[12] += _a.x; _mv.elements[13] += _a.y; _mv.elements[14] += _a.z; M = _mv;
+      it.mesh.visible = M.elements[13] > -it.r;
+    } else if (an?.mv) {
+      const yaw = Math.atan2(M.elements[8], M.elements[10]), pa = an.mv[1] * Math.PI * 2 / 65536, d = (t - (an.c ?? it.ent[0])) / 2 * an.mv[0];
+      _mv.copy(M); _mv.elements[12] += Math.cos(pa) * Math.sin(yaw) * d; _mv.elements[13] -= Math.sin(pa) * d; _mv.elements[14] += Math.cos(pa) * Math.cos(yaw) * d;
+      M = _mv; it.mesh.visible = M.elements[13] > -it.r;
+    }
+    if (an?.rt) {
+      // attack object turning after creation (sweeping beams, spinning hits): per-tick yaw change and pitch, mhfo obj+0x30 / +0x2c
+      const R = an.rt, i = Math.max(0, Math.min(R.length - 1, Math.floor((t - (an.c ?? it.ent[0])) / (2 * (an.rs || 1)))));
+      _qr.setFromAxisAngle(_yAxis, R[i][0] * Math.PI / 180).multiply(new THREE.Quaternion().setFromAxisAngle(_xAxis, (R[i][1] - (an.p0 || 0)) * Math.PI / 180));
+      _mr.makeRotationFromQuaternion(_qr); if (M !== _mv) M = _mv.copy(M); M.multiply(_mr);
+    }
+    let p2 = it.p2;
+    if (an?.grow && it.capsule) {
+      // beam that extends after it is created (mhfo.dll: length scale += grow per tick, up to 1)
+      const g = Math.min(1, an.grow * (Math.floor((t - (an.c ?? it.ent[0])) / 2) + 1)); p2 = it.p2.map(v => v * g);
+      const L = Math.hypot(it.p1[0] - p2[0], it.p1[1] - p2[1], it.p1[2] - p2[2]);
+      if (Math.abs((it.len || 0) - L) > 1) { it.mesh.geometry.dispose(); it.mesh.geometry = new THREE.CapsuleGeometry(it.r, L, 8, 20); it.len = L; }
+    }
+    _a.set(...it.p1.map(v => v * sc)).applyMatrix4(M); _b.set(...p2.map(v => v * sc)).applyMatrix4(M);
+    it.mesh.position.copy(it.capsule ? _a.clone().add(_b).multiplyScalar(0.5) : _a);
+    if (it.capsule) { it.mesh.quaternion.setFromUnitVectors(_up, _b.sub(_a).normalize()); it.mesh.scale.setScalar(sc); }
+    else it.mesh.scale.setScalar(it.r * sc);
+  }
+}
+// ---------- in-game visual effects (port of the game's effect engine, mhfo.dll 0x113a7000-0x113b2000) ----------
+// FX.monsters[key][slot] = [[frame, setId, part, bone, ox, oy, oz], ...]  (spawn calls traced from the game code)
+// Effect data per monster comes from pac section 4 (effect model), 5 (effect textures), 6 (effect sets);
+// shared meshes/textures come from dat/effect.bin (fx/common.png).
+
+const fxGroup = new THREE.Group(); root.add(fxGroup);
+const fxBundles = new Map();
+let fxKey = '', fxMeshes = []; window.__fx = () => fxMeshes.filter(m => m.visible).map(m => [m.position.toArray().map(Math.round), m.scale.toArray().map(v => +v.toFixed(2)), m.material.opacity.toFixed(2), m.geometry.boundingSphere?.radius?.toFixed(1), m.userData.dbg]);
+const FXDEG = Math.PI / 180;
+
+function fxParseSets(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  const sub = (i) => { const o = dv.getUint32(4 + 8 * i, true), s = dv.getUint32(8 + 8 * i, true); return [o, s]; };
+  const n = dv.getUint32(0, true); if (!n) return new Map();
+  const [mo] = sub(0); const cnt = dv.getUint16(mo + 2, true);
+  const sets = new Map();
+  for (let k = 0; k < cnt && k + 1 < n; k++) {
+    const type = dv.getUint16(mo + 4 + 4 * k, true), id = dv.getUint16(mo + 6 + 4 * k, true);
+    if (type !== 1) continue;
+    const [o] = sub(k + 1); sets.set(id, fxParseSet(dv, o));
+  }
+  return sets;
+}
+function fxParseSet(dv, base) {
+  const H = i => dv.getUint16(base + 2 * i, true);
+  const f = o => dv.getFloat32(o, true), u16 = o => dv.getUint16(o, true), u32 = o => dv.getUint32(o, true), s16 = o => dv.getInt16(o, true);
+  const v3 = o => [f(o), f(o + 4), f(o + 8)];
+  let o = base + 0x1c;
+  const S = { emit: [], t24: new Map(), k16a: new Map(), k16b: new Map(), elB: [], elA: [] };
+  for (let i = 0; i < H(1); i++, o += 0x70) S.emit.push({ pos: v3(o), posR: v3(o + 12), rot: v3(o + 24), rotR: v3(o + 36), scl: v3(o + 48), sclR: v3(o + 60),
+    yaw: f(o + 0x48), elem: u16(o + 0x4c), start: u16(o + 0x4e), part: u16(o + 0x50), rep: u16(o + 0x52), flags: u32(o + 0x54), count: u16(o + 0x58), speed: f(o + 0x5c) });
+  const push = (m, id, k) => { if (!m.has(id)) m.set(id, []); m.get(id).push(k); };
+  for (let i = 0; i < H(2); i++, o += 24) push(S.t24, dv.getUint8(o + 0x12), { v: v3(o), t: u32(o + 12), loop: dv.getUint8(o + 0x10) & 1 });
+  for (let i = 0; i < H(3); i++, o += 16) push(S.k16a, dv.getUint8(o + 6), { t: u32(o), loop: dv.getUint8(o + 4) & 1, c: [dv.getUint8(o + 8), dv.getUint8(o + 9), dv.getUint8(o + 10), dv.getUint8(o + 11)] });
+  for (let i = 0; i < H(4); i++, o += 16) push(S.k16b, u16(o + 6), { t: u32(o), loop: dv.getUint8(o + 4) & 1, v: u32(o + 8) });
+  for (let i = 0; i < H(5); i++, o += 56) S.elB.push({ flags: u32(o), id: u16(o + 4), src: u16(o + 6), mesh: u16(o + 8), sprT: u16(o + 10), life: u16(o + 12),
+    posT: u16(o + 14), rotT: u16(o + 16), sclT: u16(o + 18), aref: dv.getUint8(o + 0x14), blend: dv.getUint8(o + 0x15), colT: u16(o + 0x20), rot2T: u16(o + 0x26) });
+  for (let i = 0; i < H(6); i++, o += 0x8c) S.elA.push({ flags: u32(o), id: u16(o + 4), src: u16(o + 6), mesh: u16(o + 8), sprT: u16(o + 10), life: u16(o + 12),
+    velT: u16(o + 14), angT: u16(o + 16), svT: u16(o + 18), vel: v3(o + 0x14), velR: v3(o + 0x20), ang: v3(o + 0x2c), angR: v3(o + 0x38),
+    sv: v3(o + 0x44), svR: v3(o + 0x50), grav: f(o + 0x5c), bounce: f(o + 0x60), fric: f(o + 0x64), aref: dv.getUint8(o + 0x6a), blend: dv.getUint8(o + 0x6b),
+    colT: u16(o + 0x6e), offT: u16(o + 0x74), deathFx: s16(o + 0x7a) });
+  return S;
+}
+// game LCG: seed = seed*0xb0 % 0xff53; value = ((seed & 0x3ff) - 0x200) * 0.002
+function fxRng(seed) { let s = (seed % 0xff53) || 1; return () => { s = (s * 0xb0) % 0xff53 || 1; return ((s & 0x3ff) - 0x200) * 0.002; }; }
+const fxSpd = (t, sp) => (sp >= 0.01 ? t * sp : t);
+function fxVec(keys, t, sp) {  // 0x113a7d60
+  if (!keys) return null;
+  if (keys.length === 1) return keys[0].v.slice();
+  let T = t; const last = fxSpd(keys[keys.length - 1].t, sp);
+  if (keys[0].loop && last >= 1) T = Math.trunc(T) % Math.trunc(last);
+  let i = keys.findIndex(k => fxSpd(k.t, sp) >= T);
+  if (i < 0) return [0, 0, 0];
+  if (i === 0) return keys[0].v.slice();
+  const a = keys[i - 1], b = keys[i], ta = fxSpd(a.t, sp), tb = fxSpd(b.t, sp), w = tb > ta ? (T - ta) / (tb - ta) : 1;
+  return [0, 1, 2].map(j => a.v[j] * (1 - w) + b.v[j] * w);
+}
+function fxCol(keys, t, sp) {  // 0x113a7ac0 -> [r,g,b,a] 0..255
+  if (!keys) return null;
+  if (keys.length === 1) return keys[0].c;
+  let T = t; const last = fxSpd(keys[keys.length - 1].t, sp);
+  if (keys[0].loop && last >= 1) T = Math.trunc(T) % Math.trunc(last);
+  const i = keys.findIndex(k => fxSpd(k.t, sp) >= T);
+  if (i < 0) return [255, 255, 255, 255];
+  if (i === 0) return keys[0].c;
+  const a = keys[i - 1], b = keys[i], ta = fxSpd(a.t, sp), tb = fxSpd(b.t, sp), w = tb > ta ? (T - ta) / (tb - ta) : 1;
+  return [0, 1, 2, 3].map(j => Math.trunc(a.c[j] * (1 - w) + b.c[j] * w) & 255);
+}
+function fxInt(keys, t, sp, def) {  // 0x113a79e0 (step)
+  if (!keys || !keys.length) return def;
+  if (keys.length === 1) return keys[0].v;
+  let T = Math.trunc(fxSpd(t, sp)); const last = keys[keys.length - 1].t;
+  if (keys[0].loop && last) T %= last; else T = Math.min(T, last);
+  const i = keys.findIndex(k => fxSpd(k.t, sp) >= T);
+  return i < 0 ? keys[keys.length - 1].v : keys[i].v;
+}
+// simulate every element of one spawned effect at age tau (frames); returns draw list
+// Looping sets (mhfo.dll 0x113aeeb0 / 0x113af640 / 0x113af690): a part whose emitter list contains a
+// marker emitter (elem 0xffff) restarts its clock every (last emitter start + 2) frames, so every emitter
+// fires again while the elements from earlier cycles keep living -> continuous smoke, sparks, auras.
+function fxSimulate(S, part, tau, seed, end) {
+  const out = [];
+  let period = 0, loop = false, maxLife = 0;
+  for (const e of S.emit) if (e.part === part) {
+    period = Math.max(period, e.start); if (e.elem === 0xffff) loop = true;
+    for (const d of ((e.flags & 1) ? S.elA : S.elB)) if (d.id === e.elem) maxLife = Math.max(maxLife, fxSpd(d.life, e.speed) * Math.max(1, e.rep));
+  }
+  period += 2;
+  if (!loop) return fxSimCycle(S, part, tau, seed, out);
+  const c1 = Math.floor(Math.min(tau, end !== undefined ? end : tau) / period), c0 = Math.max(0, Math.floor((tau - maxLife - period) / period));
+  for (let c = Math.max(c0, c1 - 40); c <= c1; c++) fxSimCycle(S, part, tau - c * period, seed + c * 977, out);
+  return out;
+}
+function fxSimCycle(S, part, tau, seed, out) {
+  const rnd = fxRng(seed);
+  for (const e of S.emit) {
+    if (e.part !== part || tau < e.start || e.elem === 0xffff) continue;
+    const isA = e.flags & 1, defs = (isA ? S.elA : S.elB).filter(d => d.id === e.elem);
+    const sp = e.speed;
+    for (let n = 0; n < Math.max(1, e.count); n++) {
+      const epos = e.pos.map((v, j) => v + rnd() * e.posR[j]);
+      const erot = e.rot.map((v, j) => v + rnd() * e.rotR[j]);
+      const r0 = rnd(); const escl = e.scl.map((v, j) => v + (e.flags & 2 ? r0 : rnd()) * e.sclR[j]);
+      for (const d of defs) {
+        const age0 = tau - e.start, life = Math.max(1, fxSpd(d.life, sp));
+        let reps = Math.max(1, e.rep), age = age0;
+        while (age >= life && reps > 1) { age -= life; reps--; }
+        if (age >= life) continue;
+        if (isA) {
+          const vel = d.vel.map((v, j) => v + rnd() * d.velR[j]), ang = d.ang.map((v, j) => v + rnd() * d.angR[j]);
+          const sv = d.sv.map((v, j) => v + rnd() * d.svR[j]);
+          const pos = epos.slice(), spin = [0, 0, 0], scl = escl.slice();
+          const cy = Math.cos(e.yaw), sy = Math.sin(e.yaw);
+          for (let a = 0; a < age; a += 2) {
+            pos[0] += cy * vel[0] + sy * vel[2]; pos[1] += vel[1]; pos[2] += cy * vel[2] - sy * vel[0];
+            vel[1] -= d.grav;
+            const vm = fxVec(S.t24.get(d.velT), a, sp); if (d.velT && vm) for (let j = 0; j < 3; j++) vel[j] *= vm[j];
+            if (d.bounce > 0.01 && pos[1] < 0) { pos[1] = 0; vel[1] = -vel[1] * d.bounce; vel[0] *= d.fric || 1; vel[2] *= d.fric || 1; }
+            for (let j = 0; j < 3; j++) spin[j] += ang[j];
+            const am = fxVec(S.t24.get(d.angT), a, sp); if (d.angT && am) for (let j = 0; j < 3; j++) ang[j] *= am[j];
+            for (let j = 0; j < 3; j++) scl[j] = Math.max(0, scl[j] + sv[j]);
+            const sm = fxVec(S.t24.get(d.svT), a, sp); if (d.svT && sm) for (let j = 0; j < 3; j++) sv[j] *= sm[j];
+          }
+          const off = d.offT ? fxVec(S.t24.get(d.offT), age, sp) : null;
+          out.push({ d, pos, rot: [erot[0] + spin[0], erot[1] + spin[1], erot[2] + spin[2]], scl,
+            col: fxCol(S.k16a.get(d.colT), age, sp) || [255, 255, 255, 255], mesh: fxInt(S.k16b.get(d.sprT), age, sp, d.mesh), bias: off ? off[2] : 0, flags: d.flags, src: d.src, blend: d.blend });
+        } else {
+          const pt = d.posT ? fxVec(S.t24.get(d.posT), age, sp) : null, rt = d.rotT ? fxVec(S.t24.get(d.rotT), age, sp) : null;
+          const r2 = d.rot2T ? fxVec(S.t24.get(d.rot2T), age, sp) : null, st = d.sclT ? fxVec(S.t24.get(d.sclT), age, sp) : null;
+          out.push({ d, pos: pt ? epos.map((v, j) => v + pt[j]) : epos,
+            rot: erot.map((v, j) => v + (rt ? rt[j] * FXDEG : 0) + (r2 ? r2[j] * FXDEG : 0)),
+            scl: st ? escl.map((v, j) => v * st[j]) : escl,
+            col: fxCol(S.k16a.get(d.colT), age, sp) || [255, 255, 255, 255], mesh: fxInt(S.k16b.get(d.sprT), age, sp, d.mesh), bias: 0, flags: d.flags, src: d.src, blend: d.blend });
+        }
+      }
+    }
+  }
+  return out;
+}
+async function fxLoadBundle(name) {
+  if (fxBundles.has(name)) return fxBundles.get(name);
+  const p = (async () => {
+    const buf = await unpackPng(await (await fetch('fx/' + (FX.alias?.[name] || name) + '.png')).arrayBuffer());
+    const dv = new DataView(buf), hlen = dv.getUint32(4, true);
+    const hdr = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, hlen))), base = 8 + hlen;
+    const slice = ([off, len]) => buf.slice(base + off, base + off + len);
+    const textures = await Promise.all(hdr.textures.map(t => t ? createImageBitmap(new Blob([slice([t.off, t.len])], { type: 'image/webp' }))
+      .then(b => { const tx = new THREE.Texture(b); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.needsUpdate = true; return tx; }).catch(() => null) : null));
+    const meshes = hdr.meshes.map(ms => {
+      if (!ms) return null;
+      const g = new THREE.BufferGeometry(), q = ms.q8 ? new Uint8Array(slice(ms.pos)) : new Uint16Array(slice(ms.pos)), n = ms.count, pos = new Float32Array(n * 3);
+      for (let k = 0; k < n * 3; k++) pos[k] = ms.qmin[k % 3] + q[k] * ms.qscale[k % 3];
+      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      if (ms.col8) g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(slice(ms.col8)), 4, true));   // per-vertex RGBA (fmod block 0xB0000)
+      else if (ms.a8) { const a = new Uint8Array(slice(ms.a8)), c = new Uint8Array(a.length * 4).fill(255); for (let k = 0; k < a.length; k++) c[4 * k + 3] = a[k]; g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); }
+      if (ms.uv8) { const u = new Uint8Array(slice(ms.uv8)), uv = new Float32Array(n * 2); for (let k = 0; k < n * 2; k++) uv[k] = ms.uvmin[k % 2] + u[k] * ms.uvscale[k % 2]; g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+      else if (ms.uv) g.setAttribute('uv', new THREE.Float16BufferAttribute(new Uint16Array(slice(ms.uv)), 2));
+      g.setIndex(new THREE.BufferAttribute(ms.idx32 ? new Uint32Array(slice(ms.idx)) : new Uint16Array(slice(ms.idx)), 1));
+      const grp = ms.groups[0]; const mat = grp ? hdr.materials[grp[2]] : -1;
+      return { g, tex: mat >= 0 ? textures[mat] : null };
+    });
+    const sets = hdr.s6 ? fxParseSets(slice(hdr.s6)) : new Map();
+    return { meshes, sets };
+  })().catch(e => { console.warn('fx bundle', name, e); return null; });
+  fxBundles.set(name, p); return p;
+}
+const fxMatCache = new Map();
+function fxMaterial(tex, blend, vc, zw, aref) {
+  // element byte 0x14 (B) / 0x6a (A) -> engine state 0x60 -> D3DRS_ALPHAREF (mhfo.dll 0x1000af45): alpha-test cutoff
+  // element flag 0x20 clears engine state 0x6c (z-write, packed bit 0x8000 -> D3DRS_ZWRITEENABLE) at mhfo.dll 0x113a9061;
+  // elements without it write depth like solid geometry
+  const k = (tex?.id ?? -1) + ':' + blend + ':' + (vc ? 1 : 0) + ':' + (zw ? 1 : 0) + ':' + (aref | 0);
+  if (!fxMatCache.has(k)) fxMatCache.set(k, new THREE.MeshBasicMaterial({ map: tex || null, transparent: true, depthWrite: !!zw, alphaTest: aref ? (aref + 0.5) / 255 : 0.002, side: THREE.DoubleSide,
+    // game blend modes (mhfo.dll 0x113a9bc6 / 0x113ae270 -> 0x10b52710 -> 0x1000b350):
+    // 0 = SRCALPHA/INVSRCALPHA, 1 = SRCALPHA/ONE (additive), 2 = SRCALPHA/INVSRCALPHA with REVSUBTRACT (darkens)
+    blending: blend === 1 ? THREE.AdditiveBlending : blend === 2 ? THREE.CustomBlending : THREE.NormalBlending,
+    blendEquation: THREE.ReverseSubtractEquation, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, vertexColors: !!vc }));
+  return fxMatCache.get(k).clone();
+}
+let fxState = { key: null, mon: null, common: null, ready: false };
+async function fxPrepare() {
+  const key = current?.monster?.key; if (!key || fxState.key === key) return;
+  fxState = { key, mon: null, common: null, ready: false };
+  const base = FX.files?.includes(key) ? key : key.slice(0, 5);
+  const [mon, common] = await Promise.all([FX.files?.includes(base) ? fxLoadBundle(base) : null, fxLoadBundle('common')]);
+  if (fxState.key !== key) return;
+  fxState.mon = mon; fxState.common = common; fxState.ready = true;
+  // effect sets this monster borrows from another monster's pac (FX.shared[setId] = bundle name)
+  const need = new Set();
+  for (const L of Object.values(FX.monsters[key] || FX.monsters[key.slice(0, 5)] || {})) for (const x of L) if (!mon?.sets.has(x[1]) && !common?.sets.has(x[1]) && FX.shared?.[x[1]]) need.add(FX.shared[x[1]]);
+  fxState.extra = [];
+  for (const n of need) fxLoadBundle(n).then(b => { if (fxState.key === key && b) { fxState.extra.push(b); updateEffects(); } });
+}
+// A looping effect re-spawned every tick by the same object is one effect in the game: it is attached to its
+// owner and dies with it (mhfo.dll 0x113b1b10). Merge such repeats into one instance that ends after the last one.
+const fxCollapseCache = new WeakMap();
+function fxFindSet(setId) {
+  let S = fxState.mon?.sets.get(setId) || fxState.common?.sets.get(setId);
+  if (!S) for (const x of fxState.extra || []) if (x.sets.has(setId)) { S = x.sets.get(setId); break; }
+  return S;
+}
+function fxLoopInfo(S, part) {
+  let period = 0, loop = false;
+  for (const e of S.emit) if (e.part === part) { period = Math.max(period, e.start); if (e.elem === 0xffff) loop = true; }
+  return { loop, period: period + 2 };
+}
+// Effects a monster gives off on every game tick whatever it is doing (Garuba Daora's body particles: set 1131 part 27
+// on eight bones and part 28 on the root, spawned each tick by its update code). FX.aura[key] = [[set, part, [bones], every]].
+const auraCache = new Map();
+function withAura(base) {
+  const k = current?.monster?.key, A = FX.aura?.[k] ?? FX.aura?.[k?.slice(0, 5)];
+  if (!A || anim.index < 0) return base;
+  const ck = k + ':' + anim.index; let v = auraCache.get(ck);
+  if (!v || v.base !== base) {
+    const F = getAnim(anim.list[anim.index])?.frames || 0, list = (base || []).slice();
+    for (const [sid, part, bones, every = 2] of A) for (let f = 0; f <= F; f += every) for (const b of bones) list.push([f, sid, part, b, 0, 0, 0]);
+    v = { base, list }; auraCache.set(ck, v);
+  }
+  return v.list;
+}
+function fxCollapse(spawns) {
+  const hit = fxCollapseCache.get(spawns); if (hit && hit.n === (fxState.extra || []).length) return hit.v;
+  const groups = new Map(), out = [];
+  for (const x of spawns) {
+    if (x[8] != null) { out.push(x); continue; }   // follows a moving object: never merged
+    const S = fxFindSet(x[1]); const li = S ? fxLoopInfo(S, x[2]) : { loop: false };
+    if (!li.loop) { out.push(x); continue; }
+    const k = x[1] + ':' + x[2] + ':' + x[3] + (x[3] < 0 ? ':' + Math.round(x[4] / 100) + ':' + Math.round(x[6] / 100) : '');   // world spawns at different spots stay separate
+    if (!groups.has(k)) groups.set(k, { li, list: [] });
+    groups.get(k).list.push(x);
+  }
+  for (const { li, list } of groups.values()) {
+    list.sort((a, b) => a[0] - b[0]);
+    let run = [list[0]];
+    const flush = () => { const a = run[0], b = run[run.length - 1]; out.push(run.length > 1 ? [a[0], a[1], a[2], a[3], a[4], a[5], a[6], b[0] + Math.max(li.period, 8)] : a); };
+    for (let i = 1; i < list.length; i++) {
+      if (list[i][0] - run[run.length - 1][0] <= Math.max(30, li.period * 2)) run.push(list[i]); else { flush(); run = [list[i]]; }
+    }
+    flush();
+  }
+  fxCollapseCache.set(spawns, { n: (fxState.extra || []).length, v: out });
+  return out;
+}
+const _fxq = new THREE.Quaternion(), _fxe = new THREE.Euler(0, 0, 0, 'XYZ'), _fxv = new THREE.Vector3(), _fxs = new THREE.Vector3();
+const fxTrajBase = new Map();
+const _yAxis = new THREE.Vector3(0, 1, 0), _xAxis = new THREE.Vector3(1, 0, 0), _mr = new THREE.Matrix4(), _qr = new THREE.Quaternion();
+function updateEffects() {
+  const on = $('showFx')?.checked && anim.index >= 0 && current?.modelIndex === 0;
+  if (!on) { if (fxMeshes.length) { clearGroup(fxGroup); fxMeshes = []; } return; }
+  fxPrepare();
+  const spawns0 = withAura(aimFor(anim.list[anim.index].slot)?.x || FX.monsters[current?.monster?.key]?.[anim.list[anim.index].slot] || FX.monsters[current?.monster?.key?.slice(0, 5)]?.[anim.list[anim.index].slot]);
+  for (const m of fxMeshes) m.visible = false;
+  if (!spawns0 || !fxState.ready || !fxState.common) return;
+  const spawns = [];
+  for (const x of fxCollapse(spawns0)) {   // bone -3: spawned on every hunter in the party
+    if (x[3] !== -3) { spawns.push(x); continue; }
+    for (let hi = 0; hi < hunterCount(); hi++) { const y = x.slice(); y[3] = -2; y[9] = hi; spawns.push(y); }
+  }
+  const t = anim.time; let used = 0;
+  root.updateMatrixWorld(true);
+  for (const [f0, setId, part, bone, ox, oy, oz, end0, tid, hi = 0] of spawns) {
+    const end = end0 == null ? undefined : end0;
+    if (t < f0 || (end !== undefined && t > end + 20)) continue;   // owner gone: effect stops, short grace for live particles
+    let lib = fxState.mon, S = lib?.sets.get(setId);
+    if (!S) { lib = fxState.common; S = lib?.sets.get(setId); }
+    if (!S) for (const x of fxState.extra || []) if (x.sets.has(setId)) { lib = x; S = x.sets.get(setId); break; }
+    if (!S) continue;
+    const els = fxSimulate(S, part, t - f0, (f0 * 131 + setId * 7 + part) | 0, end !== undefined ? end - f0 : undefined);
+    let bx, by, bz;
+    // tid ending in '@': an impact effect spawned where a moving object was at frame f0 (Fatalis fireballs bursting
+    // where they land); it stays at that point instead of riding along with (and vanishing with) the object
+    const anchorFx = typeof tid === 'string' && tid.endsWith('@'), tidK = anchorFx ? tid.slice(0, -1) : tid;
+    if (tid != null && FX.traj?.[tidK]) {
+      // effect owned by a moving attack object / projectile: launch point frozen at the spawn frame, then carried
+      // along the object's per-tick path traced from the game code (rotated into the viewer's facing at launch)
+      const ck = anim.index + ':' + tid + ':' + f0 + ':' + hi; let base = fxTrajBase.get(ck);
+      const [tf0, pts, my, ay, stp = 1] = FX.traj[tidK];
+      if (!base) {
+        const A = getAnim(anim.list[anim.index]);
+        if (A) { applyPose(A, tf0); root.updateMatrixWorld(true); }
+        let p0;
+        if (bone === -2) { p0 = hunterPos(hi, new THREE.Vector3()); p0.x += ox; p0.y += oy; p0.z += oz; }   // launched at / around the targeted hunter
+        else { const M0 = bone >= 0 ? boneMatrix(bone <= 0x75 ? bone : 0) : (skelRoot ? _m.copy(skelRoot.matrix) : _m.identity()); p0 = new THREE.Vector3(ox, oy, oz).applyMatrix4(M0); }
+        if (ay != null) p0.y = ay;
+        const E = entityAt(A, tf0);
+        base = { p0, ry: E.ry - (my || 0) * Math.PI * 2 / 65536 };
+        if (A) { applyPose(A, t); root.updateMatrixWorld(true); }
+        fxTrajBase.set(ck, base);
+      }
+      const np = pts.length / 3;   // flat [x,y,z, x,y,z, ...] one point per game tick (2 frames)
+      const at = (fr) => { const u = Math.max(0, Math.min(np - 1, (fr - tf0) / (2 * stp))), i = Math.floor(u), j = Math.min(i + 1, np - 1), w = u - i; return [0, 1, 2].map(c => pts[3 * i + c] * (1 - w) + pts[3 * j + c] * w); };
+      if (!anchorFx && t > tf0 + np * 2 * stp + 2 && end === undefined) continue;   // object gone
+      const p = at(anchorFx ? f0 : t); _fxv.set(...p).applyAxisAngle(_yAxis, base.ry);
+      bx = base.p0.x + _fxv.x; by = base.p0.y + _fxv.y; bz = base.p0.z + _fxv.z;
+    } else {
+      if (bone >= 0 && end0 == null) {
+        // one-off spawn at a bone: the game copies the bone's position when it spawns the effect (mhfo 0x1082d950 ->
+        // 0x113b11c0), so it stays where it was spawned while the monster moves on
+        const ck = 'b' + anim.index + ':' + bone + ':' + f0 + ':' + ox + ':' + oy + ':' + oz; let w = fxTrajBase.get(ck);
+        if (!w) {
+          const A = getAnim(anim.list[anim.index]);
+          if (A) { applyPose(A, f0); root.updateMatrixWorld(true); }
+          if (oy === -500) {
+            // ground spot ahead of a bone (Kirin's running strikes): bone position + an offset in the monster's facing, dropped to the ground
+            w = new THREE.Vector3().setFromMatrixPosition(boneMatrix(bone <= 0x75 ? bone : 0));
+            _fxs.set(ox, 0, oz).applyAxisAngle(_yAxis, entityAt(A, f0).ry); w.x += _fxs.x; w.z += _fxs.z; w.y = 0;
+          } else w = new THREE.Vector3(ox, oy, oz).applyMatrix4(boneMatrix(bone <= 0x75 ? bone : 0));
+          if (A) { applyPose(A, t); root.updateMatrixWorld(true); }
+          fxTrajBase.set(ck, w);
+        }
+        _fxv.copy(w);
+      } else if (bone >= 0) { const M = boneMatrix(bone <= 0x75 ? bone : 0); _fxv.set(ox, oy, oz).applyMatrix4(M); }   // re-spawned every tick: follows the bone
+      else if (bone === -2) {
+        // spawned on a hunter (the game reads the player's position, e.g. Kirin's lightning on each hunter)
+        hunterPos(hi, _fxv); _fxv.x += ox; _fxv.y += oy; _fxv.z += oz;
+      } else {
+        // not bone-attached: placed at the monster's position/facing when spawned, then stays in the world
+        const E = entityAt(getAnim(anim.list[anim.index]), f0);
+        _fxv.set(ox, oy, oz).applyAxisAngle(_yAxis, E.ry); _fxv.x += E.mx; _fxv.z += E.mz;
+      }
+      bx = _fxv.x; by = _fxv.y; bz = _fxv.z;
+    }
+    for (const el of els) {
+      const src = el.src === 1 && lib.meshes[el.mesh] ? lib : fxState.common;
+      const mm = src?.meshes[el.mesh]; if (!mm) continue;
+      if (el.col[3] === 0) continue;
+      let mesh = fxMeshes[used];
+      const zw = !(el.flags & 0x20), ar = el.d?.aref | 0;
+      if (!mesh) { mesh = new THREE.Mesh(mm.g, fxMaterial(mm.tex, el.blend, mm.g.attributes.color, zw, ar)); mesh.renderOrder = 7; fxGroup.add(mesh); fxMeshes.push(mesh); mesh.userData.zw = zw; mesh.userData.ar = ar; }
+      if (mesh.geometry !== mm.g || mesh.userData.tex !== mm.tex || mesh.userData.blend !== el.blend || mesh.userData.zw !== zw || mesh.userData.ar !== ar) {
+        mesh.geometry = mm.g; mesh.material.dispose(); mesh.material = fxMaterial(mm.tex, el.blend, mm.g.attributes.color, zw, ar); mesh.userData.tex = mm.tex; mesh.userData.blend = el.blend; mesh.userData.zw = zw; mesh.userData.ar = ar;
+      }
+      used++;
+      mesh.visible = true; mesh.userData.dbg = [setId, part, el.mesh, el.src];
+      mesh.position.set(bx + el.pos[0], by + el.pos[1], bz + el.pos[2]);
+      if (el.flags & 1) {  // camera-facing billboard
+        _fxq.copy(camera.quaternion); const pq = new THREE.Quaternion(); root.getWorldQuaternion(pq); _fxq.premultiply(pq.invert());
+        _fxe.set(0, 0, el.rot[2]); mesh.quaternion.copy(_fxq).multiply(new THREE.Quaternion().setFromEuler(_fxe));
+      } else if (el.flags & 2) {  // Y-axis billboard
+        _fxv.setFromMatrixPosition(camera.matrixWorld); root.worldToLocal(_fxv);
+        const yaw = Math.atan2(_fxv.x - mesh.position.x, _fxv.z - mesh.position.z);
+        _fxe.set(el.rot[0], yaw + el.rot[1], el.rot[2]); mesh.quaternion.setFromEuler(_fxe);
+      } else { _fxe.set(el.rot[0], el.rot[1], el.rot[2]); mesh.quaternion.setFromEuler(_fxe); }
+      mesh.scale.set(el.scl[0] || 1e-6, el.scl[1] || 1e-6, el.scl[2] || 1e-6);
+      if (el.bias) { _fxv.setFromMatrixPosition(camera.matrixWorld); root.worldToLocal(_fxv); _fxs.copy(_fxv).sub(mesh.position); const dist = _fxs.length(); _fxs.normalize().multiplyScalar(Math.sign(el.bias) * Math.min(Math.abs(el.bias), dist * 0.3)); mesh.position.add(_fxs); }
+      const [r, g, b, a] = el.col; mesh.material.color.setRGB(r / 255, g / 255, b / 255); mesh.material.opacity = a / 255;
+    }
+  }
+}
+
+// ---------- projectiles (shot objects, mhfo.dll 0x111c8ac0 / update 0x111cbce0) ----------
+// SHOTS.monsters[key][slot] = [[frame, kind, bone, pitch, yaw], ...]  launch calls traced from the AI code.
+// SHOTS.kinds[kind] = speed/gravity/lifetime/launch offset/puff-scale track, read from the game's per-kind tables.
+
+const shotGroup = new THREE.Group(); root.add(shotGroup);
+const SHOT_COL = { 0: [255, 150, 60], 2: [190, 110, 255], 3: [255, 150, 70], 6: [140, 220, 255], 7: [220, 190, 140], 8: [200, 225, 255],
+  9: [230, 255, 120], 23: [200, 255, 160], 15: [150, 110, 60], 17: [240, 248, 255], 19: [170, 160, 90], 29: [255, 120, 40], 50: [255, 240, 200], 56: [255, 140, 60] };
+let shotTex = null, shotItems = [];
+function shotTexture() {
+  if (shotTex) return shotTex;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); shotTex = new THREE.CanvasTexture(c); return shotTex;
+}
+function shotTrack(tr, t) {
+  if (!tr.length) return 1; if (t <= tr[0][0]) return tr[0][1];
+  for (let i = 1; i < tr.length; i++) if (t <= tr[i][0]) { const [t0, a] = tr[i - 1], [t1, b] = tr[i]; return a + (b - a) * (t - t0) / (t1 - t0 || 1); }
+  return tr[tr.length - 1][1];
+}
+// Simulate one shot: returns positions for each tick 0..n (model space), stopping at ground/lifetime.
+function shotPath(sh, K, ticks) {
+  const [f0, kind, bone, pitch, yaw] = sh;
+  const M = bone >= 0 && bone <= 0x75 ? boneMatrix(bone) : _m.identity();
+  const p = new THREE.Vector3(...K.off).applyMatrix4(M);
+  const a = pitch * Math.PI * 2 / 65536, y = yaw * Math.PI * 2 / 65536;
+  const v = new THREE.Vector3(K.speed * Math.cos(a) * Math.sin(y), -K.speed * Math.sin(a), K.speed * Math.cos(a) * Math.cos(y));
+  const out = [p.clone()];
+  for (let k = 0; k < ticks && k < K.life; k++) { v.y += K.grav; p.add(v); if (p.y < 0 && K.speed > 0) { out.push(p.clone().setY(0)); out.dead = true; break; } out.push(p.clone()); }
+  return out;
+}
+const shotLaunch = new Map(); window.__shots = () => ({ items: shotItems.map(i => [i.visible, i.position.toArray()]), mon: SHOTS.monsters[current?.monster?.key], slot: anim.list[anim.index]?.slot, t: anim.time });   // launch transform is frozen at the launch frame (projectile leaves the bone)
+function updateShots() {
+  const on = ($('showFx')?.checked || $('showAtk')?.checked) && anim.index >= 0 && current?.modelIndex === 0;
+  const list = on ? SHOTS.monsters[current?.monster?.key]?.[anim.list[anim.index].slot] : null;
+  for (const it of shotItems) it.visible = false;
+  if (!list) return;
+  root.updateMatrixWorld(true);
+  const t = anim.time; let used = 0;
+  const get = () => {
+    let it = shotItems[used++];
+    if (!it) {
+      it = new THREE.Group();
+      it.userData.spr = []; for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: shotTexture(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sp.renderOrder = 8; it.add(sp); it.userData.spr.push(sp); }
+      it.userData.hb = new THREE.Mesh(sphereGeo, atkMat); it.userData.hb.renderOrder = 6; it.add(it.userData.hb);
+      shotGroup.add(it); shotItems.push(it);
+    }
+    return it;
+  };
+  for (const sh of list) {
+    const K = SHOTS.kinds[sh[1]]; if (!K || t < sh[0]) continue;
+    const ticks = Math.floor((t - sh[0]) / 2), frac = (t - sh[0]) / 2 - ticks;
+    if (ticks >= K.life) continue;
+    // freeze the launch point: evaluate the bone at the launch frame once per (anim, shot)
+    const key = anim.index + ':' + sh.join(',');
+    let path = shotLaunch.get(key);
+    if (!path || path.n < ticks + 1) {
+      if (!path) { const A = getAnim(anim.list[anim.index]); if (A) { applyPose(A, sh[0]); root.updateMatrixWorld(true); } path = shotPath(sh, K, 0); path.base = path[0]; if (A) { applyPose(A, t); root.updateMatrixWorld(true); } }
+      const full = shotPath(sh, K, Math.min(K.life, 600)); const d = path.base.clone().sub(full[0]);
+      path = full.map(p => p.add(d)); path.dead = full.dead; path.base = path[0]; path.n = path.length; shotLaunch.set(key, path);
+    }
+    if (ticks >= path.length - 1 && path.dead) {   // impact: short expanding burst where the projectile hit the ground (approximation; the game's own impact effect isn't traced)
+      const ia = (t - sh[0]) / 2 - (path.length - 1); if (ia >= 14 || !$('showFx')?.checked) continue;
+      const it = get(); it.visible = true; it.position.copy(path[path.length - 1]); it.userData.hb.visible = false;
+      const col = SHOT_COL[sh[1]] || [255, 220, 160], s0 = shotTrack(K.scale, 8) * 12 * 2.6, u = ia / 14;
+      it.userData.spr.forEach((sp, j) => { sp.visible = j < 3; if (!sp.visible) return;
+        sp.position.set(0, 40 + j * 60 * u, 0); const s = s0 * (1.5 + 4.5 * Math.sqrt(u)) * (1 - j * 0.25); sp.scale.set(s, s, 1);
+        sp.material.color.setRGB(col[0] / 255, col[1] / 255, col[2] / 255); sp.material.opacity = (1 - u) * (j ? 0.5 : 0.9); });
+      continue;
+    }
+    const i0 = Math.min(ticks, path.length - 1), i1 = Math.min(ticks + 1, path.length - 1);
+    const head = path[i0].clone().lerp(path[i1], frac);
+    const it = get(); it.visible = true; it.position.copy(head);
+    const col = SHOT_COL[sh[1]] || [255, 220, 160], age = t - sh[0];
+    const fade = age > K.life * 2 - 10 ? Math.max(0, (K.life * 2 - age) / 10) : 1;
+    const sc = shotTrack(K.scale, Math.min(age / 2, 8)) * 12;
+    it.userData.spr.forEach((sp, j) => {
+      const n = Math.min(K.sub, 6); sp.visible = $('showFx')?.checked && j < n && i0 - j >= 0;
+      if (!sp.visible) return;
+      const q = path[Math.max(0, i0 - j)].clone().lerp(path[Math.max(0, i1 - j)], frac).sub(head);
+      sp.position.copy(q); const s = sc * (1 - j * 0.1) * 2.6; sp.scale.set(s, s, 1);
+      sp.material.color.setRGB(col[0] / 255, col[1] / 255, col[2] / 255); sp.material.opacity = fade * (1 - j / (n + 1));
+    });
+    it.userData.hb.visible = !!$('showAtk')?.checked; it.userData.hb.scale.setScalar(Math.max(20, sc * 0.85));
+  }
+}
+
+function updateFollowers() {
+  root.updateMatrixWorld(true); _rootInv.copy(root.matrixWorld).invert();
+  updateAttacks(); updateEffects(); updateShots();
+  const needSkel = skelLines && skelGroup.visible, needHb = hbGroup.visible && hbEntries.some(it => it.mesh);
+  if (!needSkel && !needHb) return;
+  root.updateMatrixWorld(true);
+  _rootInv.copy(root.matrixWorld).invert();
+  if (needSkel) {
+    const pos = skelLines.geometry.attributes.position; let k = 0;
+    for (const b of skelLines.userData.pairs) {
+      _a.setFromMatrixPosition(boneMatrix(b[1])); pos.setXYZ(k++, _a.x, _a.y, _a.z);
+      _a.setFromMatrixPosition(boneMatrix(b[0])); pos.setXYZ(k++, _a.x, _a.y, _a.z);
+    }
+    pos.needsUpdate = true;
+    for (const d of skelDots) d.position.setFromMatrixPosition(boneMatrix(d.userData.id));
+    for (const l of skelLabels) l.position.setFromMatrixPosition(boneMatrix(l.userData.id));
+  }
+  for (const it of hbEntries) {
+    if (!it.mesh) continue;
+    const e = it.e, M = boneMatrix(e.transform_idx <= 0x75 ? e.transform_idx : 0);
+    _a.set(...e.p1).applyMatrix4(M); _b.set(...(e.p2 || e.p1)).applyMatrix4(M);
+    it.mesh.position.copy(_a).add(_b).multiplyScalar(0.5);
+    if (it.capsule) it.mesh.quaternion.setFromUnitVectors(_up, _b.sub(_a).normalize());
+    if (it.label) it.label.position.copy(it.mesh.position);
+  }
+}
+let homeCam = null;
+function frame() {
+  root.updateMatrixWorld(true);
+  meshObjs.forEach(m => { if (m.isSkinnedMesh) m.computeBoundingBox(); });
+  const box = new THREE.Box3(); meshObjs.forEach(m => { if (m.visible) box.expandByObject(m); });
+  if (box.isEmpty()) box.setFromObject(modelGroup);
+  if (box.isEmpty()) return;
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()).length();
+  homeCam = { target: c.clone(), pos: c.clone().add(new THREE.Vector3(0.75, 0.35, 0.9).normalize().multiplyScalar(s * 1.05)) };
+  controls.target.copy(homeCam.target); camera.position.copy(homeCam.pos);
+  camera.near = s / 500; camera.far = s * 50; camera.updateProjectionMatrix();
+  grid.position.y = box.min.y * root.scale.y;
+}
+$('resetCam').onclick = () => { if (homeCam) { controls.target.copy(homeCam.target); camera.position.copy(homeCam.pos); } };
+
+// ---------- hurtboxes ----------
+const DEFAULT_COLORS = ['#00ffff', '#ffa500', '#90ee90', '#4060ff', '#a020f0', '#ffffff', '#ff7070', '#e2a0ff'];
+const partColors = [...DEFAULT_COLORS], partEnabled = new Array(8).fill(true);
+let category = 'part', selectedIdx = -1, hbEntries = [];
+const sphereGeo = new THREE.SphereGeometry(1, 24, 16);
+function isRealHurtbox(f, check) {
+  return (check !== 0 || (f[2] & 0x12) === 0) && ((f[2] & 0x8) === 0 || (check !== 0 && (f[3] & 1) === 0))
+    && (f[1] & 0x4) === 0 && (check !== 0 || (f[0] & 0x4) === 0) && (f[1] & 0x12) === 0;
+}
+// Hitzone values from the game's monster data (mhfemd, read by mhfo 0x10840770): per monster id, one table per quest
+// variant set, 7 hitzones per monster state; each row = cut, impact, shot, fire, water, ice, thunder, dragon, stun.
+let HZ = {}, HZN = {};   // HZN: zone / state / set names matched to the Ferias English Project tables
+const HZ_COLS = [['Cut', 0], ['Imp', 1], ['Shot', 2], ['Fire', 3], ['Water', 4], ['Thdr', 6], ['Ice', 5], ['Drgn', 7], ['Stun', 8]];
+function hzData() {
+  const d = findHurtboxes(current?.monster), id = d?.monster_id ?? parseInt((current?.monster?.key || '').slice(2, 5), 10);
+  return HZ[id] || null;
+}
+function hzId() { const d = findHurtboxes(current?.monster); return d?.monster_id ?? parseInt((current?.monster?.key || '').slice(2, 5), 10); }
+function hzRows() {
+  const H = hzData(); if (!H) return null;
+  const set = H.t[+($('hzSet')?.value || 0)] || H.t[0]; return set?.[+($('hzState')?.value || 0)] || set?.[0] || null;
+}
+function hzHeat(v, col) {
+  const max = col <= 2 || col === 8 ? 100 : 40, u = Math.max(0, Math.min(1, v / max));
+  return new THREE.Color().setHSL(0.66 * (1 - u), 0.9, 0.5).getStyle();
+}
+const hbColor = e => {
+  const c = +($('hzColor')?.value ?? -1);
+  if (c >= 0) { const R = hzRows(); const row = R?.[e.hzv_index]; if (row) return hzHeat(row[c], c); return '#666'; }
+  return partColors[(category === 'part' ? e.part_index : e.hzv_index) % 8];
+};
+function renderHitzones() {
+  const H = hzData(), t = $('hzTable'); if (!t) return;
+  const N = HZN[hzId()] || null, okName = x => x && !/^[？?]+$/.test(x.trim());
+  const ss = $('hzSet'), st = $('hzState');
+  if (!H) { t.innerHTML = '<tr><td class="muted">No hitzone data for this monster.</td></tr>'; ss.innerHTML = st.innerHTML = ''; return; }
+  const key = current?.monster?.key;
+  if (ss.dataset.key !== key) {
+    ss.dataset.key = key;
+    const lab = H.t.map((_, i) => { const vs = H.v.map((x, v) => x === i ? v : -1).filter(v => v >= 0); return { vs, nm: N?.sets?.[i]?.var || (i === H.v[0] ? 'Normal' : 'Variant ' + vs.join('/')) }; });
+    ss.innerHTML = lab.map(({ vs, nm }, i) => `<option value="${i}" title="quest variants ${vs.join(', ')}">${lab.filter(x => x.nm === nm).length > 1 && !vs.includes(0) ? nm + ' (variant ' + vs.join('/') + ')' : nm}</option>`).join('');
+    ss.value = String(Math.max(0, H.v[0]));
+  }
+  const set = H.t[+ss.value] || H.t[0];
+  if (st.dataset.n !== String(set.length) || st.dataset.key !== key || st.dataset.set !== ss.value) {
+    st.dataset.n = String(set.length); st.dataset.key = key; const keep = st.value; st.dataset.set = ss.value;
+    st.innerHTML = set.map((_, i) => `<option value="${i}">${N?.sets?.[+ss.value]?.states?.[i]?.state || (i ? 'State ' + (i + 1) : 'Normal')}</option>`).join('');
+    if (keep && +keep < set.length) st.value = keep;
+  }
+  const R = set[+st.value] || set[0], used = new Set((findHurtboxes(current?.monster)?.entries || []).map(e => e.hzv_index));
+  const names = N?.sets?.[+ss.value]?.states?.[+st.value]?.names || N?.sets?.[+ss.value]?.states?.find(Boolean)?.names || N?.sets?.find(x => x?.states?.find(Boolean))?.states.find(Boolean)?.names;
+  t.innerHTML = '<tr><th>Zone</th>' + HZ_COLS.map(([n]) => `<th>${n}</th>`).join('') + '</tr>' +
+    R.map((row, i) => `<tr${used.has(i) ? '' : ' class="muted"'}><td title="hitzone ${i}">${okName(names?.[i]) ? names[i] : 'Zone ' + i}</td>` + HZ_COLS.map(([, c]) => `<td>${row[c]}</td>`).join('') + '</tr>').join('');
+  ss.parentElement.style.display = H.t.length > 1 || set.length > 1 ? '' : 'none';
+}
+
+function buildHurtboxes() {
+  try { renderHitzones(); } catch (e) {}
+  clearGroup(hbGroup); hbEntries = [];
+  const data = findHurtboxes(current?.monster);
+  $('hbSource').textContent = data ? `From ${data._source}${data.monster_id != null ? ` (id ${data.monster_id}: ${monsterName(data.monster_id)})` : ''}` : 'No hurtbox data for this monster yet. Export it in-game with the exporter plugin, then load the .json here.';
+  renderParts(data);
+  if (!data) { renderTable(); return; }
+  const includeFlagged = $('hbFlagged').checked, check = data.check ?? 0;
+  let order = 0;
+  (data.entries || []).forEach((e, i) => {
+    if (e.transform_idx === 0x7d) { e._marker = true; hbEntries.push({ e, i, mesh: null }); return; }
+    const real = isRealHurtbox(e.flags || [0, 0, 0, 0], check);
+    const item = { e, i, real, mesh: null, order: -1 }; hbEntries.push(item);
+    if ((!real && !includeFlagged) || !partEnabled[e.part_index % 8]) return;
+    const base = e.transform_idx <= 0x75 ? (boneWorld[e.transform_idx]?.clone() ?? new THREE.Vector3()) : new THREE.Vector3();
+    const p1 = new THREE.Vector3(...e.p1).add(base), p2 = new THREE.Vector3(...(e.p2 || e.p1)).add(base), r = e.scale;
+    const col = hbColor(e);
+    const mat = new THREE.MeshStandardMaterial({ color: col, transparent: true, opacity: +$('hbOpacity').value, depthWrite: false, roughness: 0.6, emissive: col, emissiveIntensity: 0.25 });
+    let mesh;
+    if (!e.is_capsule || p1.distanceTo(p2) < 1e-4) { mesh = new THREE.Mesh(sphereGeo, mat); mesh.position.copy(p1); mesh.scale.setScalar(r); }
+    else {
+      mesh = new THREE.Mesh(new THREE.CapsuleGeometry(r, p1.distanceTo(p2), 8, 20), mat);
+      mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p2.clone().sub(p1).normalize());
+    }
+    mesh.userData.hb = item; mesh.renderOrder = 5; item.mesh = mesh; item.order = order++; hbGroup.add(mesh);
+    item.capsule = !!(e.is_capsule && p1.distanceTo(p2) >= 1e-4);
+    const el = document.createElement('div'); el.className = 'lbl'; el.textContent = item.order; el.style.color = col;
+    const lbl = new CSS2DObject(el); lbl.position.copy(mesh.position); lbl.userData.hbLabel = true; hbGroup.add(lbl); item.label = lbl;
+  });
+  applyHbOptions(); renderTable(); updateFollowers();
+}
+function renderParts(data) {
+  const used = new Set((data?.entries || []).map(e => category === 'part' ? e.part_index : e.hzv_index));
+  const box = $('parts'); box.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const lab = document.createElement('label');
+    lab.innerHTML = `<input type="checkbox" ${partEnabled[i] ? 'checked' : ''}><input type="color" value="${partColors[i]}">${category === 'part' ? 'Part' : 'HZV'} ${i}${used.has(i) ? '' : ' <span class="muted">·</span>'}`;
+    const [cb, col] = lab.querySelectorAll('input');
+    cb.onchange = () => { partEnabled[i] = cb.checked; buildHurtboxes(); };
+    col.oninput = () => { partColors[i] = col.value; buildHurtboxes(); };
+    box.appendChild(lab);
+  }
+}
+['hzColor', 'hzSet', 'hzState'].forEach(id => $(id).onchange = () => { renderHitzones(); buildHurtboxes(); });
+$('partsAll').onclick = () => { const all = partEnabled.every(Boolean); partEnabled.fill(!all); buildHurtboxes(); };
+function renderTable() {
+  const t = $('hbTable');
+  t.innerHTML = '<tr><th>#</th><th>ord</th><th>bone</th><th>cap</th><th>part</th><th>hzv</th><th>r</th><th>flags</th></tr>';
+  for (const it of hbEntries) {
+    const e = it.e, tr = document.createElement('tr');
+    if (e._marker) { tr.innerHTML = `<td>${it.i}</td><td colspan="7" style="text-align:left;color:#f0b040">state group: next ${e.hzv_index} conditional (mask ${e.is_capsule})</td>`; t.appendChild(tr); continue; }
+    if (!it.mesh) tr.classList.add('off'); if (it.i === selectedIdx) tr.classList.add('sel');
+    tr.innerHTML = `<td>${it.i}</td><td>${it.order >= 0 ? it.order : ''}</td><td>${e.transform_idx <= 0x75 ? e.transform_idx : '0x' + e.transform_idx.toString(16)}</td><td>${e.is_capsule ? 'C' : 'S'}</td><td><span class="sw" style="background:${partColors[e.part_index % 8]}"></span>${e.part_index}</td><td>${e.hzv_index}</td><td>${e.scale.toFixed(1)}</td><td>${(e.flags || []).map(f => f.toString(16).padStart(2, '0')).join('')}</td>`;
+    tr.onclick = () => select(it); t.appendChild(tr);
+  }
+}
+function select(it) {
+  selectedIdx = it?.i ?? -1;
+  for (const x of hbEntries) if (x.mesh) x.mesh.material.emissiveIntensity = x === it ? 1.0 : 0.25;
+  const box = $('sel');
+  if (!it) { box.style.display = 'none'; renderTable(); return; }
+  const e = it.e; box.style.display = 'block';
+  box.textContent = `Hurtbox #${it.i}  (order ${it.order})
+bone ${e.transform_idx}   ${e.is_capsule ? 'capsule' : 'sphere'}   r ${e.scale.toFixed(1)}
+part ${e.part_index}   hitzone ${e.hzv_index}${it.real ? '' : '   (conditional)'}
+flags [${(e.flags || []).map(f => '0x' + f.toString(16)).join(', ')}]
+p1 ${e.p1.map(v => v.toFixed(1)).join(', ')}
+p2 ${(e.p2 || []).map(v => v.toFixed(1)).join(', ')}`;
+  renderTable();
+}
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(); let downAt = null;
+renderer.domElement.addEventListener('pointerdown', e => downAt = [e.clientX, e.clientY]);
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(hbGroup.children.filter(o => o.isMesh), false);
+  select(hits[0]?.object.userData.hb || null);
+});
+
+// ---------- animations ----------
+// Motion packs: banks of up to 100 slots; each slot is a block of per-bone tracks. Bank 2k drives skeleton chain k.
+// Channel bits: 0x1-0x4 scale XYZ, 0x8-0x20 rotation XYZ, 0x40-0x100 position XYZ. Keys are (value, frame, in, out)
+// Hermite keys, as floats (format 0x22) or int16 (0x12; rotation 16384 = full turn, position 1/16).
+const EULER_ORDER = 'ZYX', FPS = 30;
+const ROT_I = Math.PI * 2 / 16384, POS_I = 1 / 16, SCL_I = 1 / 16;   // int16 scale keys: 16 = 1.0 (the overwhelmingly common value in every motion pack)
+const motionCache = new Map();
+function loadMotionPack(url) {
+  if (!motionCache.has(url)) motionCache.set(url, (async () => {
+    const buf = await unpackPng(await (await fetch(url)).arrayBuffer());
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) === 0x3453484d) {          // 'MHS4': part table, then all parts as 4 byte planes (motion part column-major like MHS3)
+      const n = dv.getUint32(4, true), hdr = [];
+      for (let i = 0; i < n; i++) hdr.push([dv.getUint32(8 + 8 * i, true), dv.getUint32(12 + 8 * i, true)]);
+      const src = new Uint8Array(buf, 8 + 8 * n), n4 = src.length >> 2, out = new Uint8Array(n4 * 4);
+      for (let k = 0; k < 4; k++) { const o = k * n4; for (let i = 0; i < n4; i++) out[4 * i + k] = src[o + i]; }
+      const parts = []; let p = 0;
+      for (const [entry, len] of hdr) { if (entry === 3) mhsRestore(out.subarray(p, p + len), len); parts.push({ entry, dv: new DataView(out.buffer, p, len) }); p += (len + 3) & ~3; }
+      return parts.sort((a, b) => a.entry - b.entry);
+    }
+    if (dv.getUint32(0, true) === 0x3353484d) {          // 'MHS3': 4 byte planes, Hermite key blocks column-major (int16 columns delta-coded)
+      const len = dv.getUint32(4, true), src = new Uint8Array(buf, 8), n4 = src.length >> 2, out = new Uint8Array(n4 * 4);
+      for (let k = 0; k < 4; k++) { const o = k * n4; for (let i = 0; i < n4; i++) out[4 * i + k] = src[o + i]; }
+      mhsRestore(out, len);
+      return [{ entry: 3, dv: new DataView(out.buffer, 0, len) }];
+    }
+    if (dv.getUint32(0, true) === 0x3253484d) {          // 'MHS2': one motion pack stored as even bytes then odd bytes
+      const len = dv.getUint32(4, true), src = new Uint8Array(buf, 8), half = src.length >> 1, out = new Uint8Array(half * 2);
+      for (let i = 0; i < half; i++) { out[2 * i] = src[i]; out[2 * i + 1] = src[half + i]; }
+      return [{ entry: 3, dv: new DataView(out.buffer, 0, len) }];
+    }
+    const n = dv.getUint32(0, true), parts = [];
+    let p = 4;
+    for (let i = 0; i < n; i++) { const entry = dv.getUint32(p, true), len = dv.getUint32(p + 4, true); parts.push({ entry, dv: new DataView(buf, p + 8, len) }); p += 8 + len; }
+    return parts.sort((a, b) => a.entry - b.entry);
+  })());
+  return motionCache.get(url);
+}
+function mhsRestore(u8, L) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, L), U = o => dv.getUint32(o, true), I = o => dv.getInt32(o, true), offs = new Set(), chans = new Map();
+  for (let b = 0; b < 32; b++) {
+    if (8 * b + 8 > L) break;
+    const c = U(8 * b), o = U(8 * b + 4);
+    if (!c || c > 1000 || o + 4 * c > L) break;
+    for (let j = 0; j < c; j++) { const x = U(o + 4 * j); if (x !== 0xffffffff && x < L) offs.add(x); }
+  }
+  for (const o of offs) {
+    if (o + 20 > L) continue;
+    const end = o + U(o + 8); if (end > L) continue;
+    let p = o + 20;
+    while (p < end && p + 12 <= L) {
+      const bc = I(p + 4), bs = U(p + 8); let q = p + 12;
+      for (let k = 0; k < Math.max(0, Math.min(bc, 10000)); k++) {
+        if (q + 12 > L) break;
+        const ct = U(q), cc = I(q + 4), cs = U(q + 8), fmt = (ct >>> 16) & 0xff, isInt = (fmt >> 4) === 1, kind = fmt & 0xf;
+        const nv = kind === 1 ? 2 : kind === 3 ? (isInt ? 6 : 5) : 4, w = isInt ? 2 : 4;
+        if (cc > 1 && cs === 12 + cc * nv * w && q + cs <= L) chans.set(q + 12, [cc, nv, w]);
+        q += cs || 12;
+      }
+      p += bs || 12;
+    }
+  }
+  let last = -1;
+  for (const st of [...chans.keys()].sort((a, b) => a - b)) {
+    const [cc, nv, w] = chans.get(st); if (st < last) continue; last = st + cc * nv * w;
+    if (w === 2) {
+      const a = new Int16Array(cc * nv);
+      for (let j = 0; j < nv; j++) { let acc = 0; for (let i = 0; i < cc; i++) { acc = (acc + dv.getInt16(st + 2 * (j * cc + i), true)) << 16 >> 16; a[i * nv + j] = acc; } }
+      for (let i = 0; i < a.length; i++) dv.setInt16(st + 2 * i, a[i], true);
+    } else {
+      const a = new Uint32Array(cc * nv);
+      for (let j = 0; j < nv; j++) for (let i = 0; i < cc; i++) a[i * nv + j] = dv.getUint32(st + 4 * (j * cc + i), true);
+      for (let i = 0; i < a.length; i++) dv.setUint32(st + 4 * i, a[i], true);
+    }
+  }
+}
+function parseMotion(dv, o) {
+  const size = dv.getUint32(o + 8, true), end = o + size, tracks = [];
+  if (end > dv.byteLength) throw new Error('motion past end');
+  let p = o + 20, frames = 0;
+  while (p < end) {
+    const bc = dv.getInt32(p + 4, true), bs = dv.getUint32(p + 8, true), chans = [];
+    let q = p + 12;
+    for (let k = 0; k < bc; k++) {
+      const ct = dv.getUint32(q, true), cc = dv.getInt32(q + 4, true), cs = dv.getUint32(q + 8, true);
+      // format byte: high nibble 1 = int16 / 2 = float32; low nibble 1 = (value, frame) linear keys, 2 = (value, frame, in, out) Hermite keys
+      const fmt = (ct >>> 16) & 0xff, mask = ct & 0xffff, keys = new Float32Array(cc * 4);
+      // low nibble 3 = (flags, value, frame, in tangent, out tangent) Hermite keys with split tangents
+      const isInt = (fmt >> 4) === 1, kind = fmt & 0xf, nv = kind === 1 ? 2 : kind === 3 ? (isInt ? 6 : 5) : 4, w = isInt ? 2 : 4, k0 = kind === 3 ? (isInt ? 2 : 1) : 0;   // int16 split-tangent keys: (flags, 2, value, frame, in, out)
+      if (cc > 0 && cs !== 12 + cc * nv * w) throw new Error('bad channel ' + fmt.toString(16));
+      const sc = isInt ? (mask < 0x8 ? SCL_I : mask < 0x40 ? ROT_I : POS_I) : 1;
+      for (let i = 0; i < cc; i++) {
+        const b = q + 12 + nv * w * i;
+        const rd = j => isInt ? dv.getInt16(b + 2 * j, true) : dv.getFloat32(b + 4 * j, true);
+        if (kind === 3) { keys[4 * i] = rd(k0) * sc; keys[4 * i + 1] = rd(k0 + 1); keys[4 * i + 2] = rd(k0 + 2) * sc; keys[4 * i + 3] = rd(k0 + 3) * sc; }
+        else for (let j = 0; j < nv; j++) { const v = rd(j); keys[4 * i + j] = j === 1 ? v : v * sc; }
+        frames = Math.max(frames, keys[4 * i + 1]);
+      }
+      chans.push({ mask, keys, linear: kind === 1 });
+      q += cs || 12;
+    }
+    tracks.push(chans);
+    p += bs || 12;
+  }
+  return { tracks, frames };
+}
+// Some models tag a few body bones (e.g. Zenaserisu's 2 x 4 extra bones) with their own chain id while the motions
+// drive them as part of the body: bank 0 then has more tracks than chain 0. Fold the unused chains whose sizes add
+// up to the difference into chain 0 (bones in id order, the order the motion tracks use).
+function fitChains(dv) {
+  const nts = [];
+  for (let b = 0; b < 32; b++) {
+    if (8 * b + 8 > dv.byteLength) break;
+    const c = dv.getUint32(8 * b, true), o = dv.getUint32(8 * b + 4, true);
+    if (!c || c > 1000 || o + 4 * c > dv.byteLength) break;
+    let f; for (let j = 0; j < c; j++) { const x = dv.getUint32(o + 4 * j, true); if (x !== 0xffffffff && x < dv.byteLength) { f = x; break; } }
+    nts.push(f === undefined ? -1 : dv.getInt32(f + 4, true));
+  }
+  const sizes = chainBones.map(l => l?.length || 0), need = nts[0];
+  if (!(need > sizes[0]) || sizes.includes(need)) return;
+  const used = new Set(nts.slice(2).map(n => sizes.indexOf(n)).filter(i => i > 0));
+  const cand = sizes.map((n, i) => i).filter(i => i > 0 && sizes[i] && !used.has(i)), diff = need - sizes[0];
+  let best = null;
+  for (let m = 1; m < 1 << cand.length && !best; m++) {
+    const pick = cand.filter((_, k) => m >> k & 1);
+    if (pick.reduce((t, i) => t + sizes[i], 0) === diff) best = pick;
+  }
+  if (!best) return;
+  chainBones[0] = [...chainBones[0], ...best.flatMap(i => chainBones[i])].sort((a, b) => a - b);
+  for (const i of best) chainBones[i] = [];
+}
+function listAnimations(dv) {
+  // Banks come in pairs: even banks = animation set A, odd banks = set B. Within a set the k-th bank drives skeleton chain k
+  // (body, head, tail...); if its track count matches a different chain better, use that one.
+  const banks = [];
+  for (let b = 0; b < 32; b++) {
+    if (8 * b + 8 > dv.byteLength) break;
+    const c = dv.getUint32(8 * b, true), o = dv.getUint32(8 * b + 4, true);
+    if (!c || c > 1000 || o + 4 * c > dv.byteLength) break;
+    const offs = []; for (let j = 0; j < c; j++) offs.push(dv.getUint32(o + 4 * j, true));
+    banks.push(offs);
+  }
+  const sizes = chainBones.map(l => l?.length || 0);
+  const anims = new Map();
+  banks.forEach((offs, b) => {
+    const set = b & 1; let chain = b >> 1;
+    const first = offs.find(x => x !== 0xffffffff && x < dv.byteLength);
+    if (first === undefined) return;
+    const nt = dv.getInt32(first + 4, true);
+    if (sizes[chain] !== nt) { const alt = sizes.indexOf(nt); if (alt >= 0) chain = alt; }
+    offs.forEach((off, j) => {
+      if (off === 0xffffffff || off >= dv.byteLength) return;
+      const id = set * 100 + j;
+      if (!anims.has(id)) anims.set(id, []);
+      anims.get(id).push({ chain, off });
+    });
+  });
+  return [...anims.entries()].sort((a, b) => a[0] - b[0]).map(([slot, parts]) => ({ slot, parts, data: null }));
+}
+function getAnim(a) {
+  if (!a.data) {
+    const sizes = chainBones.map(l => l?.length || 0);
+    const parts = a.parts.map(p => {
+      try {
+        const m = parseMotion(anim.dv, p.off);
+        let chain = p.chain;
+        if (sizes[chain] !== m.tracks.length) { chain = sizes.indexOf(m.tracks.length); if (chain < 0) return null; }   // doesn't fit this skeleton
+        return { chain, ...m };
+      } catch (e) { return null; }
+    }).filter(Boolean);
+    a.data = { parts, frames: parts.length ? Math.max(1, ...parts.map(p => p.frames)) : 0 };
+  }
+  return a.data;
+}
+function evalChan(k, f) {
+  const n = k.length / 4;
+  if (n === 1 || f <= k[1]) return k[0];
+  if (f >= k[4 * (n - 1) + 1]) return k[4 * (n - 1)];
+  let i = 0; while (i < n - 2 && k[4 * (i + 1) + 1] <= f) i++;
+  const t0 = k[4 * i + 1], t1 = k[4 * i + 5], d = t1 - t0 || 1, s = (f - t0) / d, s2 = s * s, s3 = s2 * s;
+  return (2 * s3 - 3 * s2 + 1) * k[4 * i] + (s3 - 2 * s2 + s) * d * k[4 * i + 3] + (-2 * s3 + 3 * s2) * k[4 * i + 4] + (s3 - s2) * d * k[4 * i + 6];
+}
+function evalLinear(k, f) {
+  const n = k.length / 4;
+  if (n === 1 || f <= k[1]) return k[0];
+  if (f >= k[4 * (n - 1) + 1]) return k[4 * (n - 1)];
+  let i = 0; while (i < n - 2 && k[4 * (i + 1) + 1] <= f) i++;
+  const t0 = k[4 * i + 1], t1 = k[4 * i + 5], s = (f - t0) / ((t1 - t0) || 1);
+  return k[4 * i] + (k[4 * i + 4] - k[4 * i]) * s;
+}
+function resetPose() { for (const o of boneObjs.values()) { o.position.copy(o.userData.bind); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); } }
+function finishPose() { for (const id of tailCutBones) { const o = boneObjs.get(id); if (o) o.scale.setScalar(0.0001); } syncTwins(); }
+function applyPose(data, f) {
+  resetPose();
+  for (const part of data.parts) {
+    const list = chainBones[part.chain] || [];
+    part.tracks.forEach((chans, t) => {
+      const o = boneObjs.get(list[t]); if (!o) return;
+      for (const c of chans) {
+        const v = c.linear ? evalLinear(c.keys, f) : evalChan(c.keys, f);
+        switch (c.mask) {
+          case 0x1: o.scale.x = v; break; case 0x2: o.scale.y = v; break; case 0x4: o.scale.z = v; break;
+          case 0x8: o.rotation.x = v; break; case 0x10: o.rotation.y = v; break; case 0x20: o.rotation.z = v; break;
+          case 0x40: o.position.x = v; break; case 0x80: o.position.y = v; break; case 0x100: o.position.z = v; break;
+        }
+      }
+    });
+  }
+  finishPose();
+  // facing turns done by the monster's AI during the move (mhfo.dll: yaw word at monster+0xa4, traced per tick)
+  const key = current?.monster?.key, slot = anim.list?.[anim.index]?.slot;
+  const Y = yawTrack(key, slot);
+  let yaw = 0;
+  if (Y && Y.length) {
+    if (f <= Y[0][0]) yaw = Y[0][1]; else if (f >= Y[Y.length - 1][0]) yaw = Y[Y.length - 1][1];
+    else for (let i = 1; i < Y.length; i++) if (f <= Y[i][0]) { const [f0, a] = Y[i - 1], [f1, b] = Y[i]; yaw = a + (b - a) * (f - f0) / ((f1 - f0) || 1); break; }
+  }
+  // facing + root motion are applied to the skeleton's parent group (skinned meshes use detached bind mode, so moving
+  // `root` would transform the meshes twice); hitboxes / hurtboxes / effects follow through boneMatrix
+  const P = rootPath(data, Y && Y.length ? Y : null);
+  if (P) { const o = boneObjs.get(P.bone); if (o) { o.position.x = P.x0; o.position.z = P.z0; } }
+  const E = entityAt(data, f);
+  if (skelRoot) { skelRoot.rotation.y = E.ry; skelRoot.position.x = E.mx; skelRoot.position.y = E.my || 0; skelRoot.position.z = E.mz; }
+}
+// monster entity placement (facing + travelled distance) at frame f, relative to the start of the move
+function entityAt(data, f) {
+  const key = current?.monster?.key, slot = anim.list?.[anim.index]?.slot;
+  const Y = yawTrack(key, slot);
+  const ry = (Y && Y.length ? yawAt(Y, f) : 0) * Math.PI / 180;
+  let mx = 0, mz = 0;
+  const P = data ? rootPath(data, Y && Y.length ? Y : null) : null;
+  if (P && boneObjs.get(P.bone)) {
+    const [wx, wz] = P.pts[Math.max(0, Math.min(P.pts.length - 1, Math.round(f)))];
+    mx = wx - (P.x0 * Math.cos(ry) + P.z0 * Math.sin(ry));
+    mz = wz - (-P.x0 * Math.sin(ry) + P.z0 * Math.cos(ry));
+  }
+  const C = codeMoveAt(slot, f); let my = 0;
+  if (C) { mx += C[0]; my = C[1]; mz += C[2]; }
+  return { ry, mx, mz, my };
+}
+const yawPathCache = new WeakMap();
+function yawAt(Y, f) {
+  if (f <= Y[0][0]) return Y[0][1];
+  if (f >= Y[Y.length - 1][0]) return Y[Y.length - 1][1];
+  for (let i = 1; i < Y.length; i++) if (f <= Y[i][0]) { const [f0, a] = Y[i - 1], [f1, b] = Y[i]; return a + (b - a) * (f - f0) / ((f1 - f0) || 1); }
+  return 0;
+}
+function rootPath(data, Y) {
+  const ck = Y ? data : data;   // one path per motion (yaw track is fixed per motion)
+  if (yawPathCache.has(ck)) return yawPathCache.get(ck);
+  const part = data.parts.find(p => p.chain === 0); let out = null;
+  const moving = c => { if (!c || c.keys.length <= 4) return false; let lo = Infinity, hi = -Infinity; for (let i = 0; i < c.keys.length; i += 4) { lo = Math.min(lo, c.keys[i]); hi = Math.max(hi, c.keys[i]); } return hi - lo > 1; };
+  const ti = part ? part.tracks.findIndex(ch => ch.some(c => (c.mask === 0x40 || c.mask === 0x100) && moving(c))) : -1;
+  if (ti >= 0) {
+    const ch = part.tracks[ti], cx = ch.find(c => c.mask === 0x40), cz = ch.find(c => c.mask === 0x100);
+    const ev = (c, f) => c ? (c.linear ? evalLinear(c.keys, f) : evalChan(c.keys, f)) : 0;
+    const x0 = ev(cx, 0), z0 = ev(cz, 0); let wx = x0, wz = z0, lx = x0, lz = z0; const pts = [];
+    for (let f = 0; f <= Math.ceil(data.frames); f++) {
+      const x = ev(cx, f), z = ev(cz, f), a = (Y ? yawAt(Y, f) : 0) * Math.PI / 180, dx = x - lx, dz = z - lz;
+      wx += dx * Math.cos(a) + dz * Math.sin(a); wz += -dx * Math.sin(a) + dz * Math.cos(a);
+      pts.push([wx, wz]); lx = x; lz = z;
+    }
+    out = { bone: (chainBones[0] || [])[ti], x0, z0, pts };
+  }
+  yawPathCache.set(ck, out); return out;
+}
+const anim = { list: [], index: -1, dv: null, time: 0, playing: true, speed: 1 };
+const SPEEDS = [0.25, 0.5, 1, 2];
+function setupAnimations(modelIndex) {
+  const part = current?.motionParts?.[modelIndex];
+  anim.dv = part?.dv || null;
+  if (anim.dv && skeleton) fitChains(anim.dv);
+  anim.list = anim.dv && skeleton ? listAnimations(anim.dv) : [];
+  // only animations this monster's skeleton can actually play
+  { const ok = anim.list.filter(a => { const d = getAnim(a); return d.parts.length && d.frames > 1; });
+    const c0 = ok.filter(a => getAnim(a).parts.some(p => p.chain === 0)).length;
+    // most monsters: motions without chain 0 are partial overlays and are skipped; a few (e.g. Anorupatisu) drive the
+    // body only through the other chains in most of their motions, so keep those when they are the majority
+    // motions the monster's own attack / effect data uses are real moves: keep them even without chain 0
+    const k = current?.monster?.key, fxm = (FX.monsters[k] ?? FX.monsters[k?.slice(0, 5)]) || {};
+    const used = a => { try { return !!(attacksFor(a.slot) || fxm[a.slot]); } catch (e) { return false; } };
+    anim.list = c0 * 2 >= ok.length ? ok.filter(a => getAnim(a).parts.some(p => p.chain === 0) || used(a)) : ok; }
+  anim.time = 0;
+  renderAnimList(); try { updateAIPanel(); } catch (e) {}
+  selectAnim(anim.list.length ? 0 : -1);
+}
+// Motion names: baked-in names first, then any typed in this browser (kept in localStorage).
+const ANIM_NAMES = {"em001":{"1":"Standing Idle","2":"Idle","5":"Turn Slightly Right","6":"Walk","7":"Turn Right","8":"Turn Left","9":"Nibble","10":"Limping","11":"Soaring","12":"Soaring","14":"Fly","17":"Charge","18":"Lifting Off","19":"Wing Stretch","29":"Wing Stretch","34":"Sleeping","35":"Jump Kick","36":"Bite","37":"Wake Up","38":"Sleep (Status)","39":"Sleep","42":"Tail Spin Left","43":"Tail Spin Right","46":"Roaring","48":"Chewing","49":"Flying","50":"Roar","51":"Fly Back","54":"Roar","55":"Flinch","57":"Jump Back","59":"Looking Up","60":"Head Break Flinch","61":"Flinch Backwards","62":"Roar 3","63":"Small Flinch","64":"Flinch","65":"Tail Cut","66":"Flinch","67":"Low Energy Idle","68":"Death Animation","69":"KO'd Right","70":"KO Right on Ground","71":"Getting Up Left","72":"Getting Up Right","74":"KO'd Left","75":"KO Left on Ground","76":"Paralysis","77":"Falling From Sky","78":"Knocked Out of Sky","79":"Eating","80":"Look Around Right","81":"Look Around Left","82":"Toppled Right","83":"Toppled Left","85":"Flying","86":"Soaring Sky","88":"Soaring Sky 2","89":"Soaring Sky 3","90":"Landing","91":"Falling Charge","92":"Tail Flip","94":"Death","95":"Falls Into Trap","96":"Pitfall Trapped","97":"Die in Trap","98":"Pitfall Trapped"},"em001_b":{"1":"Standing Idle","2":"Idle","5":"Turn Slightly Right","6":"Walk","7":"Turn Right","8":"Turn Left","9":"Nibble","10":"Limping","11":"Soaring","12":"Soaring","14":"Fly","17":"Charge","18":"Lifting Off","19":"Wing Stretch","29":"Wing Stretch","34":"Sleeping","35":"Jump Kick","36":"Bite","37":"Wake Up","38":"Sleep (Status)","39":"Sleep","42":"Tail Spin Left","43":"Tail Spin Right","46":"Roaring","48":"Chewing","49":"Flying","50":"Roar","51":"Fly Back","54":"Roar","55":"Flinch","57":"Jump Back","59":"Looking Up","60":"Head Break Flinch","61":"Flinch Backwards","62":"Roar 3","63":"Small Flinch","64":"Flinch","65":"Tail Cut","66":"Flinch","67":"Low Energy Idle","68":"Death Animation","69":"KO'd Right","70":"KO Right on Ground","71":"Getting Up Left","72":"Getting Up Right","74":"KO'd Left","75":"KO Left on Ground","76":"Paralysis","77":"Falling From Sky","78":"Knocked Out of Sky","79":"Eating","80":"Look Around Right","81":"Look Around Left","82":"Toppled Right","83":"Toppled Left","85":"Flying","86":"Soaring Sky","88":"Soaring Sky 2","89":"Soaring Sky 3","90":"Landing","91":"Falling Charge","92":"Tail Flip","94":"Death","95":"Falls Into Trap","96":"Pitfall Trapped","97":"Die in Trap","98":"Pitfall Trapped"},"em166":{"1":"Idle","2":"Neck Stretch","4":"Steps Forward","6":"Slow Hop","7":"Feet Idle","8":"Turn Right","9":"Turn Left","11":"Turn Left","15":"Headbutt","16":"Rising to Falling","17":"Landing","20":"Running Forward","21":"Dash Forward","23":"Slow Walk Left","24":"Slow Walk Right","37":"Turn Right","38":"Turn Left","39":"Flip Head Back","61":"Jump Up","62":"Mid Jump","63":"Falling","65":"Walk Forward","66":"Idle Roar","67":"Hop Back","70":"Fire Reactivate","71":"Ice Reactivate","72":"Freeze, Fire Ball","73":"Phase Transition","74":"Tail Whack Left","75":"Tail Whack Right","76":"Sweeping Ice Beam","77":"Sweeping Fire Beam","78":"Horn Charge Left","79":"Horn Charge Right","80":"Right Hand Smack","81":"Left Hand Smack","82":"Tail Smash","84":"Disco Ball","85":"Backflip","86":"Ice Crystal Flip","87":"Triple Hit","88":"Stomp Crystal","90":"Jump Into Beam","91":"Single Kelbi Hop","92":"Double Kelbi Hop","93":"Single Kelbi Hop","94":"Double Kelbi Hop","96":"Nuke","100":"Flinch Down","101":"Flinch Back","103":"KO'd Left","104":"KO'd Right","107":"Get Up Right","108":"Get Up Left","109":"Paralysis","110":"Death Right","111":"Tail Cut","112":"Intro Howl","113":"Death Left","117":"KO Left","118":"KO Right","119":"Jump","120":"Flinch","121":"Sleep","125":"Stomp","126":"Spin Left","127":"Spin Right","129":"Ultimate","130":"Fire Beam Startup"},"em166_d":{"1":"Idle","2":"Neck Stretch","4":"Steps Forward","6":"Slow Hop","7":"Feet Idle","8":"Turn Right","9":"Turn Left","11":"Turn Left","15":"Headbutt","16":"Rising to Falling","17":"Landing","20":"Running Forward","21":"Dash Forward","23":"Slow Walk Left","24":"Slow Walk Right","37":"Turn Right","38":"Turn Left","39":"Flip Head Back","61":"Jump Up","62":"Mid Jump","63":"Falling","65":"Walk Forward","66":"Idle Roar","67":"Hop Back","70":"Fire Reactivate","71":"Ice Reactivate","72":"Freeze, Fire Ball","73":"Phase Transition","74":"Tail Whack Left","75":"Tail Whack Right","76":"Sweeping Ice Beam","77":"Sweeping Fire Beam","78":"Horn Charge Left","79":"Horn Charge Right","80":"Right Hand Smack","81":"Left Hand Smack","82":"Tail Smash","84":"Disco Ball","85":"Backflip","86":"Ice Crystal Flip","87":"Triple Hit","88":"Stomp Crystal","90":"Jump Into Beam","91":"Single Kelbi Hop","92":"Double Kelbi Hop","93":"Single Kelbi Hop","94":"Double Kelbi Hop","96":"Nuke","100":"Flinch Down","101":"Flinch Back","103":"KO'd Left","104":"KO'd Right","107":"Get Up Right","108":"Get Up Left","109":"Paralysis","110":"Death Right","111":"Tail Cut","112":"Intro Howl","113":"Death Left","117":"KO Left","118":"KO Right","119":"Jump","120":"Flinch","121":"Sleep","125":"Stomp","126":"Spin Left","127":"Spin Right","129":"Ultimate","130":"Fire Beam Startup"}};
+function storedNames() { try { return JSON.parse(localStorage.getItem('animNames') || '{}'); } catch (e) { return {}; } }
+function saveName(key, slot, name) {
+  const all = storedNames(); all[key] = all[key] || {};
+  if (name) all[key][slot] = name; else delete all[key][slot];
+  try { localStorage.setItem('animNames', JSON.stringify(all)); } catch (e) {}
+}
+function animName(slot) {
+  const key = current?.monster?.key; if (!key) return '';
+  return storedNames()[key]?.[slot] || ANIM_NAMES[key]?.[slot] || '';
+}
+const animLabel = i => {
+  if (i < 0) return 'Default pose';
+  const num = String(anim.list[i].slot).padStart(3, '0'), n = animName(anim.list[i].slot);
+  return n ? `${n} (${num})` : `Motion ${num}`;
+};
+// A rough description from the motion itself: length, and how far the whole body travels.
+function animHint(a) {
+  if (a.hint != null) return a.hint;
+  const d = getAnim(a), secs = (d.frames / FPS).toFixed(1);
+  let dx = 0, dz = 0;
+  const p0 = d.parts.find(p => p.chain === 0), root = p0?.tracks?.[1] || [];
+  for (const c of root) {
+    const v0 = c.linear ? evalLinear(c.keys, 0) : evalChan(c.keys, 0), v1 = c.linear ? evalLinear(c.keys, d.frames) : evalChan(c.keys, d.frames);
+    if (c.mask === 0x40) dx = v1 - v0; if (c.mask === 0x100) dz = v1 - v0;
+  }
+  let move = 'in place';
+  if (Math.hypot(dx, dz) > 150) {
+    move = Math.abs(dz) >= Math.abs(dx) ? (dz > 0 ? 'moves forward' : 'moves back') : (dx > 0 ? 'moves left' : 'moves right');
+  }
+  const atk = attacksFor(a.slot);
+  return (a.hint = `${atk ? '⚔ ' : ''}${move} · ${secs}s`);
+}
+function selectAnim(i) {
+  fxTrajBase.clear(); atkFrames.clear(); try { placeHunter(); } catch (e) {}
+  anim.index = i; anim.time = 0;
+  if (i < 0) { resetPose(); finishPose(); }
+  $('aName').textContent = anim.list.length ? animLabel(i) : 'No animations';
+  const d = i >= 0 ? getAnim(anim.list[i]) : null;
+  $('aScrub').max = d ? d.frames : 1; $('aScrub').value = 0;
+  clipMotion = false;
+  if (d) { try { clipMotion = sinksUnderground(d); } catch (e) {} applyPose(d, 0); }
+  applyGroundClip();
+  updateFollowers(); updateFrameText(); renderAnimList();
+}
+function updateFrameText() {
+  const d = anim.index >= 0 ? anim.list[anim.index]?.data : null;
+  $('aFrame').textContent = d ? `Frame ${Math.floor(anim.time)} / ${Math.round(d.frames)}` : (anim.list.length ? `${anim.list.length} animations` : '');
+}
+function tickAnimation(dt) {
+  if (anim.index < 0 || !anim.list.length) return;
+  const d = getAnim(anim.list[anim.index]);
+  if (!anim.playing) return;
+  anim.time += dt * FPS * anim.speed;
+  if (anim.time > d.frames) anim.time = d.frames > 0 ? anim.time % d.frames : 0;
+  applyPose(d, anim.time);
+  updateFollowers();
+  if ((uiTick += dt) > 0.1) { uiTick = 0; $('aScrub').value = anim.time; updateFrameText(); }
+}
+function setPlaying(p) {
+  anim.playing = p;
+  $('aPlayIcon').innerHTML = p ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>';
+}
+function renderAnimList() {
+  const q = $('aSearch').value.trim().toLowerCase(), ul = $('aList'); ul.innerHTML = '';
+  for (let i = -1; i < anim.list.length; i++) {
+    const label = animLabel(i);
+    if (q && !label.toLowerCase().includes(q)) continue;
+    const li = document.createElement('li'); li.textContent = label;
+    if (i >= 0) {
+      const h = document.createElement('span'); h.className = 'hint'; h.textContent = animHint(anim.list[i]); li.appendChild(h);
+      const r = document.createElement('button'); r.className = 'ren'; r.textContent = '✎'; r.title = 'Name this motion';
+      r.onclick = e => {
+        e.stopPropagation();
+        const slot = anim.list[i].slot, inp = document.createElement('input');
+        inp.value = animName(slot); inp.placeholder = 'e.g. Roar';
+        li.textContent = ''; li.appendChild(inp); inp.focus();
+        inp.onclick = ev => ev.stopPropagation();
+        const done = save => { if (save) saveName(current.monster.key, slot, inp.value.trim()); renderAnimList(); if (i === anim.index) $('aName').textContent = animLabel(i); };
+        inp.onkeydown = ev => { if (ev.key === 'Enter') done(true); if (ev.key === 'Escape') done(false); };
+        inp.onblur = () => done(true);
+      };
+      li.appendChild(r);
+    }
+    if (i === anim.index) li.classList.add('on');
+    li.onclick = () => { $('aMenu').classList.remove('open'); selectAnim(i); };
+    ul.appendChild(li);
+  }
+}
+$('aSel').onclick = e => { e.stopPropagation(); if (!anim.list.length) return; $('aMenu').classList.toggle('open'); $('aSearch').value = ''; renderAnimList(); $('aSearch').focus(); };
+$('aSearch').oninput = renderAnimList;
+$('aExport').onclick = async () => {
+  const txt = JSON.stringify(storedNames(), null, 1);
+  try { await navigator.clipboard.writeText(txt); $('aExport').textContent = 'Copied'; }
+  catch (e) { const w = window.open('', '_blank'); if (w) w.document.body.innerText = txt; }
+  setTimeout(() => $('aExport').textContent = 'Copy names', 1500);
+};
+$('aMenu').onclick = e => e.stopPropagation();
+addEventListener('click', () => $('aMenu').classList.remove('open'));
+$('aPrev').onclick = () => anim.list.length && selectAnim(anim.index <= -1 ? anim.list.length - 1 : anim.index - 1);
+$('aNext').onclick = () => anim.list.length && selectAnim(anim.index >= anim.list.length - 1 ? -1 : anim.index + 1);
+$('aPlay').onclick = () => setPlaying(!anim.playing);
+$('aSpeed').onclick = () => { anim.speed = SPEEDS[(SPEEDS.indexOf(anim.speed) + 1) % SPEEDS.length]; $('aSpeed').textContent = anim.speed + 'x'; };
+const _origApplyMesh = null;
+$('aScrub').oninput = () => { anim.time = +$('aScrub').value; if (anim.index >= 0) { applyPose(getAnim(anim.list[anim.index]), anim.time); updateFollowers(); updateFrameText(); } };
+
+// ---------- options ----------
+function applyModelOptions() {
+  const op = +$('modelOpacity').value, tex = $('texOn').checked, wire = $('wire').checked;
+  modelGroup.visible = $('showModel').checked;
+  for (const mt of materialsCache) {
+    mt.map = tex ? mt.userData.map : null; if (tex && mt.userData.map) mt.color.setScalar(gameShading ? MAT_DIF : 1); else mt.color.set(0xb0a898);
+    mt.wireframe = wire; mt.opacity = op; mt.transparent = op < 1; mt.depthWrite = op >= 1; mt.needsUpdate = true;
+  }
+}
+function applySkelOptions() {
+  skelGroup.visible = $('showSkel').checked || $('showBoneIds').checked;
+  skelGroup.children.forEach(o => o.visible = o.userData.boneLabel ? $('showBoneIds').checked : $('showSkel').checked);
+  updateFollowers();
+}
+function applyHbOptions() {
+  hbGroup.visible = $('showHb').checked;
+  const onTop = $('hbOnTop').checked, op = +$('hbOpacity').value;
+  hbGroup.children.forEach(o => {
+    if (o.userData.hbLabel) { o.visible = $('hbNumbers').checked; return; }
+    o.material.depthTest = !onTop; o.material.opacity = op; o.renderOrder = onTop ? 20 : 5;
+  });
+}
+['showModel', 'texOn', 'wire'].forEach(id => $(id).onchange = applyModelOptions);
+['showSkel', 'showBoneIds'].forEach(id => $(id).onchange = () => { labelsDirty = true; applySkelOptions(); });
+$('showAtk').onchange = () => { atkKey = '-'; updateAttacks(); };
+const hunterMark = (() => {
+  const g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: 0x4fc3f7, transparent: true, opacity: 0.85, depthTest: false });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(35, 110, 4, 12), m); body.position.y = 90; g.add(body);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(70, 90, 32), m); ring.rotation.x = -Math.PI / 2; ring.position.y = 2; g.add(ring);
+  g.renderOrder = 9; g.visible = false; modelGroup.add(g); return g;
+})();
+// party members 2-4 stand at the same distance, a quarter turn apart
+const extraHunters = [1, 2, 3].map(() => { const g = hunterMark.clone(); g.traverse(o => { if (o.material) { o.material = o.material.clone(); o.material.color.set(0x9e9e9e); } }); g.visible = false; modelGroup.add(g); return g; });
+function hunterCount() { return +($('hunterCount')?.value || 1); }
+function hunterPos(i, out) { const g = i ? extraHunters[i - 1] : hunterMark; g.updateWorldMatrix(true, false); g.getWorldPosition(out); return root.worldToLocal(out); }
+// AI script choices: the game's own monster AI scripts (mhfo 0x1084ec30) run for each hunter spot; each "state" is one
+// part of the script that can pick an attack. Odds are the script's weights out of 32 (roll = monster+0x448 & 31).
+let AIS = {};
+// Names for AI script states, worked out from what each state does: whether any move it can pick has
+// hitboxes, and which of hunter angle / hunter distance / rage change its pick (the game has no names for them).
+function aiStateName(st, opts) {
+  const k = current?.monster?.key, base = ATTACKS.monsters[k] ?? ATTACKS.monsters[k?.slice(0, 5)] ?? {};
+  const ATK = (opts || []).some(([slot]) => (base[slot] || []).length || (attacksFor(slot) || []).length);
+  const at = (r, d, g) => JSON.stringify(st.o[st.i[(r * 8 + d) * 2 + g]] || []);
+  let ang = false, dist = false, rage = false;
+  for (let r = 0; r < 3; r++) for (let d = 0; d < 8; d++) {
+    if (at(r, d, 0) !== at(r, d, 1)) rage = true;
+    if (d && at(r, d, 0) !== at(r, 0, 0)) ang = true;
+    if (r && at(r, d, 0) !== at(0, d, 0)) dist = true;
+  }
+  const dep = [ang && 'angle', dist && 'distance', rage && 'rage'].filter(Boolean);
+  return (ATK ? 'Attack pick' : 'Move / idle pick') + (dep.length ? ' (by ' + dep.join(', ') + ')' : '');
+}
+function updateAIPanel() {
+  const box = $('aiBox'), list = $('aiList'); if (!box) return;
+  const k = current?.monster?.key, S = AIS[k] || AIS[k?.slice(0, 5)];
+  if (true || !S || current?.modelIndex !== 0) { box.style.display = 'none'; return; }   // panel removed on request
+  box.style.display = '';
+  const i = (hunterRing() * 8 + hunterDir()) * 2 + ($('aiRage')?.checked ? 1 : 0);
+  const name = slot => { const j = anim.list.findIndex(a => a.slot === slot); return { j, t: j >= 0 ? animLabel(j) : 'Motion ' + String(slot).padStart(3, '0') }; };
+  list.innerHTML = '';
+  S.forEach((st, n) => {
+    const opts = st.o[st.i[i]] || []; if (!opts.length) return;
+    const row = document.createElement('div'); row.style.margin = '2px 0';
+    row.innerHTML = '<span class="muted" title="script fragment ' + st.f + '">' + aiStateName(st, opts) + ':</span> ';
+    opts.forEach(([slot, w], m) => {
+      const { j, t } = name(slot), a = document.createElement('a');
+      a.href = '#'; a.textContent = t.split(' · ')[0] + ' ' + Math.round(w / 32 * 100) + '%'; a.style.marginRight = '6px';
+      a.onclick = e => { e.preventDefault(); if (j >= 0) selectAnim(j); };
+      row.appendChild(a);
+    });
+    list.appendChild(row);
+  });
+}
+function placeHunter() {
+  if (hunterMark.parent !== modelGroup) modelGroup.add(hunterMark);
+  const a = hunterDir() * Math.PI / 4;
+  const R = HUNTER_RINGS[hunterRing()]; hunterMark.position.set(R * Math.sin(a), 0, R * Math.cos(a));
+  hunterMark.visible = !!$('showHunter')?.checked && current?.modelIndex === 0;
+  extraHunters.forEach((g, i) => { if (g.parent !== modelGroup) modelGroup.add(g); const b = a + (i + 1) * Math.PI / 2; g.position.set(R * Math.sin(b), 0, R * Math.cos(b)); g.visible = hunterMark.visible && i + 1 < hunterCount(); });
+}
+$('showHunter').onchange = placeHunter;
+$('aiRage').onchange = updateAIPanel;
+$('showAtkInfo').onchange = () => { atkInfoKey = '-'; updateFollowers(); };
+$('codeMove').onchange = () => { if (anim.index >= 0) { applyPose(getAnim(anim.list[anim.index]), anim.time); updateFollowers(); } };
+$('hunterRing').onchange = $('hunterDir').onchange = $('hunterCount').onchange = () => {
+  placeHunter(); atkKey = '-'; atkFrames.clear(); fxTrajBase.clear(); updateAIPanel();
+  if (anim.index >= 0) { applyPose(getAnim(anim.list[anim.index]), anim.time); updateFollowers(); }
+};
+$('showFx').onchange = () => updateEffects();
+['showHb', 'hbNumbers', 'hbOnTop'].forEach(id => $(id).onchange = () => { labelsDirty = true; applyHbOptions(); updateFollowers(); });
+$('hbFlagged').onchange = buildHurtboxes;
+$('autoDup').onchange = () => { meshObjs.forEach(m => m.userData.manual = null); applyMeshVisibility(false); };
+$('showMeshToggles').onchange = () => { $('meshAdv').style.display = $('showMeshToggles').checked ? '' : 'none'; };
+$('showGrid').onchange = () => grid.visible = $('showGrid').checked;
+$('hideUnderground').onchange = applyGroundClip;
+$('autoRotate').onchange = () => controls.autoRotate = $('autoRotate').checked;
+const slider = (id, fn) => $(id).oninput = () => { $(id + 'V').textContent = $(id).value; fn(+$(id).value); };
+slider('modelOpacity', applyModelOptions);
+slider('hbOpacity', applyHbOptions);
+slider('bright', v => { hemi.intensity = v; sun.intensity = v; gameGain = v / 2.4; setGameRig(); });
+$('lightMode').onchange = () => { const v = $('lightMode').value; gameShading = v !== 'viewer'; if (gameShading) { gameRig = v; setGameRig(); } applyShadingMode(); };
+applyShadingMode();
+slider('sizePct', v => { root.scale.setScalar(v / 100); updateFollowers(); });
+
+addEventListener('hashchange', () => { const k = location.hash.slice(1); if (monsters.has(k) && current?.monster.key !== k) selectMonster(monsters.get(k)); });
+loadLibrary();
+</script>
+</body>
+</html>
