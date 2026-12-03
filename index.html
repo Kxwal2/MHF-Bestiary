@@ -55,6 +55,10 @@
   select, .btn { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; font: inherit; cursor: pointer; }
   .btn { display: block; text-align: center; margin: 6px 0; }
   .btn:hover, select:hover { border-color: var(--accent); }
+  .hzbtns { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; }
+  .hzbtns button { flex: 1 1 auto; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 5px; padding: 6px 8px; font: inherit; cursor: pointer; }
+  .hzbtns button:hover { border-color: var(--accent); }
+  .hzbtns button.on { border-color: var(--accent); background: var(--accent); color: #fff; }
   input[type=file] { display: none; }
   #meshList label { display: flex; align-items: center; gap: 6px; font-size: 12px; margin: 2px 2px; cursor: pointer; }
   #meshList .dup { color: #f0b040; font-size: 10px; }
@@ -202,7 +206,8 @@
   <h3>Hitzones</h3>
   <div id="hzBox" class="muted" style="font-size:12px">
     <div class="row" style="display:none"><span class="muted">Color by</span><select id="hzColor"><option value="-1">Part</option><option value="0">Cut</option><option value="1">Impact</option><option value="2">Shot</option><option value="3">Fire</option><option value="4">Water</option><option value="6">Thunder</option><option value="5">Ice</option><option value="7">Dragon</option><option value="8">Stun</option></select></div>
-    <div class="row" style="gap:6px;align-items:center"><span class="muted" id="hzStateLbl">State</span><select id="hzState"></select><span class="muted">Hitzones</span><select id="hzSet"></select></div>
+    <div class="row" id="hzSetRow" style="gap:6px;align-items:center"><span class="muted">State</span><div id="hzSetBtns" class="hzbtns"></div><select id="hzSet" style="display:none"></select></div>
+    <div class="row" id="hzStateRow" style="gap:6px;align-items:center"><span class="muted" id="hzStateLbl">Hitzones</span><select id="hzState"></select></div>
     <div id="hzNote" class="muted" style="display:none;font-size:11px;margin:2px 0 4px"></div>
     <div><table class="hb" id="hzTable"></table></div>
   </div>
@@ -1813,9 +1818,13 @@ function hzMoveNote(id, st) {
 }
 function hzShowRows(H, set) {
   const many = $('hzState').options.length > 1 && HZ_SETS[current?.monster?.key]?.state == null;
-  $('hzState').style.display = $('hzStateLbl').style.display = many ? '' : 'none';
+  $('hzStateRow').style.display = many ? '' : 'none';
   if (!many && HZ_SETS[current?.monster?.key]?.state == null) $('hzState').value = '0';
-  $('hzSet').parentElement.style.display = $('hzSet').options.length > 1 || many ? '' : 'none';
+  $('hzSetRow').style.display = $('hzSet').options.length > 1 ? '' : 'none';
+  // rank tables as buttons side by side (the hidden hzSet select still holds the choice)
+  const ss = $('hzSet'), bx = $('hzSetBtns');
+  bx.innerHTML = [...ss.options].map(o => `<button type="button" data-v="${o.value}" title="${o.title}"${o.value === ss.value ? ' class="on"' : ''}>${o.text}</button>`).join('');
+  bx.querySelectorAll('button').forEach(b => b.onclick = () => { ss.value = b.dataset.v; ss.onchange(); });
   hzMoveNote(hzId(), +($('hzState')?.value || 0));
 }
 function renderHitzones() {
@@ -1834,9 +1843,9 @@ function renderHitzones() {
   const set = H.t[+ss.value] || H.t[0];
   if (st.dataset.n !== String(set.length) || st.dataset.key !== key || st.dataset.set !== ss.value) {
     st.dataset.n = String(set.length); st.dataset.key = key; const keep = st.value; st.dataset.set = ss.value;
-    // states the game never switches to are named "Unused" in the hitzone sheet: leave them out of the picker
+    // states the game never switches to are named "Unused" in the hitzone sheet: shown, numbered so they can be told apart
     const fs = HZ_SETS[key]?.state, stName = i => N?.sets?.[+ss.value]?.states?.[i]?.state || (i ? 'State ' + (i + 1) : 'Normal');
-    st.innerHTML = set.map((_, i) => (stName(i) === 'Unused' && i !== fs) ? '' : `<option value="${i}">${stName(i)}</option>`).join('');
+    st.innerHTML = set.map((_, i) => `<option value="${i}">${stName(i) === 'Unused' ? 'Unused (state ' + (i + 1) + ')' : stName(i)}</option>`).join('');
     if (keep && [...st.options].some(o => o.value === keep)) st.value = keep;
     if (fs != null && fs < set.length) { if (![...st.options].some(o => o.value === String(fs))) st.insertAdjacentHTML('beforeend', `<option value="${fs}">${stName(fs)}</option>`); st.value = String(fs); }
   }
