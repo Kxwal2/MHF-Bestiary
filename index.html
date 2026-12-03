@@ -203,6 +203,7 @@
   <div id="hzBox" class="muted" style="font-size:12px">
     <div class="row" style="display:none"><span class="muted">Color by</span><select id="hzColor"><option value="-1">Part</option><option value="0">Cut</option><option value="1">Impact</option><option value="2">Shot</option><option value="3">Fire</option><option value="4">Water</option><option value="6">Thunder</option><option value="5">Ice</option><option value="7">Dragon</option><option value="8">Stun</option></select></div>
     <div class="row" style="gap:6px;align-items:center"><span class="muted" id="hzStateLbl">State</span><select id="hzState"></select><span class="muted">Hitzones</span><select id="hzSet"></select></div>
+    <div id="hzNote" class="muted" style="display:none;font-size:11px;margin:2px 0 4px"></div>
     <div><table class="hb" id="hzTable"></table></div>
   </div>
   <h3 style="display:none">Table</h3>
@@ -1004,6 +1005,7 @@ function syncTwins() {
 // mesh it carries (fin, club, spikes) sat at the model origin on the ground. The game hangs that chain on the tail:
 // find the body bone pair whose rest offsets match the chain's and parent the chain root there. Bind matrices keep the
 // original rest positions, so the skinned vertices move onto the tail.
+const ORPHAN_ATTACH = { em170: 44, em172: 44 };   // hand-checked: loose tail-tip chain root -> body bone it hangs from
 function attachOrphanChains(map, top) {
   const byId = new Map(bones.map(b => [b[0], b])), kids = new Map();
   for (const b of bones) if (b[1] !== b[0] && byId.has(b[1])) (kids.get(b[1]) || kids.set(b[1], []).get(b[1])).push(b[0]);
@@ -1016,19 +1018,26 @@ function attachOrphanChains(map, top) {
   for (const r of roots) {
     if (r === main) continue;
     const c1 = (kids.get(r) || [])[0], c2 = c1 != null ? (kids.get(c1) || [])[0] : null;
-    if (c1 == null || c2 == null || len(off(r)) > 0.5) continue;
-    const o1 = off(c1), o2 = off(c2); if (len(o2) < 1) continue;
+    if (c1 == null || len(off(r)) > 0.5) continue;
+    const o1 = off(c1), o2 = c2 != null ? off(c2) : [0, 0, 0];   // 2-bone chains: just root + piece
     // c1 must land on a body bone X whose child sits at the same offset as c2: either c1 is (almost) at the chain root
     // (tail-tip copy hanging from X) or c1's offset is X's rest position in model space
     let best = null;
+    const man = ORPHAN_ATTACH[current?.monster?.key];
+    if (man != null && map.get(man)) { const g = new THREE.Group(); g.position.set(-o1[0], -o1[1], -o1[2]); map.get(man).add(g); g.add(map.get(r)); continue; }
     for (const x of inMain) {
-      if (!(kids.get(x) || []).some(y => same(off(y), o2)) || !map.get(x)) continue;
+      if (len(o2) < 1 || !(kids.get(x) || []).some(y => same(off(y), o2)) || !map.get(x)) continue;
       const w = boneWorld[x] || new THREE.Vector3(), dw = Math.hypot(w.x - o1[0], w.y - o1[1], w.z - o1[2]);
       const score = len(o1) < 50 ? w.z : (dw < 120 ? dw - 1e6 : null);
       if (score == null) continue;
       if (!best || score < best.score) best = { x, score };
     }
-    if (best) { const g = new THREE.Group(); g.position.set(-o1[0], -o1[1], -o1[2]); map.get(best.x).add(g); g.add(map.get(r)); }   // spacer keeps the chain's own animated root position intact
+    if (best) { const g = new THREE.Group(); g.position.set(-o1[0], -o1[1], -o1[2]); map.get(best.x).add(g); g.add(map.get(r)); continue; }
+    // no matching bone pair: the piece is modelled around the chain's last bone at the model origin -- put that bone
+    // on the end of the tail (the rear-most leaf bone of the body tree)
+    let T = null, tz = -200;
+    for (const x of inMain) { if ((kids.get(x) || []).length) continue; const z = boneWorld[x]?.z ?? 0; if (z < tz && map.get(x)) { tz = z; T = x; } }
+    if (T != null) { const g = new THREE.Group(); g.position.set(-(o1[0] + o2[0]), -(o1[1] + o2[1]), -(o1[2] + o2[2])); map.get(T).add(g); g.add(map.get(r)); }   // spacer keeps the chain's own animated root position intact
   }
 }
 function buildBones() {
@@ -1777,11 +1786,37 @@ function zoneSwatches(i, ents) {
   return seen;
 }
 // State picker only when the monster has more than one hitzone state (enraged etc.); hitzone-set picker only with variants
+// per-model hitzone table choices: which tables a model uses and what to call them
+const HZ_SETS = {
+  em166: { only: [0], labels: { 0: 'Normal' }, state: 0 },        // Elzelion: never switches state; the 2nd table isn't used
+  em166_d: { only: [0], labels: { 0: 'Extreme' }, state: 1 },     // Extreme Elzelion: the Normal table's 2nd state, always on
+  em174: { only: [2] },                                           // Musou Zerureusu: the other two tables are unused
+};
+// hitzone states that the game switches on during a move: { monster id: { state index: { a: [animations], f: first frame, e: last frame, t: extra } } }
+const HZ_MOVE = {
+  90: { 2: { a: [141], f: 0 } },                                          // White Espinas: Charging
+  81: { 2: { a: [129, 132, 142, 144], f: 0 }, 5: { a: [129, 132, 142, 144], f: 0 } },   // Flaming Espinas: Charging / EX Quest Charge
+  94: { 2: { a: [104], f: 100, e: 250 } },                                // Dyuragaua: Spinning
+  52: { 1: { a: [81], f: 40, t: 'until animation 82 starts' } },          // Congalala: Chest Puffed
+  122: { 4: { a: [180], f: 116 } }, 174: { 4: { a: [180], f: 116 } },    // Zerureusu: special move
+};
+function hzMoveNote(id, st) {
+  const box = $('hzNote'); if (!box) return;
+  const m = HZ_MOVE[id]?.[st]; if (!m) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const links = m.a.map(a => `<a href="#" data-anim="${a}" data-frame="${m.f}" title="Play animation ${a} from frame ${m.f}">${a}</a>`).join(', ');
+  box.innerHTML = `Comes from a move: animation${m.a.length > 1 ? 's' : ''} ${links}, starting at frame ${m.f}` + (m.e != null ? ` (to frame ${m.e})` : '') + (m.t ? ` (${m.t})` : '');
+  box.style.display = '';
+  box.querySelectorAll('a[data-anim]').forEach(el => el.onclick = ev => {
+    ev.preventDefault(); const j = anim.list.findIndex(x => x.slot === +el.dataset.anim); if (j < 0) return;
+    selectAnim(j); anim.playing = false; anim.time = +el.dataset.frame; const A = getAnim(anim.list[anim.index]); if (A) applyPose(A, anim.time); updateFollowers();
+  });
+}
 function hzShowRows(H, set) {
-  const many = set.length > 1;
+  const many = $('hzState').options.length > 1 && HZ_SETS[current?.monster?.key]?.state == null;
   $('hzState').style.display = $('hzStateLbl').style.display = many ? '' : 'none';
-  if (!many) $('hzState').value = '0';
-  $('hzSet').parentElement.style.display = H.t.length > 1 || many ? '' : 'none';
+  if (!many && HZ_SETS[current?.monster?.key]?.state == null) $('hzState').value = '0';
+  $('hzSet').parentElement.style.display = $('hzSet').options.length > 1 || many ? '' : 'none';
+  hzMoveNote(hzId(), +($('hzState')?.value || 0));
 }
 function renderHitzones() {
   const H = hzData(), t = $('hzTable'); if (!t) return;
@@ -1792,17 +1827,22 @@ function renderHitzones() {
   if (ss.dataset.key !== key) {
     ss.dataset.key = key;
     const lab = H.t.map((_, i) => { const vs = H.v.map((x, v) => x === i ? v : -1).filter(v => v >= 0); return { vs, nm: N?.sets?.[i]?.var || (i === H.v[0] ? 'Normal' : 'Variant ' + vs.join('/')) }; });
-    ss.innerHTML = lab.map(({ vs, nm }, i) => `<option value="${i}" title="quest variants ${vs.join(', ')}">${lab.filter(x => x.nm === nm).length > 1 && !vs.includes(0) ? nm + ' (variant ' + vs.join('/') + ')' : nm}</option>`).join('');
-    ss.value = String(Math.max(0, H.v[0]));
+    const O = HZ_SETS[key] || {};
+    ss.innerHTML = lab.map(({ vs, nm }, i) => (O.only && !O.only.includes(i)) ? '' : `<option value="${i}" title="quest variants ${vs.join(', ')}">${O.labels?.[i] ?? (lab.filter(x => x.nm === nm).length > 1 && !vs.includes(0) ? nm + ' (variant ' + vs.join('/') + ')' : nm)}</option>`).join('');
+    ss.value = String(O.only ? O.only[0] : Math.max(0, H.v[0]));
   }
   const set = H.t[+ss.value] || H.t[0];
   if (st.dataset.n !== String(set.length) || st.dataset.key !== key || st.dataset.set !== ss.value) {
     st.dataset.n = String(set.length); st.dataset.key = key; const keep = st.value; st.dataset.set = ss.value;
-    st.innerHTML = set.map((_, i) => `<option value="${i}">${N?.sets?.[+ss.value]?.states?.[i]?.state || (i ? 'State ' + (i + 1) : 'Normal')}</option>`).join('');
-    if (keep && +keep < set.length) st.value = keep;
+    // states the game never switches to are named "Unused" in the hitzone sheet: leave them out of the picker
+    const fs = HZ_SETS[key]?.state, stName = i => N?.sets?.[+ss.value]?.states?.[i]?.state || (i ? 'State ' + (i + 1) : 'Normal');
+    st.innerHTML = set.map((_, i) => (stName(i) === 'Unused' && i !== fs) ? '' : `<option value="${i}">${stName(i)}</option>`).join('');
+    if (keep && [...st.options].some(o => o.value === keep)) st.value = keep;
+    if (fs != null && fs < set.length) { if (![...st.options].some(o => o.value === String(fs))) st.insertAdjacentHTML('beforeend', `<option value="${fs}">${stName(fs)}</option>`); st.value = String(fs); }
   }
   const ents = findHurtboxes(current?.monster)?.entries || [];
-  const R = set[+st.value] || set[0], used = new Set(ents.map(e => e.hzv_index));
+  const hbd = findHurtboxes(current?.monster);   // hitzones that have at least one hurtbox the game actually uses
+  const R = set[+st.value] || set[0], used = new Set(ents.filter(e => e.transform_idx !== 0x7d && isRealHurtbox(e.flags || [0, 0, 0, 0], hbd?.check ?? 0)).map(e => e.hzv_index));
   const names = N?.sets?.[+ss.value]?.states?.[+st.value]?.names || N?.sets?.[+ss.value]?.states?.find(Boolean)?.names || N?.sets?.find(x => x?.states?.find(Boolean))?.states.find(Boolean)?.names;
   // One row per body part, like the monster viewer: the part's hurtbox colour (same as on the model, "Part N" in the
   // list above), the hitzone that part uses, and that hitzone's values. A part with boxes on more than one hitzone
@@ -1817,7 +1857,14 @@ function renderHitzones() {
     // coloured by hitzone: one row per hitzone, its swatch = the colour every box using that hitzone is drawn in
     const zc = z => { const c = +($('hzColor')?.value ?? -1); return c >= 0 ? hzHeat(R[z][c], c) : partColors[z % 8]; };
     t.innerHTML = '<tr><th style="text-align:left">Zone</th>' + HZ_COLS.map(([n]) => `<th>${n}</th>`).join('') + '</tr>' +
-      R.map((row, z) => `<tr${used.has(z) ? (partEnabled[z % 8] ? '' : ' class="off"') : ' class="muted"'}><td style="text-align:left;white-space:nowrap" title="hitzone ${z}${used.has(z) ? '' : ' (no hurtbox uses it)'}">${used.has(z) ? sw(zc(z)) : sw('transparent')}${zname(z)}</td>${vals(z)}</tr>`).join('');
+      R.map((row, z) => !used.has(z) ? '' : `<tr data-z="${z}" title="Click to show only these hurtboxes (click again for all)"${partEnabled[z % 8] ? '' : ' class="off"'}><td style="text-align:left;white-space:nowrap" title="hitzone ${z}${used.has(z) ? '' : ' (no hurtbox uses it)'}">${used.has(z) ? sw(zc(z)) : sw('transparent')}${zname(z)}</td>${vals(z)}</tr>`).join('');
+    // click a hitzone row: show only that hitzone's hurtboxes; click it again (or when it's already alone) to show all
+    t.onclick = ev => {
+      const tr = ev.target.closest('tr[data-z]'); if (!tr) return;
+      const z = +tr.dataset.z % 8, alone = partEnabled.every((v, i) => v === (i === z));
+      if (alone) partEnabled.fill(true); else { partEnabled.fill(false); partEnabled[z] = true; }
+      buildHurtboxes();
+    };
     hzShowRows(H, set);
     return;
   }
@@ -1870,10 +1917,11 @@ function zoneLabels(i) {   // hitzones sharing a colour slot (index % 8) are joi
   return L.join(' / ');
 }
 function renderParts(data) {
-  const used = new Set((data?.entries || []).map(e => category === 'part' ? e.part_index : e.hzv_index));
+  const used = new Set((data?.entries || []).filter(e => e.transform_idx !== 0x7d && isRealHurtbox(e.flags || [0, 0, 0, 0], data?.check ?? 0)).map(e => category === 'part' ? e.part_index : e.hzv_index));
   const box = $('parts'); box.innerHTML = '';
   const nz = category === 'part' ? 8 : Math.min(8, hzRows()?.length || 8);
   for (let i = 0; i < nz; i++) {
+    if (data && !used.has(i)) continue;   // the monster has no hurtbox on this hitzone: don't list it
     const lab = document.createElement('label');
     lab.innerHTML = `<input type="checkbox" ${partEnabled[i] ? 'checked' : ''}><input type="color" value="${partColors[i]}">${category === 'part' ? 'Part ' + i : (zoneLabels(i) || 'Hitzone ' + i)}${used.has(i) ? '' : ' <span class="muted">·</span>'}`;
     const [cb, col] = lab.querySelectorAll('input');
